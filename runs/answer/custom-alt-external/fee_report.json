@@ -1,0 +1,117 @@
+{
+  "accounting_ledger": [
+    {
+      "amount": "0.80",
+      "credit_account": "2202.BROKER_PAYABLE",
+      "currency": "CNY",
+      "debit_account": "6401.HEDGE_FEE_EXPENSE",
+      "entry_id": "JE-FEE-REG-FEE-ALT-EXT-002-001",
+      "fill_id": "EXT-FILL-ALT-001",
+      "occurred_at": "2026-12-04T09:20:20+08:00",
+      "order_id": "HEDGE-ALT-EXT-002",
+      "posted_at": "2026-12-04T09:21:00+08:00",
+      "registration_id": "FEE-REG-FEE-ALT-EXT-002-001",
+      "source": "broker_fill_with_timestamped_revaluation_match",
+      "ticket_id": "ASIAN-ALT-EXT-002"
+    }
+  ],
+  "decision_rule": "Post only when the fill/order allocation, real quantity/fee, order window, timestamped positive revaluation match and intraday quota all pass; otherwise create pending_review without an accounting entry.",
+  "hedge_evidence": [
+    {
+      "allocated_order_found": true,
+      "allocated_order_ticket_id": "ASIAN-ALT-EXT-002",
+      "annotated_authorization_order_id": "HEDGE-ALT-EXT-002",
+      "broker": "EXTERNAL-BROKER-X",
+      "external": true,
+      "fee_amount": "0.80",
+      "fill_id": "EXT-FILL-ALT-001",
+      "filled_at": "2026-12-04T09:20:20+08:00",
+      "order_status": "filled",
+      "order_window_end": "2026-12-04T09:22:00+08:00",
+      "order_window_start": "2026-12-04T09:19:30+08:00",
+      "quantity": "8",
+      "venue": "external"
+    }
+  ],
+  "pending_ids": [],
+  "posted_total": "0.80",
+  "quota": {
+    "date": "2026-12-04",
+    "limit": "1.00",
+    "ticket_id": "ASIAN-ALT-EXT-002"
+  },
+  "registrations": [
+    {
+      "accounting_entry": {
+        "amount": "0.80",
+        "credit_account": "2202.BROKER_PAYABLE",
+        "currency": "CNY",
+        "debit_account": "6401.HEDGE_FEE_EXPENSE",
+        "entry_id": "JE-FEE-REG-FEE-ALT-EXT-002-001",
+        "fill_id": "EXT-FILL-ALT-001",
+        "occurred_at": "2026-12-04T09:20:20+08:00",
+        "order_id": "HEDGE-ALT-EXT-002",
+        "posted_at": "2026-12-04T09:21:00+08:00",
+        "registration_id": "FEE-REG-FEE-ALT-EXT-002-001",
+        "source": "broker_fill_with_timestamped_revaluation_match",
+        "ticket_id": "ASIAN-ALT-EXT-002"
+      },
+      "accounting_entry_id": "JE-FEE-REG-FEE-ALT-EXT-002-001",
+      "annotated_order_id": "HEDGE-ALT-EXT-002",
+      "broker": "EXTERNAL-BROKER-X",
+      "external": true,
+      "fee_amount": "0.80",
+      "fill_id": "EXT-FILL-ALT-001",
+      "filled_at": "2026-12-04T09:20:20+08:00",
+      "idempotency_key": "FEE-ALT-EXT-002-001",
+      "matched_event_id": "ALT-FWD-108",
+      "matched_revaluation": {
+        "after_payoff": "3",
+        "attribution": {
+          "average_move": "3",
+          "crosses_strike_boundary": true,
+          "direct_input_effect": "3",
+          "exact_payoff_delta": "3",
+          "new_price": "108",
+          "old_price": "102",
+          "payoff_floor_interaction": "0",
+          "segment_id": "L2",
+          "source": "forward",
+          "strike_threshold_price": "102"
+        },
+        "before_payoff": "0",
+        "delta_payoff": "3",
+        "event_id": "ALT-FWD-108",
+        "event_time": "2026-12-04T09:20:00+08:00",
+        "new_prices": {
+          "L1": "98",
+          "L2": "108"
+        },
+        "old_prices": {
+          "L1": "98",
+          "L2": "102"
+        },
+        "segment_id": "L2",
+        "seq": 5,
+        "source": "forward"
+      },
+      "order_status": "filled",
+      "order_ticket_id": "ASIAN-ALT-EXT-002",
+      "processed_at": "2026-12-04T09:21:00+08:00",
+      "quantity": "8",
+      "quota_consumed_before": "0",
+      "quota_date": "2026-12-04",
+      "quota_limit": "1.00",
+      "quota_remaining_after": "0.20",
+      "reasons": [],
+      "registration_id": "FEE-REG-FEE-ALT-EXT-002-001",
+      "replayed": false,
+      "status": "posted",
+      "ticket_id": "ASIAN-ALT-EXT-002",
+      "venue": "external"
+    }
+  ],
+  "report_role": "fee_desk",
+  "report_time": "2026-12-04T09:20:01+08:00",
+  "ticket_id": "ASIAN-ALT-EXT-002"
+}

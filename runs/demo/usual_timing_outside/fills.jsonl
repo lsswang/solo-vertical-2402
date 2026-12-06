@@ -1,0 +1,1 @@
+{"broker": "BROKER-DAILY", "external": false, "fee_amount": "1.00", "fill_id": "FILL-USUAL-001", "filled_at": "2026-12-04T10:00:30+08:00", "note": "真实成交和一元费用不变；但对应上涨时刻不在委托窗口内。", "order_id": "HEDGE-USUAL-001", "quantity": "10", "venue": "broker"}

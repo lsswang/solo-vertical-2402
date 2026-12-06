@@ -1,0 +1,193 @@
+{
+  "book_value_close": "3",
+  "book_value_open": "1",
+  "closing_report": {
+    "as_of": "2026-12-04T09:20:01+08:00",
+    "snapshot": {
+      "average": "103",
+      "complete": true,
+      "current_event_ids": {
+        "L1": "ALT-FIX-CORR-98",
+        "L2": "ALT-FWD-108"
+      },
+      "moneyness": "ITM",
+      "payoff": "3",
+      "phase": "after",
+      "prices": {
+        "L1": "98",
+        "L2": "108"
+      },
+      "provisional": {
+        "L1": false,
+        "L2": false
+      },
+      "segment_status": {
+        "L1": "corrected",
+        "L2": "active"
+      },
+      "seq": 5,
+      "trigger_event_id": "ALT-FWD-108",
+      "trigger_received_at": "2026-12-04T09:20:01+08:00",
+      "trigger_source_time": "2026-12-04T09:20:00+08:00"
+    },
+    "visible_event_ids": [
+      "ALT-FIX-PRELIM-100",
+      "ALT-FWD-102",
+      "ALT-FIX-WITHDRAW-100",
+      "ALT-FIX-CORR-98",
+      "ALT-FWD-108"
+    ]
+  },
+  "event_chain": [
+    {
+      "attribution": null,
+      "delta_payoff": null,
+      "event_id": "ALT-FIX-PRELIM-100",
+      "event_type": "publish",
+      "new_prices": {
+        "L1": "100",
+        "L2": null
+      },
+      "old_prices": {
+        "L1": null,
+        "L2": null
+      },
+      "payoff_after": null,
+      "payoff_before": null,
+      "received_at": "2026-12-04T09:00:04+08:00",
+      "seq": 1,
+      "source": "fixing",
+      "source_time": "2026-12-04T09:00:00+08:00"
+    },
+    {
+      "attribution": null,
+      "delta_payoff": null,
+      "event_id": "ALT-FWD-102",
+      "event_type": "publish",
+      "new_prices": {
+        "L1": "100",
+        "L2": "102"
+      },
+      "old_prices": {
+        "L1": "100",
+        "L2": null
+      },
+      "payoff_after": "1",
+      "payoff_before": null,
+      "received_at": "2026-12-04T09:05:02+08:00",
+      "seq": 2,
+      "source": "forward",
+      "source_time": "2026-12-04T09:05:00+08:00"
+    },
+    {
+      "attribution": null,
+      "delta_payoff": null,
+      "event_id": "ALT-FIX-WITHDRAW-100",
+      "event_type": "withdraw",
+      "new_prices": {
+        "L1": null,
+        "L2": "102"
+      },
+      "old_prices": {
+        "L1": "100",
+        "L2": "102"
+      },
+      "payoff_after": null,
+      "payoff_before": "1",
+      "received_at": "2026-12-04T09:10:06+08:00",
+      "seq": 3,
+      "source": "fixing",
+      "source_time": "2026-12-04T09:10:00+08:00"
+    },
+    {
+      "attribution": null,
+      "delta_payoff": null,
+      "event_id": "ALT-FIX-CORR-98",
+      "event_type": "correct",
+      "new_prices": {
+        "L1": "98",
+        "L2": "102"
+      },
+      "old_prices": {
+        "L1": null,
+        "L2": "102"
+      },
+      "payoff_after": "0",
+      "payoff_before": null,
+      "received_at": "2026-12-04T09:12:05+08:00",
+      "seq": 4,
+      "source": "fixing",
+      "source_time": "2026-12-04T09:12:00+08:00"
+    },
+    {
+      "attribution": {
+        "average_move": "3",
+        "crosses_strike_boundary": true,
+        "direct_input_effect": "3",
+        "exact_payoff_delta": "3",
+        "new_price": "108",
+        "old_price": "102",
+        "payoff_floor_interaction": "0",
+        "segment_id": "L2",
+        "source": "forward",
+        "strike_threshold_price": "102"
+      },
+      "delta_payoff": "3",
+      "event_id": "ALT-FWD-108",
+      "event_type": "publish",
+      "new_prices": {
+        "L1": "98",
+        "L2": "108"
+      },
+      "old_prices": {
+        "L1": "98",
+        "L2": "102"
+      },
+      "payoff_after": "3",
+      "payoff_before": "0",
+      "received_at": "2026-12-04T09:20:01+08:00",
+      "seq": 5,
+      "source": "forward",
+      "source_time": "2026-12-04T09:20:00+08:00"
+    }
+  ],
+  "opening_report": {
+    "as_of": "2026-12-04T09:06:00+08:00",
+    "name": "after_prelim_100_and_fwd_102",
+    "snapshot": {
+      "average": "101",
+      "complete": true,
+      "current_event_ids": {
+        "L1": "ALT-FIX-PRELIM-100",
+        "L2": "ALT-FWD-102"
+      },
+      "moneyness": "ITM",
+      "payoff": "1",
+      "phase": "after",
+      "prices": {
+        "L1": "100",
+        "L2": "102"
+      },
+      "provisional": {
+        "L1": true,
+        "L2": false
+      },
+      "segment_status": {
+        "L1": "active",
+        "L2": "active"
+      },
+      "seq": 2,
+      "trigger_event_id": "ALT-FWD-102",
+      "trigger_received_at": "2026-12-04T09:05:02+08:00",
+      "trigger_source_time": "2026-12-04T09:05:00+08:00"
+    },
+    "visible_event_ids": [
+      "ALT-FIX-PRELIM-100",
+      "ALT-FWD-102"
+    ]
+  },
+  "point_in_time_discipline": "Morning and intraday views are reconstructed only from events received by the queried time; a later correction is retained as history but never overwrites the price the trader could have seen earlier.",
+  "report_role": "trader",
+  "report_time": "2026-12-04T09:20:01+08:00",
+  "ticket_id": "ASIAN-ALT-EXT-002"
+}

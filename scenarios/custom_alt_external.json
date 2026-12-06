@@ -1,0 +1,131 @@
+{
+  "name": "custom-alt-ticket-external-fill-alt-order",
+  "date": "2026-12-04",
+  "recognition_mode": "event_by_event_alternate_publication_order",
+  "ticket": {
+    "ticket_id": "ASIAN-ALT-EXT-002",
+    "name": "另一张票：撤回/更正先于决定性远期上调，外部成交",
+    "strike": "100",
+    "discount": "1",
+    "currency": "CNY",
+    "segments": [
+      {"segment_id": "L1", "label": "第一段交易所定盘"},
+      {"segment_id": "L2", "label": "第二段公布远期"}
+    ]
+  },
+  "quota": {
+    "ticket_id": "ASIAN-ALT-EXT-002",
+    "date": "2026-12-04",
+    "limit": "1.00"
+  },
+  "events": [
+    {
+      "event_id": "ALT-FIX-PRELIM-100",
+      "ticket_id": "ASIAN-ALT-EXT-002",
+      "segment_id": "L1",
+      "source": "fixing",
+      "event_type": "publish",
+      "value": "100",
+      "source_time": "2026-12-04T09:00:00+08:00",
+      "received_at": "2026-12-04T09:00:04+08:00",
+      "provisional": true,
+      "publisher": "EXCHANGE",
+      "note": "另一种发布顺序第一步：早盘暂定固定值100。"
+    },
+    {
+      "event_id": "ALT-FWD-102",
+      "ticket_id": "ASIAN-ALT-EXT-002",
+      "segment_id": "L2",
+      "source": "forward",
+      "event_type": "publish",
+      "value": "102",
+      "source_time": "2026-12-04T09:05:00+08:00",
+      "received_at": "2026-12-04T09:05:02+08:00",
+      "provisional": false,
+      "publisher": "FORWARD-DESK",
+      "note": "远期先报102；当时平均101，价值1。"
+    },
+    {
+      "event_id": "ALT-FIX-WITHDRAW-100",
+      "ticket_id": "ASIAN-ALT-EXT-002",
+      "segment_id": "L1",
+      "source": "fixing",
+      "event_type": "withdraw",
+      "value": null,
+      "source_time": "2026-12-04T09:10:00+08:00",
+      "received_at": "2026-12-04T09:10:06+08:00",
+      "provisional": false,
+      "replaces_event_id": "ALT-FIX-PRELIM-100",
+      "publisher": "EXCHANGE",
+      "note": "交易所撤回暂定100；该段暂时不可估值，原参考价仍在事件流。"
+    },
+    {
+      "event_id": "ALT-FIX-CORR-98",
+      "ticket_id": "ASIAN-ALT-EXT-002",
+      "segment_id": "L1",
+      "source": "fixing",
+      "event_type": "correct",
+      "value": "98",
+      "source_time": "2026-12-04T09:12:00+08:00",
+      "received_at": "2026-12-04T09:12:05+08:00",
+      "provisional": false,
+      "replaces_event_id": "ALT-FIX-PRELIM-100",
+      "publisher": "EXCHANGE",
+      "note": "撤回后发布更正定盘98；与102平均100，价值0。顺序不同于主批：更正发生在决定性远期上调之前。"
+    },
+    {
+      "event_id": "ALT-FWD-108",
+      "ticket_id": "ASIAN-ALT-EXT-002",
+      "segment_id": "L2",
+      "source": "forward",
+      "event_type": "publish",
+      "value": "108",
+      "source_time": "2026-12-04T09:20:00+08:00",
+      "received_at": "2026-12-04T09:20:01+08:00",
+      "provisional": false,
+      "publisher": "FORWARD-DESK",
+      "note": "远期102→108；按更正后98重估，平均103，价值3，触发合规窗口内外部套保成交。"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "HEDGE-ALT-EXT-002",
+      "ticket_id": "ASIAN-ALT-EXT-002",
+      "authorization_type": "ticket_hedge",
+      "authorized_quantity": "8",
+      "window_start": "2026-12-04T09:19:30+08:00",
+      "window_end": "2026-12-04T09:22:00+08:00",
+      "status": "filled",
+      "created_at": "2026-12-04T09:19:40+08:00",
+      "note": "分配给另一张票的套保委托；窗口围绕另一种发布顺序下的最后一次远期上调。"
+    }
+  ],
+  "fills": [
+    {
+      "fill_id": "EXT-FILL-ALT-001",
+      "order_id": "HEDGE-ALT-EXT-002",
+      "broker": "EXTERNAL-BROKER-X",
+      "venue": "external",
+      "external": true,
+      "external_trade_id": "EXT-TRADE-X-7781",
+      "quantity": "8",
+      "fee_amount": "0.80",
+      "filled_at": "2026-12-04T09:20:20+08:00",
+      "note": "一张外部成交：外部经纪人实际成交8手，收费0.80；仍凭本票授权号和时刻重估核销。"
+    }
+  ],
+  "fee_requests": [
+    {
+      "key": "FEE-ALT-EXT-002-001",
+      "fill_id": "EXT-FILL-ALT-001",
+      "ticket_id": "ASIAN-ALT-EXT-002",
+      "requested_at": "2026-12-04T09:21:00+08:00"
+    }
+  ],
+  "point_in_time_queries": [
+    {"name": "after_prelim_100_and_fwd_102", "as_of": "2026-12-04T09:06:00+08:00"},
+    {"name": "during_withdrawal_incomplete", "as_of": "2026-12-04T09:11:00+08:00"},
+    {"name": "after_correction_98_before_rise", "as_of": "2026-12-04T09:13:00+08:00"},
+    {"name": "after_alt_forward_108_external_fill", "as_of": "2026-12-04T09:21:00+08:00"}
+  ]
+}

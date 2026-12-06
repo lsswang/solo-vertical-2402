@@ -1,0 +1,132 @@
+{
+  "name": "main-event-by-event",
+  "date": "2026-12-04",
+  "recognition_mode": "event_by_event_then_close_audit",
+  "ticket": {
+    "ticket_id": "ASIAN-MAIN-001",
+    "name": "亚式保护票：早盘96、远期104→110、首段更正88",
+    "strike": "100",
+    "discount": "1",
+    "currency": "CNY",
+    "segments": [
+      {"segment_id": "L1", "label": "第一段交易所定盘"},
+      {"segment_id": "L2", "label": "剩余公布远期"}
+    ]
+  },
+  "quota": {
+    "ticket_id": "ASIAN-MAIN-001",
+    "date": "2026-12-04",
+    "limit": "1.00"
+  },
+  "events": [
+    {
+      "event_id": "MAIN-FIX-96",
+      "ticket_id": "ASIAN-MAIN-001",
+      "segment_id": "L1",
+      "source": "fixing",
+      "event_type": "publish",
+      "value": "96",
+      "source_time": "2026-12-04T09:00:00+08:00",
+      "received_at": "2026-12-04T09:00:03+08:00",
+      "provisional": true,
+      "publisher": "EXCHANGE",
+      "note": "第一段早盘先报96；当时作为暂定定盘可见，事后被更正，原报数保留。"
+    },
+    {
+      "event_id": "MAIN-FWD-104",
+      "ticket_id": "ASIAN-MAIN-001",
+      "segment_id": "L2",
+      "source": "forward",
+      "event_type": "publish",
+      "value": "104",
+      "source_time": "2026-12-04T09:05:00+08:00",
+      "received_at": "2026-12-04T09:05:02+08:00",
+      "provisional": false,
+      "publisher": "FORWARD-DESK",
+      "note": "开盘时剩余远期报价104；与旧定盘96等权平均恰为100。"
+    },
+    {
+      "event_id": "MAIN-FWD-110",
+      "ticket_id": "ASIAN-MAIN-001",
+      "segment_id": "L2",
+      "source": "forward",
+      "event_type": "publish",
+      "value": "110",
+      "source_time": "2026-12-04T10:00:00+08:00",
+      "received_at": "2026-12-04T10:00:01+08:00",
+      "provisional": false,
+      "publisher": "FORWARD-DESK",
+      "note": "后期远期由104抬至110；在当时可见的96定盘下票面价值由0升至3。"
+    },
+    {
+      "event_id": "MAIN-FIX-88",
+      "ticket_id": "ASIAN-MAIN-001",
+      "segment_id": "L1",
+      "source": "fixing",
+      "event_type": "correct",
+      "value": "88",
+      "source_time": "2026-12-04T10:30:00+08:00",
+      "received_at": "2026-12-04T10:30:04+08:00",
+      "provisional": false,
+      "replaces_event_id": "MAIN-FIX-96",
+      "publisher": "EXCHANGE",
+      "note": "随后首段更正为88；日终正稿下平均99，票面价值回到0。"
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "HEDGE-MAIN-001",
+      "ticket_id": "ASIAN-MAIN-001",
+      "authorization_type": "ticket_hedge",
+      "authorized_quantity": "10",
+      "window_start": "2026-12-04T09:59:00+08:00",
+      "window_end": "2026-12-04T10:02:00+08:00",
+      "status": "filled",
+      "created_at": "2026-12-04T09:59:10+08:00",
+      "note": "绑定本票的套保委托；合规窗口覆盖104→110更新和经纪人成交。"
+    }
+  ],
+  "fills": [
+    {
+      "fill_id": "FILL-MAIN-001",
+      "order_id": "HEDGE-MAIN-001",
+      "broker": "BROKER-CN-01",
+      "venue": "broker",
+      "external": false,
+      "quantity": "10",
+      "fee_amount": "1.00",
+      "filled_at": "2026-12-04T10:00:20+08:00",
+      "note": "经纪人确实成交的那笔套保；成交时间位于合规窗口内。"
+    }
+  ],
+  "fee_requests": [
+    {
+      "key": "FEE-MAIN-001-20261204",
+      "fill_id": "FILL-MAIN-001",
+      "ticket_id": "ASIAN-MAIN-001",
+      "requested_at": "2026-12-04T10:01:00+08:00",
+      "note": "逐笔认账：远期上调后的时刻重估已可支持该真实费用。"
+    },
+    {
+      "key": "FEE-MAIN-001-20261204",
+      "fill_id": "FILL-MAIN-001",
+      "ticket_id": "ASIAN-MAIN-001",
+      "requested_at": "2026-12-04T10:01:05+08:00",
+      "note": "重复费用回调；同一幂等键不得二次记账。"
+    }
+  ],
+  "point_in_time_queries": [
+    {
+      "name": "01_open_morning_old_reference_96_104",
+      "as_of": "2026-12-04T09:06:00+08:00"
+    },
+    {
+      "name": "02_after_forward_110_while_fix_96",
+      "as_of": "2026-12-04T10:00:30+08:00"
+    },
+    {
+      "name": "03_close_after_correction_88_110",
+      "as_of": "2026-12-04T10:31:00+08:00"
+    }
+  ]
+}

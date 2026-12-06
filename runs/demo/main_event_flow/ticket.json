@@ -1,0 +1,17 @@
+{
+  "currency": "CNY",
+  "discount": "1",
+  "name": "亚式保护票：早盘96、远期104→110、首段更正88",
+  "segments": [
+    {
+      "label": "第一段交易所定盘",
+      "segment_id": "L1"
+    },
+    {
+      "label": "剩余公布远期",
+      "segment_id": "L2"
+    }
+  ],
+  "strike": "100",
+  "ticket_id": "ASIAN-MAIN-001"
+}

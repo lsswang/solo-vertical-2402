@@ -1,0 +1,152 @@
+{
+  "book_value_close": "4",
+  "book_value_open": "4",
+  "closing_report": {
+    "as_of": "2026-12-04T10:00:01+08:00",
+    "snapshot": {
+      "average": "104",
+      "complete": true,
+      "current_event_ids": {
+        "L1": "USUAL-FIX-100",
+        "L2": "USUAL-FWD-108"
+      },
+      "moneyness": "ITM",
+      "payoff": "4",
+      "phase": "after",
+      "prices": {
+        "L1": "100",
+        "L2": "108"
+      },
+      "provisional": {
+        "L1": false,
+        "L2": false
+      },
+      "segment_status": {
+        "L1": "active",
+        "L2": "active"
+      },
+      "seq": 3,
+      "trigger_event_id": "USUAL-FWD-108",
+      "trigger_received_at": "2026-12-04T10:00:01+08:00",
+      "trigger_source_time": "2026-12-04T10:00:00+08:00"
+    },
+    "visible_event_ids": [
+      "USUAL-FIX-100",
+      "USUAL-FWD-106",
+      "USUAL-FWD-108"
+    ]
+  },
+  "event_chain": [
+    {
+      "attribution": null,
+      "delta_payoff": null,
+      "event_id": "USUAL-FIX-100",
+      "event_type": "publish",
+      "new_prices": {
+        "L1": "100",
+        "L2": null
+      },
+      "old_prices": {
+        "L1": null,
+        "L2": null
+      },
+      "payoff_after": null,
+      "payoff_before": null,
+      "received_at": "2026-12-04T09:00:02+08:00",
+      "seq": 1,
+      "source": "fixing",
+      "source_time": "2026-12-04T09:00:00+08:00"
+    },
+    {
+      "attribution": null,
+      "delta_payoff": null,
+      "event_id": "USUAL-FWD-106",
+      "event_type": "publish",
+      "new_prices": {
+        "L1": "100",
+        "L2": "106"
+      },
+      "old_prices": {
+        "L1": "100",
+        "L2": null
+      },
+      "payoff_after": "3",
+      "payoff_before": null,
+      "received_at": "2026-12-04T09:30:01+08:00",
+      "seq": 2,
+      "source": "forward",
+      "source_time": "2026-12-04T09:30:00+08:00"
+    },
+    {
+      "attribution": {
+        "average_move": "1",
+        "crosses_strike_boundary": false,
+        "direct_input_effect": "1",
+        "exact_payoff_delta": "1",
+        "new_price": "108",
+        "old_price": "106",
+        "payoff_floor_interaction": "0",
+        "segment_id": "L2",
+        "source": "forward",
+        "strike_threshold_price": "100"
+      },
+      "delta_payoff": "1",
+      "event_id": "USUAL-FWD-108",
+      "event_type": "publish",
+      "new_prices": {
+        "L1": "100",
+        "L2": "108"
+      },
+      "old_prices": {
+        "L1": "100",
+        "L2": "106"
+      },
+      "payoff_after": "4",
+      "payoff_before": "3",
+      "received_at": "2026-12-04T10:00:01+08:00",
+      "seq": 3,
+      "source": "forward",
+      "source_time": "2026-12-04T10:00:00+08:00"
+    }
+  ],
+  "opening_report": {
+    "as_of": "2026-12-04T10:01:00+08:00",
+    "name": "restored_revaluation_after_108",
+    "snapshot": {
+      "average": "104",
+      "complete": true,
+      "current_event_ids": {
+        "L1": "USUAL-FIX-100",
+        "L2": "USUAL-FWD-108"
+      },
+      "moneyness": "ITM",
+      "payoff": "4",
+      "phase": "after",
+      "prices": {
+        "L1": "100",
+        "L2": "108"
+      },
+      "provisional": {
+        "L1": false,
+        "L2": false
+      },
+      "segment_status": {
+        "L1": "active",
+        "L2": "active"
+      },
+      "seq": 3,
+      "trigger_event_id": "USUAL-FWD-108",
+      "trigger_received_at": "2026-12-04T10:00:01+08:00",
+      "trigger_source_time": "2026-12-04T10:00:00+08:00"
+    },
+    "visible_event_ids": [
+      "USUAL-FIX-100",
+      "USUAL-FWD-106",
+      "USUAL-FWD-108"
+    ]
+  },
+  "point_in_time_discipline": "Morning and intraday views are reconstructed only from events received by the queried time; a later correction is retained as history but never overwrites the price the trader could have seen earlier.",
+  "report_role": "trader",
+  "report_time": "2026-12-04T10:00:01+08:00",
+  "ticket_id": "ASIAN-USUAL-001"
+}

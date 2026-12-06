@@ -1,0 +1,1 @@
+{"broker": "BROKER-DAILY", "external": false, "fee_amount": "1.00", "fill_id": "FILL-USUAL-001-AUTH-MUT", "filled_at": "2026-12-04T10:00:30+08:00", "note": "把经纪成交单标注的授权号换成 HEDGE-OTHER-999；重估链不变且仍可查，但费用不得经此授权核销。", "order_id": "HEDGE-OTHER-999", "quantity": "10", "venue": "broker"}

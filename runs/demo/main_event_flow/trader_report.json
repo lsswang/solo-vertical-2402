@@ -1,0 +1,183 @@
+{
+  "book_value_close": "0",
+  "book_value_open": "0",
+  "closing_report": {
+    "as_of": "2026-12-04T10:30:04+08:00",
+    "snapshot": {
+      "average": "99",
+      "complete": true,
+      "current_event_ids": {
+        "L1": "MAIN-FIX-88",
+        "L2": "MAIN-FWD-110"
+      },
+      "moneyness": "ATM_OR_OTM",
+      "payoff": "0",
+      "phase": "after",
+      "prices": {
+        "L1": "88",
+        "L2": "110"
+      },
+      "provisional": {
+        "L1": false,
+        "L2": false
+      },
+      "segment_status": {
+        "L1": "corrected",
+        "L2": "active"
+      },
+      "seq": 4,
+      "trigger_event_id": "MAIN-FIX-88",
+      "trigger_received_at": "2026-12-04T10:30:04+08:00",
+      "trigger_source_time": "2026-12-04T10:30:00+08:00"
+    },
+    "visible_event_ids": [
+      "MAIN-FIX-96",
+      "MAIN-FWD-104",
+      "MAIN-FWD-110",
+      "MAIN-FIX-88"
+    ]
+  },
+  "event_chain": [
+    {
+      "attribution": null,
+      "delta_payoff": null,
+      "event_id": "MAIN-FIX-96",
+      "event_type": "publish",
+      "new_prices": {
+        "L1": "96",
+        "L2": null
+      },
+      "old_prices": {
+        "L1": null,
+        "L2": null
+      },
+      "payoff_after": null,
+      "payoff_before": null,
+      "received_at": "2026-12-04T09:00:03+08:00",
+      "seq": 1,
+      "source": "fixing",
+      "source_time": "2026-12-04T09:00:00+08:00"
+    },
+    {
+      "attribution": null,
+      "delta_payoff": null,
+      "event_id": "MAIN-FWD-104",
+      "event_type": "publish",
+      "new_prices": {
+        "L1": "96",
+        "L2": "104"
+      },
+      "old_prices": {
+        "L1": "96",
+        "L2": null
+      },
+      "payoff_after": "0",
+      "payoff_before": null,
+      "received_at": "2026-12-04T09:05:02+08:00",
+      "seq": 2,
+      "source": "forward",
+      "source_time": "2026-12-04T09:05:00+08:00"
+    },
+    {
+      "attribution": {
+        "average_move": "3",
+        "crosses_strike_boundary": true,
+        "direct_input_effect": "3",
+        "exact_payoff_delta": "3",
+        "new_price": "110",
+        "old_price": "104",
+        "payoff_floor_interaction": "0",
+        "segment_id": "L2",
+        "source": "forward",
+        "strike_threshold_price": "104"
+      },
+      "delta_payoff": "3",
+      "event_id": "MAIN-FWD-110",
+      "event_type": "publish",
+      "new_prices": {
+        "L1": "96",
+        "L2": "110"
+      },
+      "old_prices": {
+        "L1": "96",
+        "L2": "104"
+      },
+      "payoff_after": "3",
+      "payoff_before": "0",
+      "received_at": "2026-12-04T10:00:01+08:00",
+      "seq": 3,
+      "source": "forward",
+      "source_time": "2026-12-04T10:00:00+08:00"
+    },
+    {
+      "attribution": {
+        "average_move": "-4",
+        "crosses_strike_boundary": true,
+        "direct_input_effect": "-4",
+        "exact_payoff_delta": "-3",
+        "new_price": "88",
+        "old_price": "96",
+        "payoff_floor_interaction": "1",
+        "segment_id": "L1",
+        "source": "fixing",
+        "strike_threshold_price": "90"
+      },
+      "delta_payoff": "-3",
+      "event_id": "MAIN-FIX-88",
+      "event_type": "correct",
+      "new_prices": {
+        "L1": "88",
+        "L2": "110"
+      },
+      "old_prices": {
+        "L1": "96",
+        "L2": "110"
+      },
+      "payoff_after": "0",
+      "payoff_before": "3",
+      "received_at": "2026-12-04T10:30:04+08:00",
+      "seq": 4,
+      "source": "fixing",
+      "source_time": "2026-12-04T10:30:00+08:00"
+    }
+  ],
+  "opening_report": {
+    "as_of": "2026-12-04T09:06:00+08:00",
+    "name": "01_open_morning_old_reference_96_104",
+    "snapshot": {
+      "average": "100",
+      "complete": true,
+      "current_event_ids": {
+        "L1": "MAIN-FIX-96",
+        "L2": "MAIN-FWD-104"
+      },
+      "moneyness": "ATM_OR_OTM",
+      "payoff": "0",
+      "phase": "after",
+      "prices": {
+        "L1": "96",
+        "L2": "104"
+      },
+      "provisional": {
+        "L1": true,
+        "L2": false
+      },
+      "segment_status": {
+        "L1": "active",
+        "L2": "active"
+      },
+      "seq": 2,
+      "trigger_event_id": "MAIN-FWD-104",
+      "trigger_received_at": "2026-12-04T09:05:02+08:00",
+      "trigger_source_time": "2026-12-04T09:05:00+08:00"
+    },
+    "visible_event_ids": [
+      "MAIN-FIX-96",
+      "MAIN-FWD-104"
+    ]
+  },
+  "point_in_time_discipline": "Morning and intraday views are reconstructed only from events received by the queried time; a later correction is retained as history but never overwrites the price the trader could have seen earlier.",
+  "report_role": "trader",
+  "report_time": "2026-12-04T10:30:04+08:00",
+  "ticket_id": "ASIAN-MAIN-001"
+}

@@ -1,0 +1,1 @@
+{"broker": "EXTERNAL-BROKER-X", "external": true, "external_trade_id": "EXT-TRADE-X-7781", "fee_amount": "0.80", "fill_id": "EXT-FILL-ALT-001", "filled_at": "2026-12-04T09:20:20+08:00", "note": "一张外部成交：外部经纪人实际成交8手，收费0.80；仍凭本票授权号和时刻重估核销。", "order_id": "HEDGE-ALT-EXT-002", "quantity": "8", "venue": "external"}

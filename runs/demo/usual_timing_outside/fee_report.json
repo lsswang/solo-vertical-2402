@@ -1,0 +1,62 @@
+{
+  "accounting_ledger": [],
+  "decision_rule": "Post only when the fill/order allocation, real quantity/fee, order window, timestamped positive revaluation match and intraday quota all pass; otherwise create pending_review without an accounting entry.",
+  "hedge_evidence": [
+    {
+      "allocated_order_found": true,
+      "allocated_order_ticket_id": "ASIAN-USUAL-001",
+      "annotated_authorization_order_id": "HEDGE-USUAL-001",
+      "broker": "BROKER-DAILY",
+      "external": false,
+      "fee_amount": "1.00",
+      "fill_id": "FILL-USUAL-001",
+      "filled_at": "2026-12-04T10:00:30+08:00",
+      "order_status": "filled",
+      "order_window_end": "2026-12-04T10:05:00+08:00",
+      "order_window_start": "2026-12-04T09:58:00+08:00",
+      "quantity": "10",
+      "venue": "broker"
+    }
+  ],
+  "pending_ids": [
+    "FEE-REG-FEE-USUAL-TIMING-001"
+  ],
+  "posted_total": "0",
+  "quota": {
+    "date": "2026-12-04",
+    "limit": "1.00",
+    "ticket_id": "ASIAN-USUAL-001"
+  },
+  "registrations": [
+    {
+      "annotated_order_id": "HEDGE-USUAL-001",
+      "broker": "BROKER-DAILY",
+      "external": false,
+      "fee_amount": "1.00",
+      "fill_id": "FILL-USUAL-001",
+      "filled_at": "2026-12-04T10:00:30+08:00",
+      "idempotency_key": "FEE-USUAL-TIMING-001",
+      "matched_event_id": null,
+      "matched_revaluation": null,
+      "order_status": "filled",
+      "order_ticket_id": "ASIAN-USUAL-001",
+      "processed_at": "2026-12-04T11:05:00+08:00",
+      "quantity": "10",
+      "quota_consumed_before": "0",
+      "quota_date": "2026-12-04",
+      "quota_limit": "1.00",
+      "quota_remaining_after": "1.00",
+      "reasons": [
+        "no_positive_forward_revaluation_inside_actual_order_window"
+      ],
+      "registration_id": "FEE-REG-FEE-USUAL-TIMING-001",
+      "replayed": false,
+      "status": "pending_review",
+      "ticket_id": "ASIAN-USUAL-001",
+      "venue": "broker"
+    }
+  ],
+  "report_role": "fee_desk",
+  "report_time": "2026-12-04T11:00:01+08:00",
+  "ticket_id": "ASIAN-USUAL-001"
+}

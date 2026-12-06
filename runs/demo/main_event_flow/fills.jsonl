@@ -1,0 +1,1 @@
+{"broker": "BROKER-CN-01", "external": false, "fee_amount": "1.00", "fill_id": "FILL-MAIN-001", "filled_at": "2026-12-04T10:00:20+08:00", "note": "经纪人确实成交的那笔套保；成交时间位于合规窗口内。", "order_id": "HEDGE-MAIN-001", "quantity": "10", "venue": "broker"}

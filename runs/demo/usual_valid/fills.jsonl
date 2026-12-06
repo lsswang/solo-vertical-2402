@@ -1,0 +1,1 @@
+{"broker": "BROKER-DAILY", "external": false, "fee_amount": "1.00", "fill_id": "FILL-USUAL-001", "filled_at": "2026-12-04T10:00:30+08:00", "note": "经纪人确实成交，收费一元；日内可核销额度一元。", "order_id": "HEDGE-USUAL-001", "quantity": "10", "venue": "broker"}

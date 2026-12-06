@@ -1,0 +1,17 @@
+{
+  "currency": "CNY",
+  "discount": "1",
+  "name": "另一张票：撤回/更正先于决定性远期上调，外部成交",
+  "segments": [
+    {
+      "label": "第一段交易所定盘",
+      "segment_id": "L1"
+    },
+    {
+      "label": "第二段公布远期",
+      "segment_id": "L2"
+    }
+  ],
+  "strike": "100",
+  "ticket_id": "ASIAN-ALT-EXT-002"
+}

@@ -1,0 +1,17 @@
+{
+  "currency": "CNY",
+  "discount": "1",
+  "name": "平日用亚式票-报价恢复后成交单错挂未分配授权号",
+  "segments": [
+    {
+      "label": "首期报数/定盘",
+      "segment_id": "L1"
+    },
+    {
+      "label": "下一段远期报价",
+      "segment_id": "L2"
+    }
+  ],
+  "strike": "100",
+  "ticket_id": "ASIAN-USUAL-001"
+}

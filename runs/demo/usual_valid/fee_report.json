@@ -1,0 +1,187 @@
+{
+  "accounting_ledger": [
+    {
+      "amount": "1.00",
+      "credit_account": "2202.BROKER_PAYABLE",
+      "currency": "CNY",
+      "debit_account": "6401.HEDGE_FEE_EXPENSE",
+      "entry_id": "JE-FEE-REG-FEE-USUAL-001-001",
+      "fill_id": "FILL-USUAL-001",
+      "occurred_at": "2026-12-04T10:00:30+08:00",
+      "order_id": "HEDGE-USUAL-001",
+      "posted_at": "2026-12-04T10:01:00+08:00",
+      "registration_id": "FEE-REG-FEE-USUAL-001-001",
+      "source": "broker_fill_with_timestamped_revaluation_match",
+      "ticket_id": "ASIAN-USUAL-001"
+    }
+  ],
+  "decision_rule": "Post only when the fill/order allocation, real quantity/fee, order window, timestamped positive revaluation match and intraday quota all pass; otherwise create pending_review without an accounting entry.",
+  "hedge_evidence": [
+    {
+      "allocated_order_found": true,
+      "allocated_order_ticket_id": "ASIAN-USUAL-001",
+      "annotated_authorization_order_id": "HEDGE-USUAL-001",
+      "broker": "BROKER-DAILY",
+      "external": false,
+      "fee_amount": "1.00",
+      "fill_id": "FILL-USUAL-001",
+      "filled_at": "2026-12-04T10:00:30+08:00",
+      "order_status": "filled",
+      "order_window_end": "2026-12-04T10:05:00+08:00",
+      "order_window_start": "2026-12-04T09:58:00+08:00",
+      "quantity": "10",
+      "venue": "broker"
+    }
+  ],
+  "pending_ids": [],
+  "posted_total": "1.00",
+  "quota": {
+    "date": "2026-12-04",
+    "limit": "1.00",
+    "ticket_id": "ASIAN-USUAL-001"
+  },
+  "registrations": [
+    {
+      "accounting_entry": {
+        "amount": "1.00",
+        "credit_account": "2202.BROKER_PAYABLE",
+        "currency": "CNY",
+        "debit_account": "6401.HEDGE_FEE_EXPENSE",
+        "entry_id": "JE-FEE-REG-FEE-USUAL-001-001",
+        "fill_id": "FILL-USUAL-001",
+        "occurred_at": "2026-12-04T10:00:30+08:00",
+        "order_id": "HEDGE-USUAL-001",
+        "posted_at": "2026-12-04T10:01:00+08:00",
+        "registration_id": "FEE-REG-FEE-USUAL-001-001",
+        "source": "broker_fill_with_timestamped_revaluation_match",
+        "ticket_id": "ASIAN-USUAL-001"
+      },
+      "accounting_entry_id": "JE-FEE-REG-FEE-USUAL-001-001",
+      "annotated_order_id": "HEDGE-USUAL-001",
+      "broker": "BROKER-DAILY",
+      "external": false,
+      "fee_amount": "1.00",
+      "fill_id": "FILL-USUAL-001",
+      "filled_at": "2026-12-04T10:00:30+08:00",
+      "idempotency_key": "FEE-USUAL-001-001",
+      "matched_event_id": "USUAL-FWD-108",
+      "matched_revaluation": {
+        "after_payoff": "4",
+        "attribution": {
+          "average_move": "1",
+          "crosses_strike_boundary": false,
+          "direct_input_effect": "1",
+          "exact_payoff_delta": "1",
+          "new_price": "108",
+          "old_price": "106",
+          "payoff_floor_interaction": "0",
+          "segment_id": "L2",
+          "source": "forward",
+          "strike_threshold_price": "100"
+        },
+        "before_payoff": "3",
+        "delta_payoff": "1",
+        "event_id": "USUAL-FWD-108",
+        "event_time": "2026-12-04T10:00:00+08:00",
+        "new_prices": {
+          "L1": "100",
+          "L2": "108"
+        },
+        "old_prices": {
+          "L1": "100",
+          "L2": "106"
+        },
+        "segment_id": "L2",
+        "seq": 3,
+        "source": "forward"
+      },
+      "order_status": "filled",
+      "order_ticket_id": "ASIAN-USUAL-001",
+      "processed_at": "2026-12-04T10:01:00+08:00",
+      "quantity": "10",
+      "quota_consumed_before": "0",
+      "quota_date": "2026-12-04",
+      "quota_limit": "1.00",
+      "quota_remaining_after": "0.00",
+      "reasons": [],
+      "registration_id": "FEE-REG-FEE-USUAL-001-001",
+      "replayed": false,
+      "status": "posted",
+      "ticket_id": "ASIAN-USUAL-001",
+      "venue": "broker"
+    },
+    {
+      "accounting_entry": {
+        "amount": "1.00",
+        "credit_account": "2202.BROKER_PAYABLE",
+        "currency": "CNY",
+        "debit_account": "6401.HEDGE_FEE_EXPENSE",
+        "entry_id": "JE-FEE-REG-FEE-USUAL-001-001",
+        "fill_id": "FILL-USUAL-001",
+        "occurred_at": "2026-12-04T10:00:30+08:00",
+        "order_id": "HEDGE-USUAL-001",
+        "posted_at": "2026-12-04T10:01:00+08:00",
+        "registration_id": "FEE-REG-FEE-USUAL-001-001",
+        "source": "broker_fill_with_timestamped_revaluation_match",
+        "ticket_id": "ASIAN-USUAL-001"
+      },
+      "accounting_entry_id": "JE-FEE-REG-FEE-USUAL-001-001",
+      "annotated_order_id": "HEDGE-USUAL-001",
+      "broker": "BROKER-DAILY",
+      "decision": "idempotent_replay",
+      "external": false,
+      "fee_amount": "1.00",
+      "fill_id": "FILL-USUAL-001",
+      "filled_at": "2026-12-04T10:00:30+08:00",
+      "idempotency_key": "FEE-USUAL-001-001",
+      "matched_event_id": "USUAL-FWD-108",
+      "matched_revaluation": {
+        "after_payoff": "4",
+        "attribution": {
+          "average_move": "1",
+          "crosses_strike_boundary": false,
+          "direct_input_effect": "1",
+          "exact_payoff_delta": "1",
+          "new_price": "108",
+          "old_price": "106",
+          "payoff_floor_interaction": "0",
+          "segment_id": "L2",
+          "source": "forward",
+          "strike_threshold_price": "100"
+        },
+        "before_payoff": "3",
+        "delta_payoff": "1",
+        "event_id": "USUAL-FWD-108",
+        "event_time": "2026-12-04T10:00:00+08:00",
+        "new_prices": {
+          "L1": "100",
+          "L2": "108"
+        },
+        "old_prices": {
+          "L1": "100",
+          "L2": "106"
+        },
+        "segment_id": "L2",
+        "seq": 3,
+        "source": "forward"
+      },
+      "order_status": "filled",
+      "order_ticket_id": "ASIAN-USUAL-001",
+      "processed_at": "2026-12-04T10:01:00+08:00",
+      "quantity": "10",
+      "quota_consumed_before": "0",
+      "quota_date": "2026-12-04",
+      "quota_limit": "1.00",
+      "quota_remaining_after": "0.00",
+      "reasons": [],
+      "registration_id": "FEE-REG-FEE-USUAL-001-001",
+      "replayed": true,
+      "status": "posted",
+      "ticket_id": "ASIAN-USUAL-001",
+      "venue": "broker"
+    }
+  ],
+  "report_role": "fee_desk",
+  "report_time": "2026-12-04T10:00:01+08:00",
+  "ticket_id": "ASIAN-USUAL-001"
+}

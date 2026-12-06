@@ -1,0 +1,1147 @@
+{
+  "spec_name": "main-event-by-event",
+  "run_mode": "event_by_event_then_close_audit",
+  "state_dir": "runs/demo/main_event_flow",
+  "ticket": {
+    "ticket_id": "ASIAN-MAIN-001",
+    "name": "亚式保护票：早盘96、远期104→110、首段更正88",
+    "strike": "100",
+    "discount": "1",
+    "currency": "CNY",
+    "segments": [
+      {
+        "segment_id": "L1",
+        "label": "第一段交易所定盘"
+      },
+      {
+        "segment_id": "L2",
+        "label": "剩余公布远期"
+      }
+    ]
+  },
+  "valuation_rule": {
+    "average": "equal_weight_mean_of_active_fixings_and_published_forwards",
+    "payoff": "max(average-strike, 0)",
+    "discount": "1"
+  },
+  "trace": {
+    "ticket_id": "ASIAN-MAIN-001",
+    "initial": {
+      "seq": 0,
+      "phase": "initial",
+      "trigger_event_id": null,
+      "trigger_source_time": null,
+      "trigger_received_at": null,
+      "prices": {
+        "L1": null,
+        "L2": null
+      },
+      "provisional": {
+        "L1": false,
+        "L2": false
+      },
+      "segment_status": {
+        "L1": "missing",
+        "L2": "missing"
+      },
+      "current_event_ids": {
+        "L1": null,
+        "L2": null
+      },
+      "complete": false,
+      "average": null,
+      "payoff": null,
+      "moneyness": "INCOMPLETE"
+    },
+    "steps": [
+      {
+        "seq": 1,
+        "event": {
+          "event_id": "MAIN-FIX-96",
+          "ticket_id": "ASIAN-MAIN-001",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "publish",
+          "value": "96",
+          "source_time": "2026-12-04T09:00:00+08:00",
+          "received_at": "2026-12-04T09:00:03+08:00",
+          "sequence": null,
+          "provisional": true,
+          "replaces_event_id": null,
+          "publisher": "EXCHANGE",
+          "note": "第一段早盘先报96；当时作为暂定定盘可见，事后被更正，原报数保留。"
+        },
+        "before": {
+          "seq": 0,
+          "phase": "before",
+          "trigger_event_id": "MAIN-FIX-96",
+          "trigger_source_time": "2026-12-04T09:00:00+08:00",
+          "trigger_received_at": "2026-12-04T09:00:03+08:00",
+          "prices": {
+            "L1": null,
+            "L2": null
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "segment_status": {
+            "L1": "missing",
+            "L2": "missing"
+          },
+          "current_event_ids": {
+            "L1": null,
+            "L2": null
+          },
+          "complete": false,
+          "average": null,
+          "payoff": null,
+          "moneyness": "INCOMPLETE"
+        },
+        "after": {
+          "seq": 1,
+          "phase": "after",
+          "trigger_event_id": "MAIN-FIX-96",
+          "trigger_source_time": "2026-12-04T09:00:00+08:00",
+          "trigger_received_at": "2026-12-04T09:00:03+08:00",
+          "prices": {
+            "L1": "96",
+            "L2": null
+          },
+          "provisional": {
+            "L1": true,
+            "L2": false
+          },
+          "segment_status": {
+            "L1": "active",
+            "L2": "missing"
+          },
+          "current_event_ids": {
+            "L1": "MAIN-FIX-96",
+            "L2": null
+          },
+          "complete": false,
+          "average": null,
+          "payoff": null,
+          "moneyness": "INCOMPLETE"
+        },
+        "delta_average": null,
+        "delta_payoff": null,
+        "attribution": null
+      },
+      {
+        "seq": 2,
+        "event": {
+          "event_id": "MAIN-FWD-104",
+          "ticket_id": "ASIAN-MAIN-001",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "104",
+          "source_time": "2026-12-04T09:05:00+08:00",
+          "received_at": "2026-12-04T09:05:02+08:00",
+          "sequence": null,
+          "provisional": false,
+          "replaces_event_id": null,
+          "publisher": "FORWARD-DESK",
+          "note": "开盘时剩余远期报价104；与旧定盘96等权平均恰为100。"
+        },
+        "before": {
+          "seq": 1,
+          "phase": "before",
+          "trigger_event_id": "MAIN-FWD-104",
+          "trigger_source_time": "2026-12-04T09:05:00+08:00",
+          "trigger_received_at": "2026-12-04T09:05:02+08:00",
+          "prices": {
+            "L1": "96",
+            "L2": null
+          },
+          "provisional": {
+            "L1": true,
+            "L2": false
+          },
+          "segment_status": {
+            "L1": "active",
+            "L2": "missing"
+          },
+          "current_event_ids": {
+            "L1": "MAIN-FIX-96",
+            "L2": null
+          },
+          "complete": false,
+          "average": null,
+          "payoff": null,
+          "moneyness": "INCOMPLETE"
+        },
+        "after": {
+          "seq": 2,
+          "phase": "after",
+          "trigger_event_id": "MAIN-FWD-104",
+          "trigger_source_time": "2026-12-04T09:05:00+08:00",
+          "trigger_received_at": "2026-12-04T09:05:02+08:00",
+          "prices": {
+            "L1": "96",
+            "L2": "104"
+          },
+          "provisional": {
+            "L1": true,
+            "L2": false
+          },
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "current_event_ids": {
+            "L1": "MAIN-FIX-96",
+            "L2": "MAIN-FWD-104"
+          },
+          "complete": true,
+          "average": "100",
+          "payoff": "0",
+          "moneyness": "ATM_OR_OTM"
+        },
+        "delta_average": null,
+        "delta_payoff": null,
+        "attribution": null
+      },
+      {
+        "seq": 3,
+        "event": {
+          "event_id": "MAIN-FWD-110",
+          "ticket_id": "ASIAN-MAIN-001",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "110",
+          "source_time": "2026-12-04T10:00:00+08:00",
+          "received_at": "2026-12-04T10:00:01+08:00",
+          "sequence": null,
+          "provisional": false,
+          "replaces_event_id": null,
+          "publisher": "FORWARD-DESK",
+          "note": "后期远期由104抬至110；在当时可见的96定盘下票面价值由0升至3。"
+        },
+        "before": {
+          "seq": 2,
+          "phase": "before",
+          "trigger_event_id": "MAIN-FWD-110",
+          "trigger_source_time": "2026-12-04T10:00:00+08:00",
+          "trigger_received_at": "2026-12-04T10:00:01+08:00",
+          "prices": {
+            "L1": "96",
+            "L2": "104"
+          },
+          "provisional": {
+            "L1": true,
+            "L2": false
+          },
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "current_event_ids": {
+            "L1": "MAIN-FIX-96",
+            "L2": "MAIN-FWD-104"
+          },
+          "complete": true,
+          "average": "100",
+          "payoff": "0",
+          "moneyness": "ATM_OR_OTM"
+        },
+        "after": {
+          "seq": 3,
+          "phase": "after",
+          "trigger_event_id": "MAIN-FWD-110",
+          "trigger_source_time": "2026-12-04T10:00:00+08:00",
+          "trigger_received_at": "2026-12-04T10:00:01+08:00",
+          "prices": {
+            "L1": "96",
+            "L2": "110"
+          },
+          "provisional": {
+            "L1": true,
+            "L2": false
+          },
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "current_event_ids": {
+            "L1": "MAIN-FIX-96",
+            "L2": "MAIN-FWD-110"
+          },
+          "complete": true,
+          "average": "103",
+          "payoff": "3",
+          "moneyness": "ITM"
+        },
+        "delta_average": "3",
+        "delta_payoff": "3",
+        "attribution": {
+          "segment_id": "L2",
+          "source": "forward",
+          "old_price": "104",
+          "new_price": "110",
+          "strike_threshold_price": "104",
+          "average_move": "3",
+          "exact_payoff_delta": "3",
+          "direct_input_effect": "3",
+          "payoff_floor_interaction": "0",
+          "crosses_strike_boundary": true
+        }
+      },
+      {
+        "seq": 4,
+        "event": {
+          "event_id": "MAIN-FIX-88",
+          "ticket_id": "ASIAN-MAIN-001",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "correct",
+          "value": "88",
+          "source_time": "2026-12-04T10:30:00+08:00",
+          "received_at": "2026-12-04T10:30:04+08:00",
+          "sequence": null,
+          "provisional": false,
+          "replaces_event_id": "MAIN-FIX-96",
+          "publisher": "EXCHANGE",
+          "note": "随后首段更正为88；日终正稿下平均99，票面价值回到0。"
+        },
+        "before": {
+          "seq": 3,
+          "phase": "before",
+          "trigger_event_id": "MAIN-FIX-88",
+          "trigger_source_time": "2026-12-04T10:30:00+08:00",
+          "trigger_received_at": "2026-12-04T10:30:04+08:00",
+          "prices": {
+            "L1": "96",
+            "L2": "110"
+          },
+          "provisional": {
+            "L1": true,
+            "L2": false
+          },
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "current_event_ids": {
+            "L1": "MAIN-FIX-96",
+            "L2": "MAIN-FWD-110"
+          },
+          "complete": true,
+          "average": "103",
+          "payoff": "3",
+          "moneyness": "ITM"
+        },
+        "after": {
+          "seq": 4,
+          "phase": "after",
+          "trigger_event_id": "MAIN-FIX-88",
+          "trigger_source_time": "2026-12-04T10:30:00+08:00",
+          "trigger_received_at": "2026-12-04T10:30:04+08:00",
+          "prices": {
+            "L1": "88",
+            "L2": "110"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "segment_status": {
+            "L1": "corrected",
+            "L2": "active"
+          },
+          "current_event_ids": {
+            "L1": "MAIN-FIX-88",
+            "L2": "MAIN-FWD-110"
+          },
+          "complete": true,
+          "average": "99",
+          "payoff": "0",
+          "moneyness": "ATM_OR_OTM"
+        },
+        "delta_average": "-4",
+        "delta_payoff": "-3",
+        "attribution": {
+          "segment_id": "L1",
+          "source": "fixing",
+          "old_price": "96",
+          "new_price": "88",
+          "strike_threshold_price": "90",
+          "average_move": "-4",
+          "exact_payoff_delta": "-3",
+          "direct_input_effect": "-4",
+          "payoff_floor_interaction": "1",
+          "crosses_strike_boundary": true
+        }
+      }
+    ],
+    "final": {
+      "seq": 4,
+      "phase": "after",
+      "trigger_event_id": "MAIN-FIX-88",
+      "trigger_source_time": "2026-12-04T10:30:00+08:00",
+      "trigger_received_at": "2026-12-04T10:30:04+08:00",
+      "prices": {
+        "L1": "88",
+        "L2": "110"
+      },
+      "provisional": {
+        "L1": false,
+        "L2": false
+      },
+      "segment_status": {
+        "L1": "corrected",
+        "L2": "active"
+      },
+      "current_event_ids": {
+        "L1": "MAIN-FIX-88",
+        "L2": "MAIN-FWD-110"
+      },
+      "complete": true,
+      "average": "99",
+      "payoff": "0",
+      "moneyness": "ATM_OR_OTM"
+    }
+  },
+  "interaction_attribution": {
+    "available": true,
+    "baseline_snapshot_seq": 2,
+    "baseline_prices": {
+      "L1": "96",
+      "L2": "104"
+    },
+    "final_prices": {
+      "L1": "88",
+      "L2": "110"
+    },
+    "total_payoff_delta": "0",
+    "one_at_a_time_effects": {
+      "L1": "0",
+      "L2": "3"
+    },
+    "one_at_a_time_sum": "3",
+    "cross_segment_interaction_residual": "-3",
+    "shapley_attribution": {
+      "L1": "-1.5",
+      "L2": "1.5"
+    }
+  },
+  "point_in_time": [
+    {
+      "name": "01_open_morning_old_reference_96_104",
+      "as_of": "2026-12-04T09:06:00+08:00",
+      "visible_event_ids": [
+        "MAIN-FIX-96",
+        "MAIN-FWD-104"
+      ],
+      "snapshot": {
+        "seq": 2,
+        "phase": "after",
+        "trigger_event_id": "MAIN-FWD-104",
+        "trigger_source_time": "2026-12-04T09:05:00+08:00",
+        "trigger_received_at": "2026-12-04T09:05:02+08:00",
+        "prices": {
+          "L1": "96",
+          "L2": "104"
+        },
+        "provisional": {
+          "L1": true,
+          "L2": false
+        },
+        "segment_status": {
+          "L1": "active",
+          "L2": "active"
+        },
+        "current_event_ids": {
+          "L1": "MAIN-FIX-96",
+          "L2": "MAIN-FWD-104"
+        },
+        "complete": true,
+        "average": "100",
+        "payoff": "0",
+        "moneyness": "ATM_OR_OTM"
+      }
+    },
+    {
+      "name": "02_after_forward_110_while_fix_96",
+      "as_of": "2026-12-04T10:00:30+08:00",
+      "visible_event_ids": [
+        "MAIN-FIX-96",
+        "MAIN-FWD-104",
+        "MAIN-FWD-110"
+      ],
+      "snapshot": {
+        "seq": 3,
+        "phase": "after",
+        "trigger_event_id": "MAIN-FWD-110",
+        "trigger_source_time": "2026-12-04T10:00:00+08:00",
+        "trigger_received_at": "2026-12-04T10:00:01+08:00",
+        "prices": {
+          "L1": "96",
+          "L2": "110"
+        },
+        "provisional": {
+          "L1": true,
+          "L2": false
+        },
+        "segment_status": {
+          "L1": "active",
+          "L2": "active"
+        },
+        "current_event_ids": {
+          "L1": "MAIN-FIX-96",
+          "L2": "MAIN-FWD-110"
+        },
+        "complete": true,
+        "average": "103",
+        "payoff": "3",
+        "moneyness": "ITM"
+      }
+    },
+    {
+      "name": "03_close_after_correction_88_110",
+      "as_of": "2026-12-04T10:31:00+08:00",
+      "visible_event_ids": [
+        "MAIN-FIX-96",
+        "MAIN-FWD-104",
+        "MAIN-FWD-110",
+        "MAIN-FIX-88"
+      ],
+      "snapshot": {
+        "seq": 4,
+        "phase": "after",
+        "trigger_event_id": "MAIN-FIX-88",
+        "trigger_source_time": "2026-12-04T10:30:00+08:00",
+        "trigger_received_at": "2026-12-04T10:30:04+08:00",
+        "prices": {
+          "L1": "88",
+          "L2": "110"
+        },
+        "provisional": {
+          "L1": false,
+          "L2": false
+        },
+        "segment_status": {
+          "L1": "corrected",
+          "L2": "active"
+        },
+        "current_event_ids": {
+          "L1": "MAIN-FIX-88",
+          "L2": "MAIN-FWD-110"
+        },
+        "complete": true,
+        "average": "99",
+        "payoff": "0",
+        "moneyness": "ATM_OR_OTM"
+      }
+    }
+  ],
+  "fee_outcomes": [
+    {
+      "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+      "idempotency_key": "FEE-MAIN-001-20261204",
+      "fill_id": "FILL-MAIN-001",
+      "annotated_order_id": "HEDGE-MAIN-001",
+      "ticket_id": "ASIAN-MAIN-001",
+      "broker": "BROKER-CN-01",
+      "venue": "broker",
+      "external": false,
+      "quantity": "10",
+      "fee_amount": "1.00",
+      "filled_at": "2026-12-04T10:00:20+08:00",
+      "order_ticket_id": "ASIAN-MAIN-001",
+      "order_status": "filled",
+      "status": "posted",
+      "replayed": false,
+      "reasons": [],
+      "matched_event_id": "MAIN-FWD-110",
+      "matched_revaluation": {
+        "seq": 3,
+        "event_id": "MAIN-FWD-110",
+        "source": "forward",
+        "segment_id": "L2",
+        "event_time": "2026-12-04T10:00:00+08:00",
+        "old_prices": {
+          "L1": "96",
+          "L2": "104"
+        },
+        "new_prices": {
+          "L1": "96",
+          "L2": "110"
+        },
+        "before_payoff": "0",
+        "after_payoff": "3",
+        "delta_payoff": "3",
+        "attribution": {
+          "segment_id": "L2",
+          "source": "forward",
+          "old_price": "104",
+          "new_price": "110",
+          "strike_threshold_price": "104",
+          "average_move": "3",
+          "exact_payoff_delta": "3",
+          "direct_input_effect": "3",
+          "payoff_floor_interaction": "0",
+          "crosses_strike_boundary": true
+        }
+      },
+      "quota_date": "2026-12-04",
+      "quota_limit": "1.00",
+      "quota_consumed_before": "0",
+      "quota_remaining_after": "0.00",
+      "processed_at": "2026-12-04T10:01:00+08:00",
+      "accounting_entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+      "accounting_entry": {
+        "entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+        "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+        "ticket_id": "ASIAN-MAIN-001",
+        "fill_id": "FILL-MAIN-001",
+        "order_id": "HEDGE-MAIN-001",
+        "occurred_at": "2026-12-04T10:00:20+08:00",
+        "posted_at": "2026-12-04T10:01:00+08:00",
+        "debit_account": "6401.HEDGE_FEE_EXPENSE",
+        "credit_account": "2202.BROKER_PAYABLE",
+        "amount": "1.00",
+        "currency": "CNY",
+        "source": "broker_fill_with_timestamped_revaluation_match"
+      }
+    },
+    {
+      "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+      "idempotency_key": "FEE-MAIN-001-20261204",
+      "fill_id": "FILL-MAIN-001",
+      "annotated_order_id": "HEDGE-MAIN-001",
+      "ticket_id": "ASIAN-MAIN-001",
+      "broker": "BROKER-CN-01",
+      "venue": "broker",
+      "external": false,
+      "quantity": "10",
+      "fee_amount": "1.00",
+      "filled_at": "2026-12-04T10:00:20+08:00",
+      "order_ticket_id": "ASIAN-MAIN-001",
+      "order_status": "filled",
+      "status": "posted",
+      "replayed": true,
+      "reasons": [],
+      "matched_event_id": "MAIN-FWD-110",
+      "matched_revaluation": {
+        "seq": 3,
+        "event_id": "MAIN-FWD-110",
+        "source": "forward",
+        "segment_id": "L2",
+        "event_time": "2026-12-04T10:00:00+08:00",
+        "old_prices": {
+          "L1": "96",
+          "L2": "104"
+        },
+        "new_prices": {
+          "L1": "96",
+          "L2": "110"
+        },
+        "before_payoff": "0",
+        "after_payoff": "3",
+        "delta_payoff": "3",
+        "attribution": {
+          "segment_id": "L2",
+          "source": "forward",
+          "old_price": "104",
+          "new_price": "110",
+          "strike_threshold_price": "104",
+          "average_move": "3",
+          "exact_payoff_delta": "3",
+          "direct_input_effect": "3",
+          "payoff_floor_interaction": "0",
+          "crosses_strike_boundary": true
+        }
+      },
+      "quota_date": "2026-12-04",
+      "quota_limit": "1.00",
+      "quota_consumed_before": "0",
+      "quota_remaining_after": "0.00",
+      "processed_at": "2026-12-04T10:01:00+08:00",
+      "accounting_entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+      "accounting_entry": {
+        "entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+        "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+        "ticket_id": "ASIAN-MAIN-001",
+        "fill_id": "FILL-MAIN-001",
+        "order_id": "HEDGE-MAIN-001",
+        "occurred_at": "2026-12-04T10:00:20+08:00",
+        "posted_at": "2026-12-04T10:01:00+08:00",
+        "debit_account": "6401.HEDGE_FEE_EXPENSE",
+        "credit_account": "2202.BROKER_PAYABLE",
+        "amount": "1.00",
+        "currency": "CNY",
+        "source": "broker_fill_with_timestamped_revaluation_match"
+      },
+      "decision": "idempotent_replay"
+    }
+  ],
+  "fee_ledger": [
+    {
+      "entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+      "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+      "ticket_id": "ASIAN-MAIN-001",
+      "fill_id": "FILL-MAIN-001",
+      "order_id": "HEDGE-MAIN-001",
+      "occurred_at": "2026-12-04T10:00:20+08:00",
+      "posted_at": "2026-12-04T10:01:00+08:00",
+      "debit_account": "6401.HEDGE_FEE_EXPENSE",
+      "credit_account": "2202.BROKER_PAYABLE",
+      "amount": "1.00",
+      "currency": "CNY",
+      "source": "broker_fill_with_timestamped_revaluation_match"
+    }
+  ],
+  "trader_report": {
+    "report_role": "trader",
+    "ticket_id": "ASIAN-MAIN-001",
+    "report_time": "2026-12-04T10:30:04+08:00",
+    "opening_report": {
+      "name": "01_open_morning_old_reference_96_104",
+      "as_of": "2026-12-04T09:06:00+08:00",
+      "visible_event_ids": [
+        "MAIN-FIX-96",
+        "MAIN-FWD-104"
+      ],
+      "snapshot": {
+        "seq": 2,
+        "phase": "after",
+        "trigger_event_id": "MAIN-FWD-104",
+        "trigger_source_time": "2026-12-04T09:05:00+08:00",
+        "trigger_received_at": "2026-12-04T09:05:02+08:00",
+        "prices": {
+          "L1": "96",
+          "L2": "104"
+        },
+        "provisional": {
+          "L1": true,
+          "L2": false
+        },
+        "segment_status": {
+          "L1": "active",
+          "L2": "active"
+        },
+        "current_event_ids": {
+          "L1": "MAIN-FIX-96",
+          "L2": "MAIN-FWD-104"
+        },
+        "complete": true,
+        "average": "100",
+        "payoff": "0",
+        "moneyness": "ATM_OR_OTM"
+      }
+    },
+    "closing_report": {
+      "as_of": "2026-12-04T10:30:04+08:00",
+      "visible_event_ids": [
+        "MAIN-FIX-96",
+        "MAIN-FWD-104",
+        "MAIN-FWD-110",
+        "MAIN-FIX-88"
+      ],
+      "snapshot": {
+        "seq": 4,
+        "phase": "after",
+        "trigger_event_id": "MAIN-FIX-88",
+        "trigger_source_time": "2026-12-04T10:30:00+08:00",
+        "trigger_received_at": "2026-12-04T10:30:04+08:00",
+        "prices": {
+          "L1": "88",
+          "L2": "110"
+        },
+        "provisional": {
+          "L1": false,
+          "L2": false
+        },
+        "segment_status": {
+          "L1": "corrected",
+          "L2": "active"
+        },
+        "current_event_ids": {
+          "L1": "MAIN-FIX-88",
+          "L2": "MAIN-FWD-110"
+        },
+        "complete": true,
+        "average": "99",
+        "payoff": "0",
+        "moneyness": "ATM_OR_OTM"
+      }
+    },
+    "book_value_open": "0",
+    "book_value_close": "0",
+    "event_chain": [
+      {
+        "seq": 1,
+        "event_id": "MAIN-FIX-96",
+        "source": "fixing",
+        "event_type": "publish",
+        "source_time": "2026-12-04T09:00:00+08:00",
+        "received_at": "2026-12-04T09:00:03+08:00",
+        "old_prices": {
+          "L1": null,
+          "L2": null
+        },
+        "new_prices": {
+          "L1": "96",
+          "L2": null
+        },
+        "payoff_before": null,
+        "payoff_after": null,
+        "delta_payoff": null,
+        "attribution": null
+      },
+      {
+        "seq": 2,
+        "event_id": "MAIN-FWD-104",
+        "source": "forward",
+        "event_type": "publish",
+        "source_time": "2026-12-04T09:05:00+08:00",
+        "received_at": "2026-12-04T09:05:02+08:00",
+        "old_prices": {
+          "L1": "96",
+          "L2": null
+        },
+        "new_prices": {
+          "L1": "96",
+          "L2": "104"
+        },
+        "payoff_before": null,
+        "payoff_after": "0",
+        "delta_payoff": null,
+        "attribution": null
+      },
+      {
+        "seq": 3,
+        "event_id": "MAIN-FWD-110",
+        "source": "forward",
+        "event_type": "publish",
+        "source_time": "2026-12-04T10:00:00+08:00",
+        "received_at": "2026-12-04T10:00:01+08:00",
+        "old_prices": {
+          "L1": "96",
+          "L2": "104"
+        },
+        "new_prices": {
+          "L1": "96",
+          "L2": "110"
+        },
+        "payoff_before": "0",
+        "payoff_after": "3",
+        "delta_payoff": "3",
+        "attribution": {
+          "segment_id": "L2",
+          "source": "forward",
+          "old_price": "104",
+          "new_price": "110",
+          "strike_threshold_price": "104",
+          "average_move": "3",
+          "exact_payoff_delta": "3",
+          "direct_input_effect": "3",
+          "payoff_floor_interaction": "0",
+          "crosses_strike_boundary": true
+        }
+      },
+      {
+        "seq": 4,
+        "event_id": "MAIN-FIX-88",
+        "source": "fixing",
+        "event_type": "correct",
+        "source_time": "2026-12-04T10:30:00+08:00",
+        "received_at": "2026-12-04T10:30:04+08:00",
+        "old_prices": {
+          "L1": "96",
+          "L2": "110"
+        },
+        "new_prices": {
+          "L1": "88",
+          "L2": "110"
+        },
+        "payoff_before": "3",
+        "payoff_after": "0",
+        "delta_payoff": "-3",
+        "attribution": {
+          "segment_id": "L1",
+          "source": "fixing",
+          "old_price": "96",
+          "new_price": "88",
+          "strike_threshold_price": "90",
+          "average_move": "-4",
+          "exact_payoff_delta": "-3",
+          "direct_input_effect": "-4",
+          "payoff_floor_interaction": "1",
+          "crosses_strike_boundary": true
+        }
+      }
+    ],
+    "point_in_time_discipline": "Morning and intraday views are reconstructed only from events received by the queried time; a later correction is retained as history but never overwrites the price the trader could have seen earlier."
+  },
+  "fee_desk_report": {
+    "report_role": "fee_desk",
+    "ticket_id": "ASIAN-MAIN-001",
+    "report_time": "2026-12-04T10:30:04+08:00",
+    "quota": {
+      "ticket_id": "ASIAN-MAIN-001",
+      "date": "2026-12-04",
+      "limit": "1.00"
+    },
+    "registrations": [
+      {
+        "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+        "idempotency_key": "FEE-MAIN-001-20261204",
+        "fill_id": "FILL-MAIN-001",
+        "annotated_order_id": "HEDGE-MAIN-001",
+        "ticket_id": "ASIAN-MAIN-001",
+        "broker": "BROKER-CN-01",
+        "venue": "broker",
+        "external": false,
+        "quantity": "10",
+        "fee_amount": "1.00",
+        "filled_at": "2026-12-04T10:00:20+08:00",
+        "order_ticket_id": "ASIAN-MAIN-001",
+        "order_status": "filled",
+        "status": "posted",
+        "replayed": false,
+        "reasons": [],
+        "matched_event_id": "MAIN-FWD-110",
+        "matched_revaluation": {
+          "seq": 3,
+          "event_id": "MAIN-FWD-110",
+          "source": "forward",
+          "segment_id": "L2",
+          "event_time": "2026-12-04T10:00:00+08:00",
+          "old_prices": {
+            "L1": "96",
+            "L2": "104"
+          },
+          "new_prices": {
+            "L1": "96",
+            "L2": "110"
+          },
+          "before_payoff": "0",
+          "after_payoff": "3",
+          "delta_payoff": "3",
+          "attribution": {
+            "segment_id": "L2",
+            "source": "forward",
+            "old_price": "104",
+            "new_price": "110",
+            "strike_threshold_price": "104",
+            "average_move": "3",
+            "exact_payoff_delta": "3",
+            "direct_input_effect": "3",
+            "payoff_floor_interaction": "0",
+            "crosses_strike_boundary": true
+          }
+        },
+        "quota_date": "2026-12-04",
+        "quota_limit": "1.00",
+        "quota_consumed_before": "0",
+        "quota_remaining_after": "0.00",
+        "processed_at": "2026-12-04T10:01:00+08:00",
+        "accounting_entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+        "accounting_entry": {
+          "entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+          "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+          "ticket_id": "ASIAN-MAIN-001",
+          "fill_id": "FILL-MAIN-001",
+          "order_id": "HEDGE-MAIN-001",
+          "occurred_at": "2026-12-04T10:00:20+08:00",
+          "posted_at": "2026-12-04T10:01:00+08:00",
+          "debit_account": "6401.HEDGE_FEE_EXPENSE",
+          "credit_account": "2202.BROKER_PAYABLE",
+          "amount": "1.00",
+          "currency": "CNY",
+          "source": "broker_fill_with_timestamped_revaluation_match"
+        }
+      },
+      {
+        "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+        "idempotency_key": "FEE-MAIN-001-20261204",
+        "fill_id": "FILL-MAIN-001",
+        "annotated_order_id": "HEDGE-MAIN-001",
+        "ticket_id": "ASIAN-MAIN-001",
+        "broker": "BROKER-CN-01",
+        "venue": "broker",
+        "external": false,
+        "quantity": "10",
+        "fee_amount": "1.00",
+        "filled_at": "2026-12-04T10:00:20+08:00",
+        "order_ticket_id": "ASIAN-MAIN-001",
+        "order_status": "filled",
+        "status": "posted",
+        "replayed": true,
+        "reasons": [],
+        "matched_event_id": "MAIN-FWD-110",
+        "matched_revaluation": {
+          "seq": 3,
+          "event_id": "MAIN-FWD-110",
+          "source": "forward",
+          "segment_id": "L2",
+          "event_time": "2026-12-04T10:00:00+08:00",
+          "old_prices": {
+            "L1": "96",
+            "L2": "104"
+          },
+          "new_prices": {
+            "L1": "96",
+            "L2": "110"
+          },
+          "before_payoff": "0",
+          "after_payoff": "3",
+          "delta_payoff": "3",
+          "attribution": {
+            "segment_id": "L2",
+            "source": "forward",
+            "old_price": "104",
+            "new_price": "110",
+            "strike_threshold_price": "104",
+            "average_move": "3",
+            "exact_payoff_delta": "3",
+            "direct_input_effect": "3",
+            "payoff_floor_interaction": "0",
+            "crosses_strike_boundary": true
+          }
+        },
+        "quota_date": "2026-12-04",
+        "quota_limit": "1.00",
+        "quota_consumed_before": "0",
+        "quota_remaining_after": "0.00",
+        "processed_at": "2026-12-04T10:01:00+08:00",
+        "accounting_entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+        "accounting_entry": {
+          "entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+          "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+          "ticket_id": "ASIAN-MAIN-001",
+          "fill_id": "FILL-MAIN-001",
+          "order_id": "HEDGE-MAIN-001",
+          "occurred_at": "2026-12-04T10:00:20+08:00",
+          "posted_at": "2026-12-04T10:01:00+08:00",
+          "debit_account": "6401.HEDGE_FEE_EXPENSE",
+          "credit_account": "2202.BROKER_PAYABLE",
+          "amount": "1.00",
+          "currency": "CNY",
+          "source": "broker_fill_with_timestamped_revaluation_match"
+        },
+        "decision": "idempotent_replay"
+      }
+    ],
+    "accounting_ledger": [
+      {
+        "entry_id": "JE-FEE-REG-FEE-MAIN-001-20261204",
+        "registration_id": "FEE-REG-FEE-MAIN-001-20261204",
+        "ticket_id": "ASIAN-MAIN-001",
+        "fill_id": "FILL-MAIN-001",
+        "order_id": "HEDGE-MAIN-001",
+        "occurred_at": "2026-12-04T10:00:20+08:00",
+        "posted_at": "2026-12-04T10:01:00+08:00",
+        "debit_account": "6401.HEDGE_FEE_EXPENSE",
+        "credit_account": "2202.BROKER_PAYABLE",
+        "amount": "1.00",
+        "currency": "CNY",
+        "source": "broker_fill_with_timestamped_revaluation_match"
+      }
+    ],
+    "hedge_evidence": [
+      {
+        "fill_id": "FILL-MAIN-001",
+        "broker": "BROKER-CN-01",
+        "venue": "broker",
+        "external": false,
+        "quantity": "10",
+        "fee_amount": "1.00",
+        "filled_at": "2026-12-04T10:00:20+08:00",
+        "annotated_authorization_order_id": "HEDGE-MAIN-001",
+        "allocated_order_found": true,
+        "allocated_order_ticket_id": "ASIAN-MAIN-001",
+        "order_window_start": "2026-12-04T09:59:00+08:00",
+        "order_window_end": "2026-12-04T10:02:00+08:00",
+        "order_status": "filled"
+      }
+    ],
+    "posted_total": "1.00",
+    "pending_ids": [],
+    "decision_rule": "Post only when the fill/order allocation, real quantity/fee, order window, timestamped positive revaluation match and intraday quota all pass; otherwise create pending_review without an accounting entry."
+  },
+  "original_reference_prices": [
+    {
+      "event_id": "MAIN-FIX-96",
+      "segment_id": "L1",
+      "source": "fixing",
+      "event_type": "publish",
+      "value": "96",
+      "source_time": "2026-12-04T09:00:00+08:00",
+      "received_at": "2026-12-04T09:00:03+08:00",
+      "provisional": true,
+      "replaces_event_id": null,
+      "publisher": "EXCHANGE",
+      "note": "第一段早盘先报96；当时作为暂定定盘可见，事后被更正，原报数保留。"
+    },
+    {
+      "event_id": "MAIN-FWD-104",
+      "segment_id": "L2",
+      "source": "forward",
+      "event_type": "publish",
+      "value": "104",
+      "source_time": "2026-12-04T09:05:00+08:00",
+      "received_at": "2026-12-04T09:05:02+08:00",
+      "provisional": false,
+      "replaces_event_id": null,
+      "publisher": "FORWARD-DESK",
+      "note": "开盘时剩余远期报价104；与旧定盘96等权平均恰为100。"
+    },
+    {
+      "event_id": "MAIN-FWD-110",
+      "segment_id": "L2",
+      "source": "forward",
+      "event_type": "publish",
+      "value": "110",
+      "source_time": "2026-12-04T10:00:00+08:00",
+      "received_at": "2026-12-04T10:00:01+08:00",
+      "provisional": false,
+      "replaces_event_id": null,
+      "publisher": "FORWARD-DESK",
+      "note": "后期远期由104抬至110；在当时可见的96定盘下票面价值由0升至3。"
+    },
+    {
+      "event_id": "MAIN-FIX-88",
+      "segment_id": "L1",
+      "source": "fixing",
+      "event_type": "correct",
+      "value": "88",
+      "source_time": "2026-12-04T10:30:00+08:00",
+      "received_at": "2026-12-04T10:30:04+08:00",
+      "provisional": false,
+      "replaces_event_id": "MAIN-FIX-96",
+      "publisher": "EXCHANGE",
+      "note": "随后首段更正为88；日终正稿下平均99，票面价值回到0。"
+    }
+  ],
+  "actual_hedge_evidence": [
+    {
+      "fill_id": "FILL-MAIN-001",
+      "broker": "BROKER-CN-01",
+      "venue": "broker",
+      "external": false,
+      "quantity": "10",
+      "fee_amount": "1.00",
+      "filled_at": "2026-12-04T10:00:20+08:00",
+      "annotated_authorization_order_id": "HEDGE-MAIN-001",
+      "allocated_order_found": true,
+      "allocated_order_ticket_id": "ASIAN-MAIN-001",
+      "order_window_start": "2026-12-04T09:59:00+08:00",
+      "order_window_end": "2026-12-04T10:02:00+08:00",
+      "order_status": "filled"
+    }
+  ],
+  "summary": {
+    "final_payoff": "0",
+    "posted_fee_count": 1,
+    "posted_fee_amount": "1.00",
+    "pending_fee_count": 0,
+    "pending_registration_ids": [],
+    "accounting_entry_count": 1
+  }
+}

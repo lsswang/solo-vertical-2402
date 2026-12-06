@@ -1,0 +1,663 @@
+{
+  "name": "workpaper-close-deadline-one-shift",
+  "exercise": "external-valuation-workpapers",
+  "date": "2026-12-06",
+  "desk": {
+    "publisher_room_id": "PUB-ROOM-1",
+    "receiving_room_id": "RCV-ROOM-2",
+    "title": "学期闭账前最后一班：旧底稿已交阅，迟确认更正、权利凭条与移交演练",
+    "agreement": "两间教学清算室约定：只把已经实际采用的时点估值交给独立模拟底稿；早生效的报价晚收时，同版本估值轨迹不得因此倒退；只有已确认更正能经接收台授权通道订正已交阅底稿。",
+    "shift_start": "2026-12-06T14:00:00+08:00",
+    "shift_deadline": "2026-12-06T18:00:00+08:00",
+    "run_clock": "2026-12-06T16:30:00+08:00",
+    "settled_policy_summary": "A轨当班重核新联当期批准；B轨凭条预占待核、按期重核则转更正，逾期随锁账移交；C轨无凭条且未在班内重核者一律移交下一期控制人。"
+  },
+  "periods": [
+    {
+      "period_id": "SEM-2026-FALL",
+      "name": "2026学年秋季学期",
+      "status": "closing",
+      "start": "2026-09-01T00:00:00+08:00",
+      "close_deadline": "2026-12-06T18:00:00+08:00",
+      "controller": "RCV-CONTROLLER-CHEN",
+      "next_period_id": "SEM-2027-SPRING",
+      "next_controller": "RCV-CONTROLLER-LIN-NEXT"
+    },
+    {
+      "period_id": "SEM-2027-SPRING",
+      "name": "2027学年春季学期",
+      "status": "open",
+      "start": "2027-02-24T00:00:00+08:00",
+      "controller": "RCV-CONTROLLER-LIN-NEXT"
+    }
+  ],
+  "rooms": [
+    {
+      "room_id": "RCV-ROOM-2",
+      "name": "独立模拟底稿接收台（教学清算室乙）",
+      "single_intake_entry": "INTAKE-RCV-ROOM-2",
+      "allowed_domains": ["asian_option_valuation", "teaching_simulation"],
+      "duty_reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"]
+    }
+  ],
+  "actors": {
+    "INTAKE-CLERK-ZHOU": {"role": "intake_clerk", "name": "周收件（单一收件入口值班）"},
+    "RCV-CONTROLLER-CHEN": {"role": "period_controller", "name": "陈控制人（秋季账期）"},
+    "DUTY-ANALYST-LIN": {"role": "on_duty_reviewer", "name": "林当班重核"},
+    "DUTY-ANALYST-WANG": {"role": "on_duty_reviewer", "name": "王当班重核"},
+    "RCV-CONTROLLER-LIN-NEXT": {"role": "next_period_controller", "name": "林下一期控制人"},
+    "EXTERNAL-AUDITOR-X": {"role": "external_auditor", "name": "外部旁听人"}
+  },
+  "valuations": [
+    {
+      "feed_id": "FEED-CLOSE-001",
+      "ticket": {
+        "ticket_id": "ASIAN-CLOSE-001",
+        "name": "闭账主票 WP-CLOSE-001：15:00 已交阅一笔出表（价值1.5）",
+        "strike": "100",
+        "discount": "1",
+        "currency": "CNY",
+        "domain": "asian_option_valuation",
+        "segments": [
+          {"segment_id": "L1", "label": "首期定盘"},
+          {"segment_id": "L2", "label": "下一段远期报价"}
+        ]
+      },
+      "events": [
+        {
+          "event_id": "C1-FIX-97",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "publish",
+          "value": "97",
+          "source_time": "2026-12-06T09:00:00+08:00",
+          "received_at": "2026-12-06T09:00:05+08:00",
+          "publisher": "EXCHANGE",
+          "note": "首段定盘97。"
+        },
+        {
+          "event_id": "C1-FWD-103",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "103",
+          "source_time": "2026-12-06T09:30:00+08:00",
+          "received_at": "2026-12-06T09:30:03+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "两段齐备：平均100，价值0。"
+        },
+        {
+          "event_id": "C1-FWD-106",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "106",
+          "source_time": "2026-12-06T10:00:00+08:00",
+          "received_at": "2026-12-06T10:00:02+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "10:00 采用版本：(97+106)/2=101.5，票面价值1.5；15:00 据此出表交阅。"
+        },
+        {
+          "event_id": "C1-FWD-LATE-102",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "102",
+          "source_time": "2026-12-06T09:40:00+08:00",
+          "received_at": "2026-12-06T16:05:00+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "早生效（源时间09:40）的普通报价晚收；晚于已采用的10:00版本，不得盖掉106/价值1.5。"
+        },
+        {
+          "event_id": "C1-FIX-CORR-95",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "correct",
+          "value": "95",
+          "source_time": "2026-12-06T10:30:00+08:00",
+          "received_at": "2026-12-06T15:40:00+08:00",
+          "replaces_event_id": "C1-FIX-97",
+          "publisher": "EXCHANGE",
+          "confirmation_status": "pending",
+          "note": "定盘更正指令15:40到台（旧底稿15:00已交阅之后）；独立确认16:10才完成。"
+        }
+      ],
+      "correction_confirmations": [
+        {
+          "confirmation_id": "CONF-C1-CORR-95",
+          "correction_event_id": "C1-FIX-CORR-95",
+          "status": "confirmed",
+          "confirmer": "EXCHANGE-CONFIRM-DESK",
+          "confirmed_at": "2026-12-06T16:10:00+08:00",
+          "evidence": "交易所更正确认单 E-CONF-20261206-01",
+          "note": "交账后才被确认的合法更正：97→95，生效价值由1.5变为0.5。"
+        }
+      ]
+    },
+    {
+      "feed_id": "FEED-CLOSE-002",
+      "ticket": {
+        "ticket_id": "ASIAN-CLOSE-002",
+        "name": "凭条预占后当班重核完成：WP-CLOSE-002",
+        "strike": "100",
+        "discount": "1",
+        "currency": "CNY",
+        "domain": "asian_option_valuation",
+        "segments": [
+          {"segment_id": "L1", "label": "首期定盘"},
+          {"segment_id": "L2", "label": "下一段远期报价"}
+        ]
+      },
+      "events": [
+        {
+          "event_id": "C2-FIX-100",
+          "ticket_id": "ASIAN-CLOSE-002",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "publish",
+          "value": "100",
+          "source_time": "2026-12-06T09:00:00+08:00",
+          "received_at": "2026-12-06T09:00:04+08:00",
+          "publisher": "EXCHANGE"
+        },
+        {
+          "event_id": "C2-FWD-106",
+          "ticket_id": "ASIAN-CLOSE-002",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "106",
+          "source_time": "2026-12-06T09:30:00+08:00",
+          "received_at": "2026-12-06T09:30:02+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "平均103，价值3。"
+        },
+        {
+          "event_id": "C2-FWD-108",
+          "ticket_id": "ASIAN-CLOSE-002",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "108",
+          "source_time": "2026-12-06T10:00:00+08:00",
+          "received_at": "2026-12-06T10:00:01+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "采用版本平均104、价值4；WP-CLOSE-002 于15:00交阅。"
+        },
+        {
+          "event_id": "C2-FWD-CORR-105",
+          "ticket_id": "ASIAN-CLOSE-002",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "correct",
+          "value": "105",
+          "source_time": "2026-12-06T10:00:00+08:00",
+          "received_at": "2026-12-06T15:20:00+08:00",
+          "replaces_event_id": "C2-FWD-108",
+          "publisher": "FORWARD-DESK",
+          "confirmation_status": "pending",
+          "note": "远期更正指令15:20到达；权利凭条15:50签署；确认16:15完成。"
+        }
+      ],
+      "correction_confirmations": [
+        {
+          "confirmation_id": "CONF-C2-CORR-105",
+          "correction_event_id": "C2-FWD-CORR-105",
+          "status": "confirmed",
+          "confirmer": "FORWARD-DESK-CONFIRM",
+          "confirmed_at": "2026-12-06T16:15:00+08:00",
+          "evidence": "远期报价更正确认 F-CONF-20261206-02",
+          "note": "108→105；新价值(100+105)/2-100=2.5，较交阅值4下降1.5。"
+        }
+      ]
+    },
+    {
+      "feed_id": "FEED-CLOSE-003",
+      "ticket": {
+        "ticket_id": "ASIAN-CLOSE-003",
+        "name": "凭条预占但班内重核未完成：WP-CLOSE-003 → 移交下期",
+        "strike": "100",
+        "discount": "1",
+        "currency": "CNY",
+        "domain": "asian_option_valuation",
+        "segments": [
+          {"segment_id": "L1", "label": "首期定盘"},
+          {"segment_id": "L2", "label": "下一段远期报价"}
+        ]
+      },
+      "events": [
+        {
+          "event_id": "C3-FIX-100",
+          "ticket_id": "ASIAN-CLOSE-003",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "publish",
+          "value": "100",
+          "source_time": "2026-12-06T09:00:00+08:00",
+          "received_at": "2026-12-06T09:00:04+08:00",
+          "publisher": "EXCHANGE"
+        },
+        {
+          "event_id": "C3-FWD-104",
+          "ticket_id": "ASIAN-CLOSE-003",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "104",
+          "source_time": "2026-12-06T09:30:00+08:00",
+          "received_at": "2026-12-06T09:30:02+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "采用版本平均102、价值2；WP-CLOSE-003 于15:00交阅。"
+        },
+        {
+          "event_id": "C3-FIX-CORR-98",
+          "ticket_id": "ASIAN-CLOSE-003",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "correct",
+          "value": "98",
+          "source_time": "2026-12-06T10:30:00+08:00",
+          "received_at": "2026-12-06T17:20:00+08:00",
+          "replaces_event_id": "C3-FIX-100",
+          "publisher": "EXCHANGE",
+          "confirmation_status": "pending",
+          "note": "更正17:20才到；确认17:25；当班重核18:20才完成，晚于18:00锁账。"
+        }
+      ],
+      "correction_confirmations": [
+        {
+          "confirmation_id": "CONF-C3-CORR-98",
+          "correction_event_id": "C3-FIX-CORR-98",
+          "status": "confirmed",
+          "confirmer": "EXCHANGE-CONFIRM-DESK",
+          "confirmed_at": "2026-12-06T17:25:00+08:00",
+          "evidence": "交易所更正确认单 E-CONF-20261206-03",
+          "note": "100→98；新价值(98+104)/2-100=1，较交阅值2下降1。"
+        }
+      ]
+    },
+    {
+      "feed_id": "FEED-CLOSE-004",
+      "ticket": {
+        "ticket_id": "ASIAN-CLOSE-004",
+        "name": "无凭条且班内未重核：WP-CLOSE-004 → 移交下期并在次日承接",
+        "strike": "100",
+        "discount": "1",
+        "currency": "CNY",
+        "domain": "asian_option_valuation",
+        "segments": [
+          {"segment_id": "L1", "label": "首期定盘"},
+          {"segment_id": "L2", "label": "下一段远期报价"}
+        ]
+      },
+      "events": [
+        {
+          "event_id": "C4-FIX-100",
+          "ticket_id": "ASIAN-CLOSE-004",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "publish",
+          "value": "100",
+          "source_time": "2026-12-06T09:00:00+08:00",
+          "received_at": "2026-12-06T09:00:05+08:00",
+          "publisher": "EXCHANGE"
+        },
+        {
+          "event_id": "C4-FWD-105",
+          "ticket_id": "ASIAN-CLOSE-004",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "105",
+          "source_time": "2026-12-06T09:30:00+08:00",
+          "received_at": "2026-12-06T09:30:02+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "采用版本平均102.5、价值2.5；WP-CLOSE-004 于15:00交阅。"
+        },
+        {
+          "event_id": "C4-FWD-CORR-103",
+          "ticket_id": "ASIAN-CLOSE-004",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "correct",
+          "value": "103",
+          "source_time": "2026-12-06T10:00:00+08:00",
+          "received_at": "2026-12-06T17:40:00+08:00",
+          "replaces_event_id": "C4-FWD-105",
+          "publisher": "FORWARD-DESK",
+          "confirmation_status": "pending",
+          "note": "更正17:40到、17:45确认；无权利凭条；班内无人完成重核。"
+        }
+      ],
+      "correction_confirmations": [
+        {
+          "confirmation_id": "CONF-C4-CORR-103",
+          "correction_event_id": "C4-FWD-CORR-103",
+          "status": "confirmed",
+          "confirmer": "FORWARD-DESK-CONFIRM",
+          "confirmed_at": "2026-12-06T17:45:00+08:00",
+          "evidence": "远期报价更正确认 F-CONF-20261206-04",
+          "note": "105→103；新价值(100+103)/2-100=1.5，较交阅值2.5下降1。"
+        }
+      ]
+    },
+    {
+      "feed_id": "FEED-FX-009",
+      "ticket": {
+        "ticket_id": "FX-TEACH-001",
+        "name": "领域外底稿对照：FX 领域不在接收台准许清单",
+        "strike": "7.00",
+        "discount": "1",
+        "currency": "CNY",
+        "domain": "fx_spot_book",
+        "segments": [
+          {"segment_id": "FX-L1", "label": "即期定盘"},
+          {"segment_id": "FX-L2", "label": "远期点报价"}
+        ]
+      },
+      "events": [
+        {
+          "event_id": "FX-FIX-710",
+          "ticket_id": "FX-TEACH-001",
+          "segment_id": "FX-L1",
+          "source": "fixing",
+          "event_type": "publish",
+          "value": "7.10",
+          "source_time": "2026-12-06T09:00:00+08:00",
+          "received_at": "2026-12-06T09:00:03+08:00",
+          "publisher": "FX-DESK"
+        },
+        {
+          "event_id": "FX-FWD-712",
+          "ticket_id": "FX-TEACH-001",
+          "segment_id": "FX-L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "7.12",
+          "source_time": "2026-12-06T09:30:00+08:00",
+          "received_at": "2026-12-06T09:30:02+08:00",
+          "publisher": "FX-DESK",
+          "note": "交阅基线平均7.11、价值0.11；WP-FX-009 登记在 fx_spot_book 领域。"
+        },
+        {
+          "event_id": "FX-FWD-718",
+          "ticket_id": "FX-TEACH-001",
+          "segment_id": "FX-L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "7.18",
+          "source_time": "2026-12-06T15:50:00+08:00",
+          "received_at": "2026-12-06T16:00:00+08:00",
+          "publisher": "FX-DESK",
+          "note": "交阅后新版本平均7.14、价值0.14；但 fx_spot_book 不在 RCV-ROOM-2 准许领域。"
+        }
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "WP-CLOSE-001",
+      "room_id": "RCV-ROOM-2",
+      "period_id": "SEM-2026-FALL",
+      "domain": "asian_option_valuation",
+      "ticket_id": "ASIAN-CLOSE-001",
+      "title": "独立模拟底稿·闭账主票（已交阅）",
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-CLOSE-001-S03",
+      "permissions": {
+        "intake_actors": ["INTAKE-CLERK-ZHOU"],
+        "approvers": ["RCV-CONTROLLER-CHEN"],
+        "reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"],
+        "channels": ["on_duty_reverification", "rights_voucher_reservation"]
+      }
+    },
+    {
+      "paper_id": "WP-CLOSE-002",
+      "room_id": "RCV-ROOM-2",
+      "period_id": "SEM-2026-FALL",
+      "domain": "asian_option_valuation",
+      "ticket_id": "ASIAN-CLOSE-002",
+      "title": "独立模拟底稿·凭条预占+当班重核票（已交阅）",
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-CLOSE-002-S03",
+      "permissions": {
+        "intake_actors": ["INTAKE-CLERK-ZHOU"],
+        "approvers": ["RCV-CONTROLLER-CHEN"],
+        "reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"],
+        "channels": ["on_duty_reverification", "rights_voucher_reservation"]
+      }
+    },
+    {
+      "paper_id": "WP-CLOSE-003",
+      "room_id": "RCV-ROOM-2",
+      "period_id": "SEM-2026-FALL",
+      "domain": "asian_option_valuation",
+      "ticket_id": "ASIAN-CLOSE-003",
+      "title": "独立模拟底稿·凭条待核逾期移交票（已交阅）",
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-CLOSE-003-S02",
+      "permissions": {
+        "intake_actors": ["INTAKE-CLERK-ZHOU"],
+        "approvers": ["RCV-CONTROLLER-CHEN"],
+        "reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"],
+        "channels": ["on_duty_reverification", "rights_voucher_reservation"]
+      }
+    },
+    {
+      "paper_id": "WP-CLOSE-004",
+      "room_id": "RCV-ROOM-2",
+      "period_id": "SEM-2026-FALL",
+      "domain": "asian_option_valuation",
+      "ticket_id": "ASIAN-CLOSE-004",
+      "title": "独立模拟底稿·无凭条逾期移交票（已交阅）",
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-CLOSE-004-S02",
+      "permissions": {
+        "intake_actors": ["INTAKE-CLERK-ZHOU"],
+        "approvers": ["RCV-CONTROLLER-CHEN"],
+        "reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"],
+        "channels": ["on_duty_reverification"]
+      }
+    },
+    {
+      "paper_id": "WP-FX-009",
+      "room_id": "RCV-ROOM-2",
+      "period_id": "SEM-2026-FALL",
+      "domain": "fx_spot_book",
+      "ticket_id": "FX-TEACH-001",
+      "title": "领域外 FX 模拟底稿（用于领域准入负控）",
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-FX-TEACH-001-S02",
+      "permissions": {
+        "intake_actors": ["INTAKE-CLERK-ZHOU"],
+        "approvers": ["RCV-CONTROLLER-CHEN"],
+        "reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"],
+        "channels": ["on_duty_reverification"]
+      }
+    },
+    {
+      "paper_id": "WP-SPRING-CARRY-003",
+      "room_id": "RCV-ROOM-2",
+      "period_id": "SEM-2027-SPRING",
+      "domain": "asian_option_valuation",
+      "ticket_id": "ASIAN-CLOSE-003",
+      "title": "2027春季承接底稿·来自 WP-CLOSE-003 移交更正",
+      "status": "open",
+      "baseline_version_id": "VALV-ASIAN-CLOSE-003-S02",
+      "carry_for_paper_id": "WP-CLOSE-003",
+      "permissions": {
+        "intake_actors": ["RCV-CONTROLLER-LIN-NEXT"],
+        "approvers": ["RCV-CONTROLLER-LIN-NEXT"],
+        "reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"],
+        "channels": ["handover_carryforward"]
+      }
+    },
+    {
+      "paper_id": "WP-SPRING-CARRY-004",
+      "room_id": "RCV-ROOM-2",
+      "period_id": "SEM-2027-SPRING",
+      "domain": "asian_option_valuation",
+      "ticket_id": "ASIAN-CLOSE-004",
+      "title": "2027春季承接底稿·来自 WP-CLOSE-004 移交更正",
+      "status": "open",
+      "baseline_version_id": "VALV-ASIAN-CLOSE-004-S02",
+      "carry_for_paper_id": "WP-CLOSE-004",
+      "permissions": {
+        "intake_actors": ["RCV-CONTROLLER-LIN-NEXT"],
+        "approvers": ["RCV-CONTROLLER-LIN-NEXT"],
+        "reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"],
+        "channels": ["handover_carryforward"]
+      }
+    }
+  ],
+  "vouchers": [
+    {
+      "voucher_id": "VOUCHER-CLOSE-002",
+      "paper_id": "WP-CLOSE-002",
+      "ticket_id": "ASIAN-CLOSE-002",
+      "correction_event_id": "C2-FWD-CORR-105",
+      "entitlement_type": "pending_verification_receiving_right",
+      "signed_by": "PUB-ROOM-1-LEAD",
+      "countersigned_by": "RCV-CONTROLLER-CHEN",
+      "signed_at": "2026-12-06T15:50:00+08:00",
+      "valid_from": "2026-12-06T15:50:00+08:00",
+      "valid_until": "2026-12-06T18:00:00+08:00",
+      "status": "signed",
+      "note": "权利凭条：为 WP-CLOSE-002 的待核更正预占接收权益。"
+    },
+    {
+      "voucher_id": "VOUCHER-CLOSE-003",
+      "paper_id": "WP-CLOSE-003",
+      "ticket_id": "ASIAN-CLOSE-003",
+      "correction_event_id": null,
+      "entitlement_type": "pending_verification_receiving_right",
+      "scope": "semester_close_confirmed_correction",
+      "signed_by": "PUB-ROOM-1-LEAD",
+      "countersigned_by": "RCV-CONTROLLER-CHEN",
+      "signed_at": "2026-12-06T16:00:00+08:00",
+      "valid_from": "2026-12-06T16:00:00+08:00",
+      "valid_until": "2026-12-06T18:00:00+08:00",
+      "status": "signed",
+      "note": "闭账更正权利凭条：不绑定具体事件，为该底稿班内可能确认的合法更正预占待核权益。"
+    }
+  ],
+  "agenda": [
+    {
+      "action": "present-feed",
+      "at": "2026-12-06T16:20:00+08:00",
+      "actor": "INTAKE-CLERK-ZHOU",
+      "note": "同一收件入口首次读生效链：C1/C2 已确认更正、C1 晚收普通价、FX 领域外新版本同时到达。"
+    },
+    {
+      "action": "reverify",
+      "at": "2026-12-06T16:40:00+08:00",
+      "completed_at": "2026-12-06T16:40:00+08:00",
+      "verification_id": "REV-C1-CORR-95",
+      "paper_id": "WP-CLOSE-001",
+      "target_ref": "C1-FIX-CORR-95",
+      "verifier": "DUTY-ANALYST-LIN",
+      "result": "verified",
+      "recomputed": {"prices": {"L1": "95", "L2": "106"}, "average": "100.5", "payoff": "0.5"},
+      "note": "当班重核：独立按生效链重算 95/106→0.5，与发布链一致。"
+    },
+    {
+      "action": "commit-slip",
+      "at": "2026-12-06T16:42:00+08:00",
+      "actor": "INTAKE-CLERK-ZHOU",
+      "target_ref": "C1-FIX-CORR-95",
+      "note": "负控：收件员无批准权限，必须拒绝。"
+    },
+    {
+      "action": "commit-slip",
+      "at": "2026-12-06T16:45:00+08:00",
+      "actor": "RCV-CONTROLLER-CHEN",
+      "target_ref": "C1-FIX-CORR-95",
+      "note": "A轨：权限与重核齐备，批准 WP-CLOSE-001 更正联并追加模拟账册分录。"
+    },
+    {
+      "action": "reverify",
+      "at": "2026-12-06T17:10:00+08:00",
+      "completed_at": "2026-12-06T17:10:00+08:00",
+      "verification_id": "REV-C2-CORR-105",
+      "paper_id": "WP-CLOSE-002",
+      "target_ref": "C2-FWD-CORR-105",
+      "verifier": "DUTY-ANALYST-WANG",
+      "result": "verified",
+      "recomputed": {"prices": {"L1": "100", "L2": "105"}, "average": "102.5", "payoff": "2.5"},
+      "note": "凭条预占权益后，当班王重核完成。"
+    },
+    {
+      "action": "commit-slip",
+      "at": "2026-12-06T17:15:00+08:00",
+      "actor": "RCV-CONTROLLER-CHEN",
+      "target_ref": "C2-FWD-CORR-105",
+      "note": "B轨转A轨：预占权益转正式更正联。"
+    },
+    {
+      "action": "present-feed",
+      "at": "2026-12-06T17:35:00+08:00",
+      "actor": "INTAKE-CLERK-ZHOU",
+      "note": "第二次收件：C3 更正17:25确认；凭条有效，预占待核权益。"
+    },
+    {
+      "action": "present-feed",
+      "at": "2026-12-06T17:48:00+08:00",
+      "actor": "INTAKE-CLERK-ZHOU",
+      "note": "第三次收件：C4 更正17:45确认；无凭条，只能等待当班重核。"
+    },
+    {
+      "action": "commit-slip",
+      "at": "2026-12-06T17:55:00+08:00",
+      "actor": "RCV-CONTROLLER-CHEN",
+      "target_ref": "C3-FIX-CORR-98",
+      "note": "负控：凭条只预占不批准，重核未完成必须拒绝。"
+    },
+    {
+      "action": "finalize-close",
+      "at": "2026-12-06T18:00:00+08:00",
+      "actor": "RCV-CONTROLLER-CHEN",
+      "period_id": "SEM-2026-FALL",
+      "note": "班截止：单独锁定秋季账期；C3 凭条权益与 C4 待核项 sweep 为移交单。"
+    },
+    {
+      "action": "reverify",
+      "at": "2026-12-06T18:20:00+08:00",
+      "completed_at": "2026-12-06T18:20:00+08:00",
+      "verification_id": "REV-C3-CORR-98-LATE",
+      "paper_id": "WP-CLOSE-003",
+      "target_ref": "C3-FIX-CORR-98",
+      "verifier": "DUTY-ANALYST-LIN",
+      "result": "verified",
+      "recomputed": {"prices": {"L1": "98", "L2": "104"}, "average": "101", "payoff": "1"},
+      "note": "锁账后当班重核才完成：证据有效但本期账期已锁，随移交单带入下期。"
+    },
+    {
+      "action": "reverify",
+      "at": "2026-12-07T09:40:00+08:00",
+      "completed_at": "2026-12-07T09:40:00+08:00",
+      "verification_id": "REV-C4-CORR-103-NEXT",
+      "paper_id": "WP-CLOSE-004",
+      "target_ref": "C4-FWD-CORR-103",
+      "verifier": "DUTY-ANALYST-LIN",
+      "result": "verified",
+      "recomputed": {"prices": {"L1": "100", "L2": "103"}, "average": "101.5", "payoff": "1.5"},
+      "note": "下一学期当班重核完成 C4 移交更正。"
+    },
+    {
+      "action": "receive-handovers",
+      "at": "2026-12-07T09:45:00+08:00",
+      "actor": "RCV-CONTROLLER-LIN-NEXT",
+      "note": "下一期控制人在春季账期承接两张移交单，分别建立承接更正联与只追加分录。"
+    }
+  ]
+}

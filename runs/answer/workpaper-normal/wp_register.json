@@ -1,0 +1,135 @@
+{
+  "entitlements": {},
+  "handovers": {},
+  "inbox": {
+    "INBOX-LATE-ASIAN-WP-NORMAL-001-N-FWD-LATE-107": {
+      "adopted_payoff": "4",
+      "chain_version_id": null,
+      "correction_event_id": null,
+      "disposition": "publisher_suppressed_late_ordinary_quote_trajectory_not_regressed",
+      "domain": "asian_option_valuation",
+      "entitlement_id": null,
+      "handover_id": null,
+      "inbox_id": "INBOX-LATE-ASIAN-WP-NORMAL-001-N-FWD-LATE-107",
+      "kind": "late_ordinary_quote_notice",
+      "late_event_id": "N-FWD-LATE-107",
+      "late_received_at": "2026-11-20T10:05:00+08:00",
+      "late_source_time": "2026-11-20T09:45:00+08:00",
+      "late_value": "107",
+      "naive_payoff": "3.5",
+      "note": "晚收普通价仅作上游证据留存；生效链停在已采用版本，同版本轨迹不回退。",
+      "paper_id": "WP-NORMAL-001",
+      "period_id": "SEM-2026-FALL",
+      "reasons": [],
+      "received_at": "2026-11-20T10:45:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": null,
+      "status": "no_paper_effect",
+      "ticket_id": "ASIAN-WP-NORMAL-001",
+      "verification_ids": [],
+      "voucher_id": null
+    },
+    "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05": {
+      "chain_version_id": "VALV-ASIAN-WP-NORMAL-001-S05",
+      "correction": {
+        "confirmation_evidence_id": "EVID-CONF-CONF-N-CORR-98",
+        "confirmation_id": "CONF-N-CORR-98",
+        "confirmation_note": "正常更正实例：新价值(98+108)/2-100=3，较交阅值4下降1。",
+        "confirmed_at": "2026-11-20T10:40:00+08:00",
+        "confirmer": "EXCHANGE-CONFIRM-DESK",
+        "replaces_event_id": "N-FIX-100"
+      },
+      "correction_event_id": "N-FIX-CORR-98",
+      "delta_payoff": "-1",
+      "disposition": "approved_append_only_correction_slip",
+      "domain": "asian_option_valuation",
+      "entitlement_id": null,
+      "handover_id": null,
+      "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+      "kind": "confirmed_correction",
+      "new_average": "103",
+      "new_payoff": "3",
+      "new_prices": {
+        "L1": "98",
+        "L2": "108"
+      },
+      "old_average": "104",
+      "old_payoff": "4",
+      "old_prices": {
+        "L1": "100",
+        "L2": "108"
+      },
+      "paper_id": "WP-NORMAL-001",
+      "period_id": "SEM-2026-FALL",
+      "prev_version_id": "VALV-ASIAN-WP-NORMAL-001-S03",
+      "reasons": [
+        "no_completed_on_duty_reverification",
+        "no_valid_rights_voucher"
+      ],
+      "received_at": "2026-11-20T10:45:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "revision_class": "confirmed_correction",
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": "SLIP-WP-NORMAL-001-001",
+      "status": "correction_posted",
+      "ticket_id": "ASIAN-WP-NORMAL-001",
+      "verification_ids": [
+        "REV-N-CORR-98"
+      ],
+      "voucher_id": null
+    }
+  },
+  "papers": {
+    "WP-NORMAL-001": {
+      "baseline_version_id": null,
+      "carry_for_paper_id": null,
+      "changed": true,
+      "correction_count": 1,
+      "domain": "asian_option_valuation",
+      "latest": {
+        "average": "103",
+        "payoff": "3",
+        "prices": {
+          "L1": "98",
+          "L2": "108"
+        },
+        "version_id": "VALV-ASIAN-WP-NORMAL-001-S05"
+      },
+      "original": {
+        "average": "104",
+        "payoff": "4",
+        "prices": {
+          "L1": "100",
+          "L2": "108"
+        },
+        "published_at": "2026-11-20T10:00:01+08:00",
+        "ticket_id": "ASIAN-WP-NORMAL-001",
+        "version_id": "VALV-ASIAN-WP-NORMAL-001-S03"
+      },
+      "paper_id": "WP-NORMAL-001",
+      "period_id": "SEM-2026-FALL",
+      "room_id": "RCV-ROOM-2",
+      "slip_ids": [
+        "SLIP-WP-NORMAL-001-001"
+      ],
+      "status": "received",
+      "submitted_at": "2026-11-20T10:05:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-WP-NORMAL-001-S03",
+      "ticket_id": "ASIAN-WP-NORMAL-001",
+      "title": "独立模拟底稿·正常更正票"
+    }
+  },
+  "periods": {
+    "SEM-2026-FALL": {
+      "lock_id": null,
+      "locked_at": null,
+      "period_id": "SEM-2026-FALL",
+      "status": "open"
+    }
+  }
+}

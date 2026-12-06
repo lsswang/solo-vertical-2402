@@ -1,0 +1,183 @@
+{
+  "name": "workpaper-normal-confirmed-correction",
+  "exercise": "external-valuation-workpapers",
+  "date": "2026-11-20",
+  "desk": {
+    "publisher_room_id": "PUB-ROOM-1",
+    "receiving_room_id": "RCV-ROOM-2",
+    "title": "正常更正实例：开放账期内已确认更正经当班重核直接追加更正联",
+    "agreement": "只把已经实际采用的时点估值交给独立模拟底稿；晚收普通价不回退轨迹；已确认更正走正常更正通道。",
+    "shift_start": "2026-11-20T09:00:00+08:00",
+    "shift_deadline": "2026-11-20T17:00:00+08:00",
+    "run_clock": "2026-11-20T10:30:00+08:00",
+    "settled_policy_summary": "开放账期的正常已确认更正：收件→当班重核→控制人批准→只追加更正联。"
+  },
+  "periods": [
+    {
+      "period_id": "SEM-2026-FALL",
+      "name": "2026学年秋季学期",
+      "status": "open",
+      "start": "2026-09-01T00:00:00+08:00",
+      "close_deadline": "2026-12-06T18:00:00+08:00",
+      "controller": "RCV-CONTROLLER-CHEN"
+    }
+  ],
+  "rooms": [
+    {
+      "room_id": "RCV-ROOM-2",
+      "name": "独立模拟底稿接收台（教学清算室乙）",
+      "single_intake_entry": "INTAKE-RCV-ROOM-2",
+      "allowed_domains": ["asian_option_valuation", "teaching_simulation"],
+      "duty_reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"]
+    }
+  ],
+  "actors": {
+    "INTAKE-CLERK-ZHOU": {"role": "intake_clerk", "name": "周收件"},
+    "RCV-CONTROLLER-CHEN": {"role": "period_controller", "name": "陈控制人"},
+    "DUTY-ANALYST-LIN": {"role": "on_duty_reviewer", "name": "林当班重核"}
+  },
+  "valuations": [
+    {
+      "feed_id": "FEED-NORMAL-001",
+      "ticket": {
+        "ticket_id": "ASIAN-WP-NORMAL-001",
+        "name": "正常更正票：100 / 106→108，交阅值4，定盘后更正98",
+        "strike": "100",
+        "discount": "1",
+        "currency": "CNY",
+        "domain": "asian_option_valuation",
+        "segments": [
+          {"segment_id": "L1", "label": "首期定盘"},
+          {"segment_id": "L2", "label": "下一段远期报价"}
+        ]
+      },
+      "events": [
+        {
+          "event_id": "N-FIX-100",
+          "ticket_id": "ASIAN-WP-NORMAL-001",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "publish",
+          "value": "100",
+          "source_time": "2026-11-20T09:00:00+08:00",
+          "received_at": "2026-11-20T09:00:02+08:00",
+          "publisher": "EXCHANGE"
+        },
+        {
+          "event_id": "N-FWD-106",
+          "ticket_id": "ASIAN-WP-NORMAL-001",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "106",
+          "source_time": "2026-11-20T09:30:00+08:00",
+          "received_at": "2026-11-20T09:30:01+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "平均103，价值3。"
+        },
+        {
+          "event_id": "N-FWD-108",
+          "ticket_id": "ASIAN-WP-NORMAL-001",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "108",
+          "source_time": "2026-11-20T10:00:00+08:00",
+          "received_at": "2026-11-20T10:00:01+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "交阅采用版本：平均104、价值4。"
+        },
+        {
+          "event_id": "N-FWD-LATE-107",
+          "ticket_id": "ASIAN-WP-NORMAL-001",
+          "segment_id": "L2",
+          "source": "forward",
+          "event_type": "publish",
+          "value": "107",
+          "source_time": "2026-11-20T09:45:00+08:00",
+          "received_at": "2026-11-20T10:05:00+08:00",
+          "publisher": "FORWARD-DESK",
+          "note": "短例同款：更早源时间的普通价晚收，朴素覆盖会把4改成3.5；业务时序规则必须压制。"
+        },
+        {
+          "event_id": "N-FIX-CORR-98",
+          "ticket_id": "ASIAN-WP-NORMAL-001",
+          "segment_id": "L1",
+          "source": "fixing",
+          "event_type": "correct",
+          "value": "98",
+          "source_time": "2026-11-20T10:30:00+08:00",
+          "received_at": "2026-11-20T10:30:04+08:00",
+          "replaces_event_id": "N-FIX-100",
+          "publisher": "EXCHANGE",
+          "confirmation_status": "pending",
+          "note": "正常的定盘更正：100→98；10:40 独立确认。"
+        }
+      ],
+      "correction_confirmations": [
+        {
+          "confirmation_id": "CONF-N-CORR-98",
+          "correction_event_id": "N-FIX-CORR-98",
+          "status": "confirmed",
+          "confirmer": "EXCHANGE-CONFIRM-DESK",
+          "confirmed_at": "2026-11-20T10:40:00+08:00",
+          "evidence": "交易所更正确认单 E-CONF-20261120-01",
+          "note": "正常更正实例：新价值(98+108)/2-100=3，较交阅值4下降1。"
+        }
+      ]
+    }
+  ],
+  "papers": [
+    {
+      "paper_id": "WP-NORMAL-001",
+      "room_id": "RCV-ROOM-2",
+      "period_id": "SEM-2026-FALL",
+      "domain": "asian_option_valuation",
+      "ticket_id": "ASIAN-WP-NORMAL-001",
+      "title": "独立模拟底稿·正常更正票",
+      "status": "received",
+      "submitted_at": "2026-11-20T10:05:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-WP-NORMAL-001-S03",
+      "permissions": {
+        "intake_actors": ["INTAKE-CLERK-ZHOU"],
+        "approvers": ["RCV-CONTROLLER-CHEN"],
+        "reverifiers": ["DUTY-ANALYST-LIN", "DUTY-ANALYST-WANG"],
+        "channels": ["on_duty_reverification"]
+      }
+    }
+  ],
+  "vouchers": [],
+  "agenda": [
+    {
+      "action": "present-feed",
+      "at": "2026-11-20T10:45:00+08:00",
+      "actor": "INTAKE-CLERK-ZHOU",
+      "note": "收件：已确认更正 S05 待重核；晚收107仅生成无效果通知。"
+    },
+    {
+      "action": "reverify",
+      "at": "2026-11-20T10:50:00+08:00",
+      "completed_at": "2026-11-20T10:50:00+08:00",
+      "verification_id": "REV-N-CORR-98",
+      "paper_id": "WP-NORMAL-001",
+      "target_ref": "N-FIX-CORR-98",
+      "verifier": "DUTY-ANALYST-LIN",
+      "result": "verified",
+      "recomputed": {"prices": {"L1": "98", "L2": "108"}, "average": "103", "payoff": "3"}
+    },
+    {
+      "action": "commit-slip",
+      "at": "2026-11-20T10:55:00+08:00",
+      "actor": "RCV-CONTROLLER-CHEN",
+      "target_ref": "N-FIX-CORR-98",
+      "note": "批准正常更正联。"
+    },
+    {
+      "action": "commit-slip",
+      "at": "2026-11-20T10:56:00+08:00",
+      "actor": "RCV-CONTROLLER-CHEN",
+      "target_ref": "N-FIX-CORR-98",
+      "note": "重复提交必须幂等返回同一更正联，账册仍只有一条追加分录。"
+    }
+  ]
+}

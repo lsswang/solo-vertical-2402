@@ -69,7 +69,21 @@
           "provisional": true,
           "replaces_event_id": null,
           "publisher": "EXCHANGE",
-          "note": "第一段早盘先报96；当时作为暂定定盘可见，事后被更正，原报数保留。"
+          "note": "第一段早盘先报96；当时作为暂定定盘可见，事后被更正，原报数保留。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "adopted",
+          "reason": null,
+          "rule": "ordinary quote advances the adopted version chain",
+          "adopted_event_id": null,
+          "adopted_source_time": null,
+          "incoming_source_time": "2026-12-04T09:00:00+08:00",
+          "incoming_received_at": "2026-12-04T09:00:03+08:00"
         },
         "before": {
           "seq": 0,
@@ -144,7 +158,21 @@
           "provisional": false,
           "replaces_event_id": null,
           "publisher": "FORWARD-DESK",
-          "note": "开盘时剩余远期报价104；与旧定盘96等权平均恰为100。"
+          "note": "开盘时剩余远期报价104；与旧定盘96等权平均恰为100。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "adopted",
+          "reason": null,
+          "rule": "ordinary quote advances the adopted version chain",
+          "adopted_event_id": null,
+          "adopted_source_time": null,
+          "incoming_source_time": "2026-12-04T09:05:00+08:00",
+          "incoming_received_at": "2026-12-04T09:05:02+08:00"
         },
         "before": {
           "seq": 1,
@@ -219,7 +247,21 @@
           "provisional": false,
           "replaces_event_id": null,
           "publisher": "FORWARD-DESK",
-          "note": "后期远期由104抬至110；在当时可见的96定盘下票面价值由0升至3。"
+          "note": "后期远期由104抬至110；在当时可见的96定盘下票面价值由0升至3。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "adopted",
+          "reason": null,
+          "rule": "ordinary quote advances the adopted version chain",
+          "adopted_event_id": "MAIN-FWD-104",
+          "adopted_source_time": "2026-12-04T09:05:00+08:00",
+          "incoming_source_time": "2026-12-04T10:00:00+08:00",
+          "incoming_received_at": "2026-12-04T10:00:01+08:00"
         },
         "before": {
           "seq": 2,
@@ -305,7 +347,21 @@
           "provisional": false,
           "replaces_event_id": "MAIN-FIX-96",
           "publisher": "EXCHANGE",
-          "note": "随后首段更正为88；日终正稿下平均99，票面价值回到0。"
+          "note": "随后首段更正为88；日终正稿下平均99，票面价值回到0。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "correction_adopted",
+          "reason": null,
+          "rule": "revision/withdrawal opens a new adopted version",
+          "adopted_event_id": "MAIN-FIX-96",
+          "adopted_source_time": "2026-12-04T09:00:00+08:00",
+          "incoming_source_time": "2026-12-04T10:30:00+08:00",
+          "incoming_received_at": "2026-12-04T10:30:04+08:00"
         },
         "before": {
           "seq": 3,
@@ -403,7 +459,14 @@
       "average": "99",
       "payoff": "0",
       "moneyness": "ATM_OR_OTM"
-    }
+    },
+    "adopted_event_ids": [
+      "MAIN-FIX-96",
+      "MAIN-FWD-104",
+      "MAIN-FWD-110",
+      "MAIN-FIX-88"
+    ],
+    "late_suppressed_event_ids": []
   },
   "interaction_attribution": {
     "available": true,

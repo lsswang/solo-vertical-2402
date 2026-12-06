@@ -120,12 +120,86 @@ def cmd_report(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_desk_run(args: argparse.Namespace) -> int:
+    from .desk_scenario import run_desk_exercise
+
+    result = run_desk_exercise(args.spec, args.state_dir, reset=args.reset)
+    if args.full:
+        print_json(result)
+        return 0
+    print_json(
+        {
+            "exercise": result["exercise"],
+            "state_dir": str(Path(args.state_dir)),
+            "publication_summary": result["publication_summary"],
+            "counts": result["counts"],
+            "paper_change_register": [
+                {
+                    "paper_id": p["paper_id"],
+                    "period_id": p["period_id"],
+                    "domain": p["domain"],
+                    "changed": p["changed"],
+                    "correction_count": p["correction_count"],
+                    "slip_ids": p["slip_ids"],
+                    "original_payoff": (p.get("original") or {}).get("payoff"),
+                    "latest_payoff": (p.get("latest_view") or {}).get("payoff"),
+                }
+                for p in result["paper_change_register"]
+            ],
+            "inbox": [
+                {
+                    "inbox_id": i["inbox_id"],
+                    "kind": i["kind"],
+                    "paper_id": i.get("paper_id"),
+                    "period_id": i.get("period_id"),
+                    "chain_version_id": i.get("chain_version_id"),
+                    "status": i["status"],
+                    "disposition": i["disposition"],
+                    "slip_id": i.get("slip_id"),
+                    "entitlement_id": i.get("entitlement_id"),
+                    "handover_id": i.get("handover_id"),
+                    "reasons": i.get("reasons", []),
+                }
+                for i in result["inbox"]
+            ],
+            "answer": result["answer"],
+        }
+    )
+    return 0
+
+
+def cmd_desk_status(args: argparse.Namespace) -> int:
+    path = Path(args.state_dir) / "wp_result.json"
+    if not path.exists():
+        raise SystemExit(f"wp_result.json not found in {args.state_dir}; run desk-run first")
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    if args.view == "summary":
+        print_json({"counts": payload["counts"], "paper_change_register": payload["paper_change_register"],
+                    "answer": payload["answer"], "desk_policy": payload["desk_policy"]})
+    elif args.view == "inbox":
+        print_json(payload["inbox"])
+    elif args.view == "papers":
+        print_json(payload["paper_change_register"])
+    elif args.view == "slips":
+        print_json({"correction_slips": payload["correction_slips"],
+                    "correction_ledger_entries": payload["correction_ledger_entries"]})
+    elif args.view == "handovers":
+        print_json({"handovers": payload["handovers"], "entitlements": payload["entitlements"],
+                    "period_locks": payload["period_locks"]})
+    else:
+        print_json(payload)
+    return 0
+
+
 def cmd_demo(args: argparse.Namespace) -> int:
     root = Path(__file__).resolve().parent.parent
     scenario_dir = root / "scenarios"
-    spec_paths = sorted(scenario_dir.glob("*.json"))
+    spec_paths = sorted(
+        p for p in scenario_dir.glob("*.json")
+        if json.loads(p.read_text(encoding="utf-8")).get("ticket") is not None
+    )
     if not spec_paths:
-        raise SystemExit(f"no scenario specs found in {scenario_dir}")
+        raise SystemExit(f"no valuation scenario specs found in {scenario_dir}")
     aggregate = []
     for spec_path in spec_paths:
         state_dir = Path(args.root) / spec_path.stem
@@ -186,6 +260,20 @@ def build_parser() -> argparse.ArgumentParser:
     p_report.add_argument("--state-dir", required=True)
     p_report.add_argument("--role", choices=["trader", "fee", "both"], default="both")
     p_report.set_defaults(func=cmd_report)
+
+    p_desk_run = sub.add_parser("desk-run", help="Run an external-workpaper desk exercise spec")
+    p_desk_run.add_argument("--spec", required=True, help="Desk exercise JSON spec")
+    p_desk_run.add_argument("--state-dir", required=True, help="Append-only desk state directory")
+    p_desk_run.add_argument("--reset", action="store_true", help="Delete and recreate state dir")
+    p_desk_run.add_argument("--full", action="store_true", help="Print full desk result JSON")
+    p_desk_run.set_defaults(func=cmd_desk_run)
+
+    p_desk_status = sub.add_parser("desk-status", help="Inspect a workpaper desk run")
+    p_desk_status.add_argument("--state-dir", required=True)
+    p_desk_status.add_argument(
+        "--view", choices=["all", "summary", "inbox", "papers", "slips", "handovers"], default="all"
+    )
+    p_desk_status.set_defaults(func=cmd_desk_status)
 
     p_demo = sub.add_parser("demo", help="Run every scenario under scenarios/")
     p_demo.add_argument("--root", default="runs/demo", help="Output root")

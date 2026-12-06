@@ -8,15 +8,17 @@ echo "== unit tests =="
 python3 -m unittest discover -s tests -v
 
 echo
-echo "== run every scenario =="
-for spec in scenarios/*.json; do
-  name="$(basename "$spec" .json)"
+echo "== run every valuation scenario =="
+for name in main_event_flow usual_valid usual_timing_outside usual_auth_mismatch custom_alt_external; do
+  spec="scenarios/${name}.json"
   echo "-- $name"
   python3 -m asian_fee_audit.cli run-spec \
     --spec "$spec" \
     --state-dir "runs/demo/$name" \
     --reset
 done
+# The external-workpaper desk specs (workpaper_*.json) are driven by
+# scripts/run_workpaper_demo.sh via the desk-run command.
 
 echo
 echo "== main trace: event deltas and interaction =="

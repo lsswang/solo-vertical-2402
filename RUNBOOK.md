@@ -295,3 +295,28 @@ runs/            # 已生成的状态、JSONL 原件和 result.json
   若机构政策允许仅依据更早报价下的存量风险核销，则可在 `fees._find_timing_match`
   中增加“最近完整正价值快照”候选；但题述反事实明确要求检查上涨更新位于窗口外，
   当前严格口径会将其转待查。
+
+## 续作：外部估值底稿更正承接（闭账最后一班）
+
+本仓库在同一估值器上追加了第二个垂直任务，完整手册见
+[`WORKPAPER_DESK.md`](WORKPAPER_DESK.md)，一键复跑：
+
+```bash
+./scripts/run_workpaper_demo.sh   # known_issues/timing.py + 26 个测试 + 两个底稿场景
+```
+
+要点：
+
+- `known_issues/timing.py` 的「旧价盖掉新值」短例已在
+  `asian_fee_audit/valuation.py` 中按业务时序修正：早生效晚收的普通价
+  （`source_time` 早于已采用版本）只留证、不回退同版本轨迹；修正现场在
+  git worktree `.worktrees/valuator-timing`（分支 `fix/late-quote-timing`）。
+- 新增 `publication.py`（估值发布台生效链，区分晚收普通价与已确认更正，
+  上游证据单独落日志）与 `workpapers.py` + `desk_scenario.py`
+  （底稿接收台：学期账期、准许领域、每张底稿权限、单一收件入口、
+  更正联与只追加模拟账册、权利凭条预占、锁账、下期移交）。
+- 闭账场景 `scenarios/workpaper_close.json` 的落定口径：
+  当期仅 `WP-CLOSE-001`（当班重核新联）与 `WP-CLOSE-002`
+  （凭条预占后按期重核）实际改账；`WP-CLOSE-003/004` 本期不承诺，
+  移交 `SEM-2027-SPRING` 并在承接底稿上建立更正联；原账保留对照。
+  产物在 `runs/answer/workpaper-close/` 与 `runs/answer/workpaper-normal/`。

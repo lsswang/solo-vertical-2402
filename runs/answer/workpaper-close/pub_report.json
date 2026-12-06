@@ -1,0 +1,1507 @@
+{
+  "agreement": "两间教学清算室约定：只把已经实际采用的时点估值交给独立模拟底稿；早生效的报价晚收时，同版本估值轨迹不得因此倒退；只有已确认更正能经接收台授权通道订正已交阅底稿。",
+  "chain_reading_rule": "接收台只读生效链节点；晚收普通价在 late_arrivals 中留证但无 chain_version_id；未确认更正留在 pending_corrections；上游证据与生效链分日志存放。",
+  "desk": "valuation_publication_desk",
+  "manifests": [
+    {
+      "chain_nodes": [
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": null,
+          "chain_id": "CHAIN-ASIAN-CLOSE-001-V01",
+          "change": null,
+          "complete": false,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C1-FIX-97",
+            "L2": null
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T09:00:00+08:00",
+          "moneyness": "INCOMPLETE",
+          "node_no": 1,
+          "payoff": null,
+          "prices": {
+            "L1": "97",
+            "L2": null
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:00:05+08:00",
+          "received_at": "2026-12-06T09:00:05+08:00",
+          "revision_class": "initial",
+          "segment_id": "L1",
+          "segment_status": {
+            "L1": "active",
+            "L2": "missing"
+          },
+          "seq": 1,
+          "source": "fixing",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "trigger_event_id": "C1-FIX-97",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-001-S01"
+        },
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": "100",
+          "chain_id": "CHAIN-ASIAN-CLOSE-001-V02",
+          "change": null,
+          "complete": true,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C1-FIX-97",
+            "L2": "C1-FWD-103"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T09:30:00+08:00",
+          "moneyness": "ATM_OR_OTM",
+          "node_no": 2,
+          "payoff": "0",
+          "prices": {
+            "L1": "97",
+            "L2": "103"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:30:03+08:00",
+          "received_at": "2026-12-06T09:30:03+08:00",
+          "revision_class": "ordinary_update",
+          "segment_id": "L2",
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "seq": 2,
+          "source": "forward",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "trigger_event_id": "C1-FWD-103",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-001-S02"
+        },
+        {
+          "adoption_outcome": "adopted",
+          "attribution": {
+            "average_move": "1.5",
+            "crosses_strike_boundary": true,
+            "direct_input_effect": "1.5",
+            "exact_payoff_delta": "1.5",
+            "new_price": "106",
+            "old_price": "103",
+            "payoff_floor_interaction": "0.0",
+            "segment_id": "L2",
+            "source": "forward",
+            "strike_threshold_price": "103"
+          },
+          "average": "101.5",
+          "chain_id": "CHAIN-ASIAN-CLOSE-001-V03",
+          "change": {
+            "delta_average": "1.5",
+            "delta_payoff": "1.5",
+            "new_average": "101.5",
+            "new_payoff": "1.5",
+            "new_prices": {
+              "L1": "97",
+              "L2": "106"
+            },
+            "old_average": "100",
+            "old_payoff": "0",
+            "old_prices": {
+              "L1": "97",
+              "L2": "103"
+            },
+            "prev_version_id": "VALV-ASIAN-CLOSE-001-S02"
+          },
+          "complete": true,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C1-FIX-97",
+            "L2": "C1-FWD-106"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T10:00:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 3,
+          "payoff": "1.5",
+          "prices": {
+            "L1": "97",
+            "L2": "106"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T10:00:02+08:00",
+          "received_at": "2026-12-06T10:00:02+08:00",
+          "revision_class": "ordinary_update",
+          "segment_id": "L2",
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "seq": 3,
+          "source": "forward",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "trigger_event_id": "C1-FWD-106",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-001-S03"
+        },
+        {
+          "adoption_outcome": "correction_adopted",
+          "attribution": {
+            "average_move": "-1",
+            "crosses_strike_boundary": false,
+            "direct_input_effect": "-1",
+            "exact_payoff_delta": "-1.0",
+            "new_price": "95",
+            "old_price": "97",
+            "payoff_floor_interaction": "0.0",
+            "segment_id": "L1",
+            "source": "fixing",
+            "strike_threshold_price": "94"
+          },
+          "average": "100.5",
+          "chain_id": "CHAIN-ASIAN-CLOSE-001-V04",
+          "change": {
+            "delta_average": "-1.0",
+            "delta_payoff": "-1.0",
+            "new_average": "100.5",
+            "new_payoff": "0.5",
+            "new_prices": {
+              "L1": "95",
+              "L2": "106"
+            },
+            "old_average": "101.5",
+            "old_payoff": "1.5",
+            "old_prices": {
+              "L1": "97",
+              "L2": "106"
+            },
+            "prev_version_id": "VALV-ASIAN-CLOSE-001-S03"
+          },
+          "complete": true,
+          "correction": {
+            "confirmation_evidence_id": "EVID-CONF-CONF-C1-CORR-95",
+            "confirmation_id": "CONF-C1-CORR-95",
+            "confirmation_note": "交账后才被确认的合法更正：97→95，生效价值由1.5变为0.5。",
+            "confirmed_at": "2026-12-06T16:10:00+08:00",
+            "confirmer": "EXCHANGE-CONFIRM-DESK",
+            "replaces_event_id": "C1-FIX-97"
+          },
+          "correction_event_id": "C1-FIX-CORR-95",
+          "current_event_ids": {
+            "L1": "C1-FIX-CORR-95",
+            "L2": "C1-FWD-106"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T10:30:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 4,
+          "payoff": "0.5",
+          "prices": {
+            "L1": "95",
+            "L2": "106"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "confirmed correction opens a new append-only effective version; the replaced version and original reference stay available",
+          "published_at": "2026-12-06T16:10:00+08:00",
+          "received_at": "2026-12-06T15:40:00+08:00",
+          "revision_class": "confirmed_correction",
+          "segment_id": "L1",
+          "segment_status": {
+            "L1": "corrected",
+            "L2": "active"
+          },
+          "seq": 5,
+          "source": "fixing",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "trigger_event_id": "C1-FIX-CORR-95",
+          "trigger_event_type": "correct",
+          "version_id": "VALV-ASIAN-CLOSE-001-S05"
+        }
+      ],
+      "domain": "asian_option_valuation",
+      "feed_id": "FEED-CLOSE-001",
+      "late_arrivals": [
+        {
+          "adopted_average": "101.5",
+          "adopted_event_id": "C1-FWD-106",
+          "adopted_payoff": "1.5",
+          "adopted_prices": {
+            "L1": "97",
+            "L2": "106"
+          },
+          "adopted_source_time": "2026-12-06T10:00:00+08:00",
+          "chain_version_id": null,
+          "classification": "suppressed_late_ordinary_quote",
+          "domain": "asian_option_valuation",
+          "event_id": "C1-FWD-LATE-102",
+          "late_id": "LATE-C1-FWD-LATE-102",
+          "naive_counterfactual": {
+            "average": "99.5",
+            "complete": true,
+            "payoff": "0",
+            "prices": {
+              "L1": "97",
+              "L2": "102"
+            }
+          },
+          "note": "晚收普通价仅作上游证据留存；生效链停在已采用版本，同版本轨迹不回退。",
+          "paper_effect": "none",
+          "provisional": false,
+          "reason": "late_arriving_ordinary_quote_source_time_older_than_adopted_version",
+          "received_at": "2026-12-06T16:05:00+08:00",
+          "regression_prevented": true,
+          "rule": "ordinary quotes are adopted in source-time monotonic order; a late quote with an older effective time is retained as evidence but never overwrites the adopted version",
+          "segment_id": "L2",
+          "source": "forward",
+          "source_time": "2026-12-06T09:40:00+08:00",
+          "ticket_id": "ASIAN-CLOSE-001",
+          "value": "102"
+        }
+      ],
+      "pending_corrections": [],
+      "ticket": {
+        "currency": "CNY",
+        "discount": "1",
+        "domain": "asian_option_valuation",
+        "name": "闭账主票 WP-CLOSE-001：15:00 已交阅一笔出表（价值1.5）",
+        "segments": [
+          {
+            "label": "首期定盘",
+            "segment_id": "L1"
+          },
+          {
+            "label": "下一段远期报价",
+            "segment_id": "L2"
+          }
+        ],
+        "strike": "100",
+        "ticket_id": "ASIAN-CLOSE-001"
+      },
+      "ticket_id": "ASIAN-CLOSE-001",
+      "trace_adopted_event_ids": [
+        "C1-FIX-97",
+        "C1-FWD-103",
+        "C1-FWD-106",
+        "C1-FIX-CORR-95"
+      ],
+      "trace_late_suppressed_event_ids": [
+        "C1-FWD-LATE-102"
+      ],
+      "upstream_evidence": [
+        {
+          "evidence_id": "EVID-EVENT-C1-FIX-97",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C1-FIX-97",
+            "event_type": "publish",
+            "note": "首段定盘97。",
+            "publisher": "EXCHANGE",
+            "received_at": "2026-12-06T09:00:05+08:00",
+            "segment_id": "L1",
+            "source": "fixing",
+            "source_time": "2026-12-06T09:00:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-001",
+            "value": "97"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C1-FWD-103",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C1-FWD-103",
+            "event_type": "publish",
+            "note": "两段齐备：平均100，价值0。",
+            "publisher": "FORWARD-DESK",
+            "received_at": "2026-12-06T09:30:03+08:00",
+            "segment_id": "L2",
+            "source": "forward",
+            "source_time": "2026-12-06T09:30:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-001",
+            "value": "103"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C1-FWD-106",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C1-FWD-106",
+            "event_type": "publish",
+            "note": "10:00 采用版本：(97+106)/2=101.5，票面价值1.5；15:00 据此出表交阅。",
+            "publisher": "FORWARD-DESK",
+            "received_at": "2026-12-06T10:00:02+08:00",
+            "segment_id": "L2",
+            "source": "forward",
+            "source_time": "2026-12-06T10:00:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-001",
+            "value": "106"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C1-FWD-LATE-102",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C1-FWD-LATE-102",
+            "event_type": "publish",
+            "note": "早生效（源时间09:40）的普通报价晚收；晚于已采用的10:00版本，不得盖掉106/价值1.5。",
+            "publisher": "FORWARD-DESK",
+            "received_at": "2026-12-06T16:05:00+08:00",
+            "segment_id": "L2",
+            "source": "forward",
+            "source_time": "2026-12-06T09:40:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-001",
+            "value": "102"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C1-FIX-CORR-95",
+          "kind": "market_event",
+          "record": {
+            "confirmation_status": "pending",
+            "event_id": "C1-FIX-CORR-95",
+            "event_type": "correct",
+            "note": "定盘更正指令15:40到台（旧底稿15:00已交阅之后）；独立确认16:10才完成。",
+            "publisher": "EXCHANGE",
+            "received_at": "2026-12-06T15:40:00+08:00",
+            "replaces_event_id": "C1-FIX-97",
+            "segment_id": "L1",
+            "source": "fixing",
+            "source_time": "2026-12-06T10:30:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-001",
+            "value": "95"
+          }
+        },
+        {
+          "evidence_id": "EVID-CONF-CONF-C1-CORR-95",
+          "kind": "correction_confirmation",
+          "record": {
+            "confirmation_id": "CONF-C1-CORR-95",
+            "confirmed_at": "2026-12-06T16:10:00+08:00",
+            "confirmer": "EXCHANGE-CONFIRM-DESK",
+            "correction_event_id": "C1-FIX-CORR-95",
+            "evidence": "交易所更正确认单 E-CONF-20261206-01",
+            "note": "交账后才被确认的合法更正：97→95，生效价值由1.5变为0.5。",
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "chain_nodes": [
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": null,
+          "chain_id": "CHAIN-ASIAN-CLOSE-002-V01",
+          "change": null,
+          "complete": false,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C2-FIX-100",
+            "L2": null
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T09:00:00+08:00",
+          "moneyness": "INCOMPLETE",
+          "node_no": 1,
+          "payoff": null,
+          "prices": {
+            "L1": "100",
+            "L2": null
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:00:04+08:00",
+          "received_at": "2026-12-06T09:00:04+08:00",
+          "revision_class": "initial",
+          "segment_id": "L1",
+          "segment_status": {
+            "L1": "active",
+            "L2": "missing"
+          },
+          "seq": 1,
+          "source": "fixing",
+          "ticket_id": "ASIAN-CLOSE-002",
+          "trigger_event_id": "C2-FIX-100",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-002-S01"
+        },
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": "103",
+          "chain_id": "CHAIN-ASIAN-CLOSE-002-V02",
+          "change": null,
+          "complete": true,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C2-FIX-100",
+            "L2": "C2-FWD-106"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T09:30:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 2,
+          "payoff": "3",
+          "prices": {
+            "L1": "100",
+            "L2": "106"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:30:02+08:00",
+          "received_at": "2026-12-06T09:30:02+08:00",
+          "revision_class": "ordinary_update",
+          "segment_id": "L2",
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "seq": 2,
+          "source": "forward",
+          "ticket_id": "ASIAN-CLOSE-002",
+          "trigger_event_id": "C2-FWD-106",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-002-S02"
+        },
+        {
+          "adoption_outcome": "adopted",
+          "attribution": {
+            "average_move": "1",
+            "crosses_strike_boundary": false,
+            "direct_input_effect": "1",
+            "exact_payoff_delta": "1",
+            "new_price": "108",
+            "old_price": "106",
+            "payoff_floor_interaction": "0",
+            "segment_id": "L2",
+            "source": "forward",
+            "strike_threshold_price": "100"
+          },
+          "average": "104",
+          "chain_id": "CHAIN-ASIAN-CLOSE-002-V03",
+          "change": {
+            "delta_average": "1",
+            "delta_payoff": "1",
+            "new_average": "104",
+            "new_payoff": "4",
+            "new_prices": {
+              "L1": "100",
+              "L2": "108"
+            },
+            "old_average": "103",
+            "old_payoff": "3",
+            "old_prices": {
+              "L1": "100",
+              "L2": "106"
+            },
+            "prev_version_id": "VALV-ASIAN-CLOSE-002-S02"
+          },
+          "complete": true,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C2-FIX-100",
+            "L2": "C2-FWD-108"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T10:00:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 3,
+          "payoff": "4",
+          "prices": {
+            "L1": "100",
+            "L2": "108"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T10:00:01+08:00",
+          "received_at": "2026-12-06T10:00:01+08:00",
+          "revision_class": "ordinary_update",
+          "segment_id": "L2",
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "seq": 3,
+          "source": "forward",
+          "ticket_id": "ASIAN-CLOSE-002",
+          "trigger_event_id": "C2-FWD-108",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-002-S03"
+        },
+        {
+          "adoption_outcome": "correction_adopted",
+          "attribution": {
+            "average_move": "-1.5",
+            "crosses_strike_boundary": false,
+            "direct_input_effect": "-1.5",
+            "exact_payoff_delta": "-1.5",
+            "new_price": "105",
+            "old_price": "108",
+            "payoff_floor_interaction": "0.0",
+            "segment_id": "L2",
+            "source": "forward",
+            "strike_threshold_price": "100"
+          },
+          "average": "102.5",
+          "chain_id": "CHAIN-ASIAN-CLOSE-002-V04",
+          "change": {
+            "delta_average": "-1.5",
+            "delta_payoff": "-1.5",
+            "new_average": "102.5",
+            "new_payoff": "2.5",
+            "new_prices": {
+              "L1": "100",
+              "L2": "105"
+            },
+            "old_average": "104",
+            "old_payoff": "4",
+            "old_prices": {
+              "L1": "100",
+              "L2": "108"
+            },
+            "prev_version_id": "VALV-ASIAN-CLOSE-002-S03"
+          },
+          "complete": true,
+          "correction": {
+            "confirmation_evidence_id": "EVID-CONF-CONF-C2-CORR-105",
+            "confirmation_id": "CONF-C2-CORR-105",
+            "confirmation_note": "108→105；新价值(100+105)/2-100=2.5，较交阅值4下降1.5。",
+            "confirmed_at": "2026-12-06T16:15:00+08:00",
+            "confirmer": "FORWARD-DESK-CONFIRM",
+            "replaces_event_id": "C2-FWD-108"
+          },
+          "correction_event_id": "C2-FWD-CORR-105",
+          "current_event_ids": {
+            "L1": "C2-FIX-100",
+            "L2": "C2-FWD-CORR-105"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T10:00:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 4,
+          "payoff": "2.5",
+          "prices": {
+            "L1": "100",
+            "L2": "105"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "confirmed correction opens a new append-only effective version; the replaced version and original reference stay available",
+          "published_at": "2026-12-06T16:15:00+08:00",
+          "received_at": "2026-12-06T15:20:00+08:00",
+          "revision_class": "confirmed_correction",
+          "segment_id": "L2",
+          "segment_status": {
+            "L1": "active",
+            "L2": "corrected"
+          },
+          "seq": 4,
+          "source": "forward",
+          "ticket_id": "ASIAN-CLOSE-002",
+          "trigger_event_id": "C2-FWD-CORR-105",
+          "trigger_event_type": "correct",
+          "version_id": "VALV-ASIAN-CLOSE-002-S04"
+        }
+      ],
+      "domain": "asian_option_valuation",
+      "feed_id": "FEED-CLOSE-002",
+      "late_arrivals": [],
+      "pending_corrections": [],
+      "ticket": {
+        "currency": "CNY",
+        "discount": "1",
+        "domain": "asian_option_valuation",
+        "name": "凭条预占后当班重核完成：WP-CLOSE-002",
+        "segments": [
+          {
+            "label": "首期定盘",
+            "segment_id": "L1"
+          },
+          {
+            "label": "下一段远期报价",
+            "segment_id": "L2"
+          }
+        ],
+        "strike": "100",
+        "ticket_id": "ASIAN-CLOSE-002"
+      },
+      "ticket_id": "ASIAN-CLOSE-002",
+      "trace_adopted_event_ids": [
+        "C2-FIX-100",
+        "C2-FWD-106",
+        "C2-FWD-108",
+        "C2-FWD-CORR-105"
+      ],
+      "trace_late_suppressed_event_ids": [],
+      "upstream_evidence": [
+        {
+          "evidence_id": "EVID-EVENT-C2-FIX-100",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C2-FIX-100",
+            "event_type": "publish",
+            "publisher": "EXCHANGE",
+            "received_at": "2026-12-06T09:00:04+08:00",
+            "segment_id": "L1",
+            "source": "fixing",
+            "source_time": "2026-12-06T09:00:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-002",
+            "value": "100"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C2-FWD-106",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C2-FWD-106",
+            "event_type": "publish",
+            "note": "平均103，价值3。",
+            "publisher": "FORWARD-DESK",
+            "received_at": "2026-12-06T09:30:02+08:00",
+            "segment_id": "L2",
+            "source": "forward",
+            "source_time": "2026-12-06T09:30:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-002",
+            "value": "106"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C2-FWD-108",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C2-FWD-108",
+            "event_type": "publish",
+            "note": "采用版本平均104、价值4；WP-CLOSE-002 于15:00交阅。",
+            "publisher": "FORWARD-DESK",
+            "received_at": "2026-12-06T10:00:01+08:00",
+            "segment_id": "L2",
+            "source": "forward",
+            "source_time": "2026-12-06T10:00:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-002",
+            "value": "108"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C2-FWD-CORR-105",
+          "kind": "market_event",
+          "record": {
+            "confirmation_status": "pending",
+            "event_id": "C2-FWD-CORR-105",
+            "event_type": "correct",
+            "note": "远期更正指令15:20到达；权利凭条15:50签署；确认16:15完成。",
+            "publisher": "FORWARD-DESK",
+            "received_at": "2026-12-06T15:20:00+08:00",
+            "replaces_event_id": "C2-FWD-108",
+            "segment_id": "L2",
+            "source": "forward",
+            "source_time": "2026-12-06T10:00:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-002",
+            "value": "105"
+          }
+        },
+        {
+          "evidence_id": "EVID-CONF-CONF-C2-CORR-105",
+          "kind": "correction_confirmation",
+          "record": {
+            "confirmation_id": "CONF-C2-CORR-105",
+            "confirmed_at": "2026-12-06T16:15:00+08:00",
+            "confirmer": "FORWARD-DESK-CONFIRM",
+            "correction_event_id": "C2-FWD-CORR-105",
+            "evidence": "远期报价更正确认 F-CONF-20261206-02",
+            "note": "108→105；新价值(100+105)/2-100=2.5，较交阅值4下降1.5。",
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "chain_nodes": [
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": null,
+          "chain_id": "CHAIN-ASIAN-CLOSE-003-V01",
+          "change": null,
+          "complete": false,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C3-FIX-100",
+            "L2": null
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T09:00:00+08:00",
+          "moneyness": "INCOMPLETE",
+          "node_no": 1,
+          "payoff": null,
+          "prices": {
+            "L1": "100",
+            "L2": null
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:00:04+08:00",
+          "received_at": "2026-12-06T09:00:04+08:00",
+          "revision_class": "initial",
+          "segment_id": "L1",
+          "segment_status": {
+            "L1": "active",
+            "L2": "missing"
+          },
+          "seq": 1,
+          "source": "fixing",
+          "ticket_id": "ASIAN-CLOSE-003",
+          "trigger_event_id": "C3-FIX-100",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-003-S01"
+        },
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": "102",
+          "chain_id": "CHAIN-ASIAN-CLOSE-003-V02",
+          "change": null,
+          "complete": true,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C3-FIX-100",
+            "L2": "C3-FWD-104"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T09:30:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 2,
+          "payoff": "2",
+          "prices": {
+            "L1": "100",
+            "L2": "104"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:30:02+08:00",
+          "received_at": "2026-12-06T09:30:02+08:00",
+          "revision_class": "ordinary_update",
+          "segment_id": "L2",
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "seq": 2,
+          "source": "forward",
+          "ticket_id": "ASIAN-CLOSE-003",
+          "trigger_event_id": "C3-FWD-104",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-003-S02"
+        },
+        {
+          "adoption_outcome": "correction_adopted",
+          "attribution": {
+            "average_move": "-1",
+            "crosses_strike_boundary": false,
+            "direct_input_effect": "-1",
+            "exact_payoff_delta": "-1",
+            "new_price": "98",
+            "old_price": "100",
+            "payoff_floor_interaction": "0",
+            "segment_id": "L1",
+            "source": "fixing",
+            "strike_threshold_price": "96"
+          },
+          "average": "101",
+          "chain_id": "CHAIN-ASIAN-CLOSE-003-V03",
+          "change": {
+            "delta_average": "-1",
+            "delta_payoff": "-1",
+            "new_average": "101",
+            "new_payoff": "1",
+            "new_prices": {
+              "L1": "98",
+              "L2": "104"
+            },
+            "old_average": "102",
+            "old_payoff": "2",
+            "old_prices": {
+              "L1": "100",
+              "L2": "104"
+            },
+            "prev_version_id": "VALV-ASIAN-CLOSE-003-S02"
+          },
+          "complete": true,
+          "correction": {
+            "confirmation_evidence_id": "EVID-CONF-CONF-C3-CORR-98",
+            "confirmation_id": "CONF-C3-CORR-98",
+            "confirmation_note": "100→98；新价值(98+104)/2-100=1，较交阅值2下降1。",
+            "confirmed_at": "2026-12-06T17:25:00+08:00",
+            "confirmer": "EXCHANGE-CONFIRM-DESK",
+            "replaces_event_id": "C3-FIX-100"
+          },
+          "correction_event_id": "C3-FIX-CORR-98",
+          "current_event_ids": {
+            "L1": "C3-FIX-CORR-98",
+            "L2": "C3-FWD-104"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T10:30:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 3,
+          "payoff": "1",
+          "prices": {
+            "L1": "98",
+            "L2": "104"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "confirmed correction opens a new append-only effective version; the replaced version and original reference stay available",
+          "published_at": "2026-12-06T17:25:00+08:00",
+          "received_at": "2026-12-06T17:20:00+08:00",
+          "revision_class": "confirmed_correction",
+          "segment_id": "L1",
+          "segment_status": {
+            "L1": "corrected",
+            "L2": "active"
+          },
+          "seq": 3,
+          "source": "fixing",
+          "ticket_id": "ASIAN-CLOSE-003",
+          "trigger_event_id": "C3-FIX-CORR-98",
+          "trigger_event_type": "correct",
+          "version_id": "VALV-ASIAN-CLOSE-003-S03"
+        }
+      ],
+      "domain": "asian_option_valuation",
+      "feed_id": "FEED-CLOSE-003",
+      "late_arrivals": [],
+      "pending_corrections": [],
+      "ticket": {
+        "currency": "CNY",
+        "discount": "1",
+        "domain": "asian_option_valuation",
+        "name": "凭条预占但班内重核未完成：WP-CLOSE-003 → 移交下期",
+        "segments": [
+          {
+            "label": "首期定盘",
+            "segment_id": "L1"
+          },
+          {
+            "label": "下一段远期报价",
+            "segment_id": "L2"
+          }
+        ],
+        "strike": "100",
+        "ticket_id": "ASIAN-CLOSE-003"
+      },
+      "ticket_id": "ASIAN-CLOSE-003",
+      "trace_adopted_event_ids": [
+        "C3-FIX-100",
+        "C3-FWD-104",
+        "C3-FIX-CORR-98"
+      ],
+      "trace_late_suppressed_event_ids": [],
+      "upstream_evidence": [
+        {
+          "evidence_id": "EVID-EVENT-C3-FIX-100",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C3-FIX-100",
+            "event_type": "publish",
+            "publisher": "EXCHANGE",
+            "received_at": "2026-12-06T09:00:04+08:00",
+            "segment_id": "L1",
+            "source": "fixing",
+            "source_time": "2026-12-06T09:00:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-003",
+            "value": "100"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C3-FWD-104",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C3-FWD-104",
+            "event_type": "publish",
+            "note": "采用版本平均102、价值2；WP-CLOSE-003 于15:00交阅。",
+            "publisher": "FORWARD-DESK",
+            "received_at": "2026-12-06T09:30:02+08:00",
+            "segment_id": "L2",
+            "source": "forward",
+            "source_time": "2026-12-06T09:30:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-003",
+            "value": "104"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C3-FIX-CORR-98",
+          "kind": "market_event",
+          "record": {
+            "confirmation_status": "pending",
+            "event_id": "C3-FIX-CORR-98",
+            "event_type": "correct",
+            "note": "更正17:20才到；确认17:25；当班重核18:20才完成，晚于18:00锁账。",
+            "publisher": "EXCHANGE",
+            "received_at": "2026-12-06T17:20:00+08:00",
+            "replaces_event_id": "C3-FIX-100",
+            "segment_id": "L1",
+            "source": "fixing",
+            "source_time": "2026-12-06T10:30:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-003",
+            "value": "98"
+          }
+        },
+        {
+          "evidence_id": "EVID-CONF-CONF-C3-CORR-98",
+          "kind": "correction_confirmation",
+          "record": {
+            "confirmation_id": "CONF-C3-CORR-98",
+            "confirmed_at": "2026-12-06T17:25:00+08:00",
+            "confirmer": "EXCHANGE-CONFIRM-DESK",
+            "correction_event_id": "C3-FIX-CORR-98",
+            "evidence": "交易所更正确认单 E-CONF-20261206-03",
+            "note": "100→98；新价值(98+104)/2-100=1，较交阅值2下降1。",
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "chain_nodes": [
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": null,
+          "chain_id": "CHAIN-ASIAN-CLOSE-004-V01",
+          "change": null,
+          "complete": false,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C4-FIX-100",
+            "L2": null
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T09:00:00+08:00",
+          "moneyness": "INCOMPLETE",
+          "node_no": 1,
+          "payoff": null,
+          "prices": {
+            "L1": "100",
+            "L2": null
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:00:05+08:00",
+          "received_at": "2026-12-06T09:00:05+08:00",
+          "revision_class": "initial",
+          "segment_id": "L1",
+          "segment_status": {
+            "L1": "active",
+            "L2": "missing"
+          },
+          "seq": 1,
+          "source": "fixing",
+          "ticket_id": "ASIAN-CLOSE-004",
+          "trigger_event_id": "C4-FIX-100",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-004-S01"
+        },
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": "102.5",
+          "chain_id": "CHAIN-ASIAN-CLOSE-004-V02",
+          "change": null,
+          "complete": true,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "L1": "C4-FIX-100",
+            "L2": "C4-FWD-105"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T09:30:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 2,
+          "payoff": "2.5",
+          "prices": {
+            "L1": "100",
+            "L2": "105"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:30:02+08:00",
+          "received_at": "2026-12-06T09:30:02+08:00",
+          "revision_class": "ordinary_update",
+          "segment_id": "L2",
+          "segment_status": {
+            "L1": "active",
+            "L2": "active"
+          },
+          "seq": 2,
+          "source": "forward",
+          "ticket_id": "ASIAN-CLOSE-004",
+          "trigger_event_id": "C4-FWD-105",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-ASIAN-CLOSE-004-S02"
+        },
+        {
+          "adoption_outcome": "correction_adopted",
+          "attribution": {
+            "average_move": "-1",
+            "crosses_strike_boundary": false,
+            "direct_input_effect": "-1",
+            "exact_payoff_delta": "-1.0",
+            "new_price": "103",
+            "old_price": "105",
+            "payoff_floor_interaction": "0.0",
+            "segment_id": "L2",
+            "source": "forward",
+            "strike_threshold_price": "100"
+          },
+          "average": "101.5",
+          "chain_id": "CHAIN-ASIAN-CLOSE-004-V03",
+          "change": {
+            "delta_average": "-1.0",
+            "delta_payoff": "-1.0",
+            "new_average": "101.5",
+            "new_payoff": "1.5",
+            "new_prices": {
+              "L1": "100",
+              "L2": "103"
+            },
+            "old_average": "102.5",
+            "old_payoff": "2.5",
+            "old_prices": {
+              "L1": "100",
+              "L2": "105"
+            },
+            "prev_version_id": "VALV-ASIAN-CLOSE-004-S02"
+          },
+          "complete": true,
+          "correction": {
+            "confirmation_evidence_id": "EVID-CONF-CONF-C4-CORR-103",
+            "confirmation_id": "CONF-C4-CORR-103",
+            "confirmation_note": "105→103；新价值(100+103)/2-100=1.5，较交阅值2.5下降1。",
+            "confirmed_at": "2026-12-06T17:45:00+08:00",
+            "confirmer": "FORWARD-DESK-CONFIRM",
+            "replaces_event_id": "C4-FWD-105"
+          },
+          "correction_event_id": "C4-FWD-CORR-103",
+          "current_event_ids": {
+            "L1": "C4-FIX-100",
+            "L2": "C4-FWD-CORR-103"
+          },
+          "domain": "asian_option_valuation",
+          "effective_source_time": "2026-12-06T10:00:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 3,
+          "payoff": "1.5",
+          "prices": {
+            "L1": "100",
+            "L2": "103"
+          },
+          "provisional": {
+            "L1": false,
+            "L2": false
+          },
+          "publication_rule": "confirmed correction opens a new append-only effective version; the replaced version and original reference stay available",
+          "published_at": "2026-12-06T17:45:00+08:00",
+          "received_at": "2026-12-06T17:40:00+08:00",
+          "revision_class": "confirmed_correction",
+          "segment_id": "L2",
+          "segment_status": {
+            "L1": "active",
+            "L2": "corrected"
+          },
+          "seq": 3,
+          "source": "forward",
+          "ticket_id": "ASIAN-CLOSE-004",
+          "trigger_event_id": "C4-FWD-CORR-103",
+          "trigger_event_type": "correct",
+          "version_id": "VALV-ASIAN-CLOSE-004-S03"
+        }
+      ],
+      "domain": "asian_option_valuation",
+      "feed_id": "FEED-CLOSE-004",
+      "late_arrivals": [],
+      "pending_corrections": [],
+      "ticket": {
+        "currency": "CNY",
+        "discount": "1",
+        "domain": "asian_option_valuation",
+        "name": "无凭条且班内未重核：WP-CLOSE-004 → 移交下期并在次日承接",
+        "segments": [
+          {
+            "label": "首期定盘",
+            "segment_id": "L1"
+          },
+          {
+            "label": "下一段远期报价",
+            "segment_id": "L2"
+          }
+        ],
+        "strike": "100",
+        "ticket_id": "ASIAN-CLOSE-004"
+      },
+      "ticket_id": "ASIAN-CLOSE-004",
+      "trace_adopted_event_ids": [
+        "C4-FIX-100",
+        "C4-FWD-105",
+        "C4-FWD-CORR-103"
+      ],
+      "trace_late_suppressed_event_ids": [],
+      "upstream_evidence": [
+        {
+          "evidence_id": "EVID-EVENT-C4-FIX-100",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C4-FIX-100",
+            "event_type": "publish",
+            "publisher": "EXCHANGE",
+            "received_at": "2026-12-06T09:00:05+08:00",
+            "segment_id": "L1",
+            "source": "fixing",
+            "source_time": "2026-12-06T09:00:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-004",
+            "value": "100"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C4-FWD-105",
+          "kind": "market_event",
+          "record": {
+            "event_id": "C4-FWD-105",
+            "event_type": "publish",
+            "note": "采用版本平均102.5、价值2.5；WP-CLOSE-004 于15:00交阅。",
+            "publisher": "FORWARD-DESK",
+            "received_at": "2026-12-06T09:30:02+08:00",
+            "segment_id": "L2",
+            "source": "forward",
+            "source_time": "2026-12-06T09:30:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-004",
+            "value": "105"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-C4-FWD-CORR-103",
+          "kind": "market_event",
+          "record": {
+            "confirmation_status": "pending",
+            "event_id": "C4-FWD-CORR-103",
+            "event_type": "correct",
+            "note": "更正17:40到、17:45确认；无权利凭条；班内无人完成重核。",
+            "publisher": "FORWARD-DESK",
+            "received_at": "2026-12-06T17:40:00+08:00",
+            "replaces_event_id": "C4-FWD-105",
+            "segment_id": "L2",
+            "source": "forward",
+            "source_time": "2026-12-06T10:00:00+08:00",
+            "ticket_id": "ASIAN-CLOSE-004",
+            "value": "103"
+          }
+        },
+        {
+          "evidence_id": "EVID-CONF-CONF-C4-CORR-103",
+          "kind": "correction_confirmation",
+          "record": {
+            "confirmation_id": "CONF-C4-CORR-103",
+            "confirmed_at": "2026-12-06T17:45:00+08:00",
+            "confirmer": "FORWARD-DESK-CONFIRM",
+            "correction_event_id": "C4-FWD-CORR-103",
+            "evidence": "远期报价更正确认 F-CONF-20261206-04",
+            "note": "105→103；新价值(100+103)/2-100=1.5，较交阅值2.5下降1。",
+            "status": "confirmed"
+          }
+        }
+      ]
+    },
+    {
+      "chain_nodes": [
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": null,
+          "chain_id": "CHAIN-FX-TEACH-001-V01",
+          "change": null,
+          "complete": false,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "FX-L1": "FX-FIX-710",
+            "FX-L2": null
+          },
+          "domain": "fx_spot_book",
+          "effective_source_time": "2026-12-06T09:00:00+08:00",
+          "moneyness": "INCOMPLETE",
+          "node_no": 1,
+          "payoff": null,
+          "prices": {
+            "FX-L1": "7.10",
+            "FX-L2": null
+          },
+          "provisional": {
+            "FX-L1": false,
+            "FX-L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:00:03+08:00",
+          "received_at": "2026-12-06T09:00:03+08:00",
+          "revision_class": "initial",
+          "segment_id": "FX-L1",
+          "segment_status": {
+            "FX-L1": "active",
+            "FX-L2": "missing"
+          },
+          "seq": 1,
+          "source": "fixing",
+          "ticket_id": "FX-TEACH-001",
+          "trigger_event_id": "FX-FIX-710",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-FX-TEACH-001-S01"
+        },
+        {
+          "adoption_outcome": "adopted",
+          "attribution": null,
+          "average": "7.11",
+          "chain_id": "CHAIN-FX-TEACH-001-V02",
+          "change": null,
+          "complete": true,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "FX-L1": "FX-FIX-710",
+            "FX-L2": "FX-FWD-712"
+          },
+          "domain": "fx_spot_book",
+          "effective_source_time": "2026-12-06T09:30:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 2,
+          "payoff": "0.11",
+          "prices": {
+            "FX-L1": "7.10",
+            "FX-L2": "7.12"
+          },
+          "provisional": {
+            "FX-L1": false,
+            "FX-L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T09:30:02+08:00",
+          "received_at": "2026-12-06T09:30:02+08:00",
+          "revision_class": "ordinary_update",
+          "segment_id": "FX-L2",
+          "segment_status": {
+            "FX-L1": "active",
+            "FX-L2": "active"
+          },
+          "seq": 2,
+          "source": "forward",
+          "ticket_id": "FX-TEACH-001",
+          "trigger_event_id": "FX-FWD-712",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-FX-TEACH-001-S02"
+        },
+        {
+          "adoption_outcome": "adopted",
+          "attribution": {
+            "average_move": "0.03",
+            "crosses_strike_boundary": false,
+            "direct_input_effect": "0.03",
+            "exact_payoff_delta": "0.03",
+            "new_price": "7.18",
+            "old_price": "7.12",
+            "payoff_floor_interaction": "0.00",
+            "segment_id": "FX-L2",
+            "source": "forward",
+            "strike_threshold_price": "6.90"
+          },
+          "average": "7.14",
+          "chain_id": "CHAIN-FX-TEACH-001-V03",
+          "change": {
+            "delta_average": "0.03",
+            "delta_payoff": "0.03",
+            "new_average": "7.14",
+            "new_payoff": "0.14",
+            "new_prices": {
+              "FX-L1": "7.10",
+              "FX-L2": "7.18"
+            },
+            "old_average": "7.11",
+            "old_payoff": "0.11",
+            "old_prices": {
+              "FX-L1": "7.10",
+              "FX-L2": "7.12"
+            },
+            "prev_version_id": "VALV-FX-TEACH-001-S02"
+          },
+          "complete": true,
+          "correction": null,
+          "correction_event_id": null,
+          "current_event_ids": {
+            "FX-L1": "FX-FIX-710",
+            "FX-L2": "FX-FWD-718"
+          },
+          "domain": "fx_spot_book",
+          "effective_source_time": "2026-12-06T15:50:00+08:00",
+          "moneyness": "ITM",
+          "node_no": 3,
+          "payoff": "0.14",
+          "prices": {
+            "FX-L1": "7.10",
+            "FX-L2": "7.18"
+          },
+          "provisional": {
+            "FX-L1": false,
+            "FX-L2": false
+          },
+          "publication_rule": "ordinary quote advances the adopted version chain",
+          "published_at": "2026-12-06T16:00:00+08:00",
+          "received_at": "2026-12-06T16:00:00+08:00",
+          "revision_class": "ordinary_update",
+          "segment_id": "FX-L2",
+          "segment_status": {
+            "FX-L1": "active",
+            "FX-L2": "active"
+          },
+          "seq": 3,
+          "source": "forward",
+          "ticket_id": "FX-TEACH-001",
+          "trigger_event_id": "FX-FWD-718",
+          "trigger_event_type": "publish",
+          "version_id": "VALV-FX-TEACH-001-S03"
+        }
+      ],
+      "domain": "fx_spot_book",
+      "feed_id": "FEED-FX-009",
+      "late_arrivals": [],
+      "pending_corrections": [],
+      "ticket": {
+        "currency": "CNY",
+        "discount": "1",
+        "domain": "fx_spot_book",
+        "name": "领域外底稿对照：FX 领域不在接收台准许清单",
+        "segments": [
+          {
+            "label": "即期定盘",
+            "segment_id": "FX-L1"
+          },
+          {
+            "label": "远期点报价",
+            "segment_id": "FX-L2"
+          }
+        ],
+        "strike": "7.00",
+        "ticket_id": "FX-TEACH-001"
+      },
+      "ticket_id": "FX-TEACH-001",
+      "trace_adopted_event_ids": [
+        "FX-FIX-710",
+        "FX-FWD-712",
+        "FX-FWD-718"
+      ],
+      "trace_late_suppressed_event_ids": [],
+      "upstream_evidence": [
+        {
+          "evidence_id": "EVID-EVENT-FX-FIX-710",
+          "kind": "market_event",
+          "record": {
+            "event_id": "FX-FIX-710",
+            "event_type": "publish",
+            "publisher": "FX-DESK",
+            "received_at": "2026-12-06T09:00:03+08:00",
+            "segment_id": "FX-L1",
+            "source": "fixing",
+            "source_time": "2026-12-06T09:00:00+08:00",
+            "ticket_id": "FX-TEACH-001",
+            "value": "7.10"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-FX-FWD-712",
+          "kind": "market_event",
+          "record": {
+            "event_id": "FX-FWD-712",
+            "event_type": "publish",
+            "note": "交阅基线平均7.11、价值0.11；WP-FX-009 登记在 fx_spot_book 领域。",
+            "publisher": "FX-DESK",
+            "received_at": "2026-12-06T09:30:02+08:00",
+            "segment_id": "FX-L2",
+            "source": "forward",
+            "source_time": "2026-12-06T09:30:00+08:00",
+            "ticket_id": "FX-TEACH-001",
+            "value": "7.12"
+          }
+        },
+        {
+          "evidence_id": "EVID-EVENT-FX-FWD-718",
+          "kind": "market_event",
+          "record": {
+            "event_id": "FX-FWD-718",
+            "event_type": "publish",
+            "note": "交阅后新版本平均7.14、价值0.14；但 fx_spot_book 不在 RCV-ROOM-2 准许领域。",
+            "publisher": "FX-DESK",
+            "received_at": "2026-12-06T16:00:00+08:00",
+            "segment_id": "FX-L2",
+            "source": "forward",
+            "source_time": "2026-12-06T15:50:00+08:00",
+            "ticket_id": "FX-TEACH-001",
+            "value": "7.18"
+          }
+        }
+      ]
+    }
+  ],
+  "spec_name": "workpaper-close-deadline-one-shift",
+  "summary": {
+    "chain_node_count": 17,
+    "confirmed_correction_count": 4,
+    "evidence_record_count": 22,
+    "feed_count": 5,
+    "late_ordinary_suppressed_count": 1,
+    "pending_correction_count": 0
+  }
+}

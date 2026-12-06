@@ -1,0 +1,696 @@
+{
+  "entitlements": {
+    "ENT-WP-CLOSE-002-01": {
+      "chain_version_id": "VALV-ASIAN-CLOSE-002-S04",
+      "correction_event_id": "C2-FWD-CORR-105",
+      "entitlement_id": "ENT-WP-CLOSE-002-01",
+      "entitlement_type": "pending_verification_receiving_right",
+      "handover_id": null,
+      "note": "权利凭条预占待核接收权益；凭条不构成批准，仍须当班重核并在锁账前批准。",
+      "paper_id": "WP-CLOSE-002",
+      "period_id": "SEM-2026-FALL",
+      "reserved_at": "2026-12-06T16:20:00+08:00",
+      "reserved_by": "INTAKE-CLERK-ZHOU",
+      "slip_id": "SLIP-WP-CLOSE-002-001",
+      "status": "converted_to_slip",
+      "ticket_id": "ASIAN-CLOSE-002",
+      "verification_id": "REV-C2-CORR-105",
+      "voucher_id": "VOUCHER-CLOSE-002"
+    },
+    "ENT-WP-CLOSE-003-02": {
+      "chain_version_id": "VALV-ASIAN-CLOSE-003-S03",
+      "correction_event_id": "C3-FIX-CORR-98",
+      "entitlement_id": "ENT-WP-CLOSE-003-02",
+      "entitlement_type": "pending_verification_receiving_right",
+      "handover_id": "HANDOFF-SEM-2026-FALL-001",
+      "note": "权利凭条预占待核接收权益；凭条不构成批准，仍须当班重核并在锁账前批准。",
+      "paper_id": "WP-CLOSE-003",
+      "period_id": "SEM-2026-FALL",
+      "reserved_at": "2026-12-06T17:35:00+08:00",
+      "reserved_by": "INTAKE-CLERK-ZHOU",
+      "slip_id": null,
+      "status": "carried_forward",
+      "ticket_id": "ASIAN-CLOSE-003",
+      "verification_id": null,
+      "voucher_id": "VOUCHER-CLOSE-003"
+    }
+  },
+  "handovers": {
+    "HANDOFF-SEM-2026-FALL-001": {
+      "accepted_at": "2026-12-07T09:45:00+08:00",
+      "accepted_slip_id": "SLIP-WP-SPRING-CARRY-003-001",
+      "chain_version_id": "VALV-ASIAN-CLOSE-003-S03",
+      "correction_event_id": "C3-FIX-CORR-98",
+      "created_at": "2026-12-06T18:00:00+08:00",
+      "created_by": "RCV-CONTROLLER-CHEN",
+      "delta_payoff": "-1",
+      "domain": "asian_option_valuation",
+      "entitlement_id": "ENT-WP-CLOSE-003-02",
+      "from_period_id": "SEM-2026-FALL",
+      "handover_id": "HANDOFF-SEM-2026-FALL-001",
+      "inbox_id": "INBOX-WP-CLOSE-003-VALV-ASIAN-CLOSE-003-S03",
+      "kind": "late_correction_carryforward",
+      "next_controller": "RCV-CONTROLLER-LIN-NEXT",
+      "note": "迟收合法更正移交下一期控制人；本期原账与交阅底稿保留对照，不做改写。",
+      "original_baseline": {
+        "average": "102",
+        "payoff": "2",
+        "prices": {
+          "L1": "100",
+          "L2": "104"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "ASIAN-CLOSE-003",
+        "version_id": "VALV-ASIAN-CLOSE-003-S02"
+      },
+      "room_id": "RCV-ROOM-2",
+      "route_reason": "voucher_reserved_but_on_duty_reverification_not_completed_before_lock",
+      "source_paper_id": "WP-CLOSE-003",
+      "status": "accepted_in_next_period",
+      "target_paper_id": "WP-SPRING-CARRY-003",
+      "ticket_id": "ASIAN-CLOSE-003",
+      "to_period_id": "SEM-2027-SPRING",
+      "value_after": {
+        "payoff": "1",
+        "prices": {
+          "L1": "98",
+          "L2": "104"
+        }
+      },
+      "value_before": {
+        "payoff": "2",
+        "prices": {
+          "L1": "100",
+          "L2": "104"
+        }
+      },
+      "verification_ids": [],
+      "voucher_id": "VOUCHER-CLOSE-003"
+    },
+    "HANDOFF-SEM-2026-FALL-002": {
+      "accepted_at": "2026-12-07T09:45:00+08:00",
+      "accepted_slip_id": "SLIP-WP-SPRING-CARRY-004-001",
+      "chain_version_id": "VALV-ASIAN-CLOSE-004-S03",
+      "correction_event_id": "C4-FWD-CORR-103",
+      "created_at": "2026-12-06T18:00:00+08:00",
+      "created_by": "RCV-CONTROLLER-CHEN",
+      "delta_payoff": "-1.0",
+      "domain": "asian_option_valuation",
+      "entitlement_id": null,
+      "from_period_id": "SEM-2026-FALL",
+      "handover_id": "HANDOFF-SEM-2026-FALL-002",
+      "inbox_id": "INBOX-WP-CLOSE-004-VALV-ASIAN-CLOSE-004-S03",
+      "kind": "late_correction_carryforward",
+      "next_controller": "RCV-CONTROLLER-LIN-NEXT",
+      "note": "迟收合法更正移交下一期控制人；本期原账与交阅底稿保留对照，不做改写。",
+      "original_baseline": {
+        "average": "102.5",
+        "payoff": "2.5",
+        "prices": {
+          "L1": "100",
+          "L2": "105"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "ASIAN-CLOSE-004",
+        "version_id": "VALV-ASIAN-CLOSE-004-S02"
+      },
+      "room_id": "RCV-ROOM-2",
+      "route_reason": "no_voucher_and_on_duty_reverification_not_completed_before_deadline",
+      "source_paper_id": "WP-CLOSE-004",
+      "status": "accepted_in_next_period",
+      "target_paper_id": "WP-SPRING-CARRY-004",
+      "ticket_id": "ASIAN-CLOSE-004",
+      "to_period_id": "SEM-2027-SPRING",
+      "value_after": {
+        "payoff": "1.5",
+        "prices": {
+          "L1": "100",
+          "L2": "103"
+        }
+      },
+      "value_before": {
+        "payoff": "2.5",
+        "prices": {
+          "L1": "100",
+          "L2": "105"
+        }
+      },
+      "verification_ids": [],
+      "voucher_id": null
+    }
+  },
+  "inbox": {
+    "INBOX-LATE-ASIAN-CLOSE-001-C1-FWD-LATE-102": {
+      "adopted_payoff": "1.5",
+      "chain_version_id": null,
+      "correction_event_id": null,
+      "disposition": "publisher_suppressed_late_ordinary_quote_trajectory_not_regressed",
+      "domain": "asian_option_valuation",
+      "entitlement_id": null,
+      "handover_id": null,
+      "inbox_id": "INBOX-LATE-ASIAN-CLOSE-001-C1-FWD-LATE-102",
+      "kind": "late_ordinary_quote_notice",
+      "late_event_id": "C1-FWD-LATE-102",
+      "late_received_at": "2026-12-06T16:05:00+08:00",
+      "late_source_time": "2026-12-06T09:40:00+08:00",
+      "late_value": "102",
+      "naive_payoff": "0",
+      "note": "晚收普通价仅作上游证据留存；生效链停在已采用版本，同版本轨迹不回退。",
+      "paper_id": "WP-CLOSE-001",
+      "period_id": "SEM-2026-FALL",
+      "reasons": [],
+      "received_at": "2026-12-06T16:20:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": null,
+      "status": "no_paper_effect",
+      "ticket_id": "ASIAN-CLOSE-001",
+      "verification_ids": [],
+      "voucher_id": null
+    },
+    "INBOX-WP-CLOSE-001-VALV-ASIAN-CLOSE-001-S05": {
+      "chain_version_id": "VALV-ASIAN-CLOSE-001-S05",
+      "correction": {
+        "confirmation_evidence_id": "EVID-CONF-CONF-C1-CORR-95",
+        "confirmation_id": "CONF-C1-CORR-95",
+        "confirmation_note": "交账后才被确认的合法更正：97→95，生效价值由1.5变为0.5。",
+        "confirmed_at": "2026-12-06T16:10:00+08:00",
+        "confirmer": "EXCHANGE-CONFIRM-DESK",
+        "replaces_event_id": "C1-FIX-97"
+      },
+      "correction_event_id": "C1-FIX-CORR-95",
+      "delta_payoff": "-1.0",
+      "disposition": "approved_append_only_correction_slip",
+      "domain": "asian_option_valuation",
+      "entitlement_id": null,
+      "handover_id": null,
+      "inbox_id": "INBOX-WP-CLOSE-001-VALV-ASIAN-CLOSE-001-S05",
+      "kind": "confirmed_correction",
+      "new_average": "100.5",
+      "new_payoff": "0.5",
+      "new_prices": {
+        "L1": "95",
+        "L2": "106"
+      },
+      "old_average": "101.5",
+      "old_payoff": "1.5",
+      "old_prices": {
+        "L1": "97",
+        "L2": "106"
+      },
+      "paper_id": "WP-CLOSE-001",
+      "period_id": "SEM-2026-FALL",
+      "prev_version_id": "VALV-ASIAN-CLOSE-001-S03",
+      "reasons": [
+        "no_completed_on_duty_reverification",
+        "no_valid_rights_voucher"
+      ],
+      "received_at": "2026-12-06T16:20:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "revision_class": "confirmed_correction",
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": "SLIP-WP-CLOSE-001-001",
+      "status": "correction_posted",
+      "ticket_id": "ASIAN-CLOSE-001",
+      "verification_ids": [
+        "REV-C1-CORR-95"
+      ],
+      "voucher_id": null
+    },
+    "INBOX-WP-CLOSE-002-VALV-ASIAN-CLOSE-002-S04": {
+      "chain_version_id": "VALV-ASIAN-CLOSE-002-S04",
+      "correction": {
+        "confirmation_evidence_id": "EVID-CONF-CONF-C2-CORR-105",
+        "confirmation_id": "CONF-C2-CORR-105",
+        "confirmation_note": "108→105；新价值(100+105)/2-100=2.5，较交阅值4下降1.5。",
+        "confirmed_at": "2026-12-06T16:15:00+08:00",
+        "confirmer": "FORWARD-DESK-CONFIRM",
+        "replaces_event_id": "C2-FWD-108"
+      },
+      "correction_event_id": "C2-FWD-CORR-105",
+      "delta_payoff": "-1.5",
+      "disposition": "approved_append_only_correction_slip",
+      "domain": "asian_option_valuation",
+      "entitlement_id": "ENT-WP-CLOSE-002-01",
+      "handover_id": null,
+      "inbox_id": "INBOX-WP-CLOSE-002-VALV-ASIAN-CLOSE-002-S04",
+      "kind": "confirmed_correction",
+      "new_average": "102.5",
+      "new_payoff": "2.5",
+      "new_prices": {
+        "L1": "100",
+        "L2": "105"
+      },
+      "old_average": "104",
+      "old_payoff": "4",
+      "old_prices": {
+        "L1": "100",
+        "L2": "108"
+      },
+      "paper_id": "WP-CLOSE-002",
+      "period_id": "SEM-2026-FALL",
+      "prev_version_id": "VALV-ASIAN-CLOSE-002-S03",
+      "reasons": [],
+      "received_at": "2026-12-06T16:20:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "revision_class": "confirmed_correction",
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": "SLIP-WP-CLOSE-002-001",
+      "status": "correction_posted",
+      "ticket_id": "ASIAN-CLOSE-002",
+      "verification_ids": [
+        "REV-C2-CORR-105"
+      ],
+      "voucher_id": "VOUCHER-CLOSE-002"
+    },
+    "INBOX-WP-CLOSE-003-VALV-ASIAN-CLOSE-003-S03": {
+      "carry_slip_id": "SLIP-WP-SPRING-CARRY-003-001",
+      "chain_version_id": "VALV-ASIAN-CLOSE-003-S03",
+      "correction": {
+        "confirmation_evidence_id": "EVID-CONF-CONF-C3-CORR-98",
+        "confirmation_id": "CONF-C3-CORR-98",
+        "confirmation_note": "100→98；新价值(98+104)/2-100=1，较交阅值2下降1。",
+        "confirmed_at": "2026-12-06T17:25:00+08:00",
+        "confirmer": "EXCHANGE-CONFIRM-DESK",
+        "replaces_event_id": "C3-FIX-100"
+      },
+      "correction_event_id": "C3-FIX-CORR-98",
+      "delta_payoff": "-1",
+      "disposition": "transferred_to_next_period_controller",
+      "domain": "asian_option_valuation",
+      "entitlement_id": "ENT-WP-CLOSE-003-02",
+      "handover_id": "HANDOFF-SEM-2026-FALL-001",
+      "inbox_id": "INBOX-WP-CLOSE-003-VALV-ASIAN-CLOSE-003-S03",
+      "kind": "confirmed_correction",
+      "new_average": "101",
+      "new_payoff": "1",
+      "new_prices": {
+        "L1": "98",
+        "L2": "104"
+      },
+      "old_average": "102",
+      "old_payoff": "2",
+      "old_prices": {
+        "L1": "100",
+        "L2": "104"
+      },
+      "paper_id": "WP-CLOSE-003",
+      "period_id": "SEM-2026-FALL",
+      "prev_version_id": "VALV-ASIAN-CLOSE-003-S02",
+      "reasons": [],
+      "received_at": "2026-12-06T17:35:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "revision_class": "confirmed_correction",
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": null,
+      "status": "handed_over",
+      "ticket_id": "ASIAN-CLOSE-003",
+      "verification_ids": [
+        "REV-C3-CORR-98-LATE"
+      ],
+      "voucher_id": "VOUCHER-CLOSE-003"
+    },
+    "INBOX-WP-CLOSE-004-VALV-ASIAN-CLOSE-004-S03": {
+      "carry_slip_id": "SLIP-WP-SPRING-CARRY-004-001",
+      "chain_version_id": "VALV-ASIAN-CLOSE-004-S03",
+      "correction": {
+        "confirmation_evidence_id": "EVID-CONF-CONF-C4-CORR-103",
+        "confirmation_id": "CONF-C4-CORR-103",
+        "confirmation_note": "105→103；新价值(100+103)/2-100=1.5，较交阅值2.5下降1。",
+        "confirmed_at": "2026-12-06T17:45:00+08:00",
+        "confirmer": "FORWARD-DESK-CONFIRM",
+        "replaces_event_id": "C4-FWD-105"
+      },
+      "correction_event_id": "C4-FWD-CORR-103",
+      "delta_payoff": "-1.0",
+      "disposition": "transferred_to_next_period_controller",
+      "domain": "asian_option_valuation",
+      "entitlement_id": null,
+      "handover_id": "HANDOFF-SEM-2026-FALL-002",
+      "inbox_id": "INBOX-WP-CLOSE-004-VALV-ASIAN-CLOSE-004-S03",
+      "kind": "confirmed_correction",
+      "new_average": "101.5",
+      "new_payoff": "1.5",
+      "new_prices": {
+        "L1": "100",
+        "L2": "103"
+      },
+      "old_average": "102.5",
+      "old_payoff": "2.5",
+      "old_prices": {
+        "L1": "100",
+        "L2": "105"
+      },
+      "paper_id": "WP-CLOSE-004",
+      "period_id": "SEM-2026-FALL",
+      "prev_version_id": "VALV-ASIAN-CLOSE-004-S02",
+      "reasons": [
+        "no_completed_on_duty_reverification",
+        "no_valid_rights_voucher"
+      ],
+      "received_at": "2026-12-06T17:48:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "revision_class": "confirmed_correction",
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": null,
+      "status": "handed_over",
+      "ticket_id": "ASIAN-CLOSE-004",
+      "verification_ids": [
+        "REV-C4-CORR-103-NEXT"
+      ],
+      "voucher_id": null
+    },
+    "INBOX-WP-FX-009-VALV-FX-TEACH-001-S03": {
+      "chain_version_id": "VALV-FX-TEACH-001-S03",
+      "correction": null,
+      "correction_event_id": "FX-FWD-718",
+      "delta_payoff": "0.03",
+      "disposition": "rejected_at_intake",
+      "domain": "fx_spot_book",
+      "entitlement_id": null,
+      "handover_id": null,
+      "inbox_id": "INBOX-WP-FX-009-VALV-FX-TEACH-001-S03",
+      "kind": "chain_change",
+      "new_average": "7.14",
+      "new_payoff": "0.14",
+      "new_prices": {
+        "FX-L1": "7.10",
+        "FX-L2": "7.18"
+      },
+      "note": "未通过账期/领域/权限/锁账校验，不建立更正联。",
+      "old_average": "7.11",
+      "old_payoff": "0.11",
+      "old_prices": {
+        "FX-L1": "7.10",
+        "FX-L2": "7.12"
+      },
+      "paper_id": "WP-FX-009",
+      "period_id": "SEM-2026-FALL",
+      "prev_version_id": "VALV-FX-TEACH-001-S02",
+      "reasons": [
+        "domain_not_allowed_for_room:RCV-ROOM-2:fx_spot_book"
+      ],
+      "received_at": "2026-12-06T16:20:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "revision_class": "ordinary_update",
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": null,
+      "status": "rejected",
+      "ticket_id": "FX-TEACH-001",
+      "verification_ids": [],
+      "voucher_id": null
+    }
+  },
+  "papers": {
+    "WP-CLOSE-001": {
+      "baseline_version_id": null,
+      "carry_for_paper_id": null,
+      "changed": true,
+      "correction_count": 1,
+      "domain": "asian_option_valuation",
+      "latest": {
+        "average": "100.5",
+        "payoff": "0.5",
+        "prices": {
+          "L1": "95",
+          "L2": "106"
+        },
+        "version_id": "VALV-ASIAN-CLOSE-001-S05"
+      },
+      "original": {
+        "average": "101.5",
+        "payoff": "1.5",
+        "prices": {
+          "L1": "97",
+          "L2": "106"
+        },
+        "published_at": "2026-12-06T10:00:02+08:00",
+        "ticket_id": "ASIAN-CLOSE-001",
+        "version_id": "VALV-ASIAN-CLOSE-001-S03"
+      },
+      "paper_id": "WP-CLOSE-001",
+      "period_id": "SEM-2026-FALL",
+      "room_id": "RCV-ROOM-2",
+      "slip_ids": [
+        "SLIP-WP-CLOSE-001-001"
+      ],
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-CLOSE-001-S03",
+      "ticket_id": "ASIAN-CLOSE-001",
+      "title": "独立模拟底稿·闭账主票（已交阅）"
+    },
+    "WP-CLOSE-002": {
+      "baseline_version_id": null,
+      "carry_for_paper_id": null,
+      "changed": true,
+      "correction_count": 1,
+      "domain": "asian_option_valuation",
+      "latest": {
+        "average": "102.5",
+        "payoff": "2.5",
+        "prices": {
+          "L1": "100",
+          "L2": "105"
+        },
+        "version_id": "VALV-ASIAN-CLOSE-002-S04"
+      },
+      "original": {
+        "average": "104",
+        "payoff": "4",
+        "prices": {
+          "L1": "100",
+          "L2": "108"
+        },
+        "published_at": "2026-12-06T10:00:01+08:00",
+        "ticket_id": "ASIAN-CLOSE-002",
+        "version_id": "VALV-ASIAN-CLOSE-002-S03"
+      },
+      "paper_id": "WP-CLOSE-002",
+      "period_id": "SEM-2026-FALL",
+      "room_id": "RCV-ROOM-2",
+      "slip_ids": [
+        "SLIP-WP-CLOSE-002-001"
+      ],
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-CLOSE-002-S03",
+      "ticket_id": "ASIAN-CLOSE-002",
+      "title": "独立模拟底稿·凭条预占+当班重核票（已交阅）"
+    },
+    "WP-CLOSE-003": {
+      "baseline_version_id": null,
+      "carry_for_paper_id": null,
+      "changed": false,
+      "correction_count": 0,
+      "domain": "asian_option_valuation",
+      "latest": {
+        "average": "102",
+        "payoff": "2",
+        "prices": {
+          "L1": "100",
+          "L2": "104"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "ASIAN-CLOSE-003",
+        "version_id": "VALV-ASIAN-CLOSE-003-S02"
+      },
+      "original": {
+        "average": "102",
+        "payoff": "2",
+        "prices": {
+          "L1": "100",
+          "L2": "104"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "ASIAN-CLOSE-003",
+        "version_id": "VALV-ASIAN-CLOSE-003-S02"
+      },
+      "paper_id": "WP-CLOSE-003",
+      "period_id": "SEM-2026-FALL",
+      "room_id": "RCV-ROOM-2",
+      "slip_ids": [],
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-CLOSE-003-S02",
+      "ticket_id": "ASIAN-CLOSE-003",
+      "title": "独立模拟底稿·凭条待核逾期移交票（已交阅）"
+    },
+    "WP-CLOSE-004": {
+      "baseline_version_id": null,
+      "carry_for_paper_id": null,
+      "changed": false,
+      "correction_count": 0,
+      "domain": "asian_option_valuation",
+      "latest": {
+        "average": "102.5",
+        "payoff": "2.5",
+        "prices": {
+          "L1": "100",
+          "L2": "105"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "ASIAN-CLOSE-004",
+        "version_id": "VALV-ASIAN-CLOSE-004-S02"
+      },
+      "original": {
+        "average": "102.5",
+        "payoff": "2.5",
+        "prices": {
+          "L1": "100",
+          "L2": "105"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "ASIAN-CLOSE-004",
+        "version_id": "VALV-ASIAN-CLOSE-004-S02"
+      },
+      "paper_id": "WP-CLOSE-004",
+      "period_id": "SEM-2026-FALL",
+      "room_id": "RCV-ROOM-2",
+      "slip_ids": [],
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-CLOSE-004-S02",
+      "ticket_id": "ASIAN-CLOSE-004",
+      "title": "独立模拟底稿·无凭条逾期移交票（已交阅）"
+    },
+    "WP-FX-009": {
+      "baseline_version_id": null,
+      "carry_for_paper_id": null,
+      "changed": false,
+      "correction_count": 0,
+      "domain": "fx_spot_book",
+      "latest": {
+        "average": "7.11",
+        "payoff": "0.11",
+        "prices": {
+          "FX-L1": "7.10",
+          "FX-L2": "7.12"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "FX-TEACH-001",
+        "version_id": "VALV-FX-TEACH-001-S02"
+      },
+      "original": {
+        "average": "7.11",
+        "payoff": "0.11",
+        "prices": {
+          "FX-L1": "7.10",
+          "FX-L2": "7.12"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "FX-TEACH-001",
+        "version_id": "VALV-FX-TEACH-001-S02"
+      },
+      "paper_id": "WP-FX-009",
+      "period_id": "SEM-2026-FALL",
+      "room_id": "RCV-ROOM-2",
+      "slip_ids": [],
+      "status": "submitted_for_review",
+      "submitted_at": "2026-12-06T15:00:00+08:00",
+      "submitted_version_id": "VALV-FX-TEACH-001-S02",
+      "ticket_id": "FX-TEACH-001",
+      "title": "领域外 FX 模拟底稿（用于领域准入负控）"
+    },
+    "WP-SPRING-CARRY-003": {
+      "baseline_version_id": "VALV-ASIAN-CLOSE-003-S02",
+      "carry_for_paper_id": "WP-CLOSE-003",
+      "changed": true,
+      "correction_count": 1,
+      "domain": "asian_option_valuation",
+      "latest": {
+        "payoff": "1",
+        "prices": {
+          "L1": "98",
+          "L2": "104"
+        },
+        "version_id": "VALV-ASIAN-CLOSE-003-S03"
+      },
+      "original": {
+        "average": "102",
+        "payoff": "2",
+        "prices": {
+          "L1": "100",
+          "L2": "104"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "ASIAN-CLOSE-003",
+        "version_id": "VALV-ASIAN-CLOSE-003-S02"
+      },
+      "paper_id": "WP-SPRING-CARRY-003",
+      "period_id": "SEM-2027-SPRING",
+      "room_id": "RCV-ROOM-2",
+      "slip_ids": [
+        "SLIP-WP-SPRING-CARRY-003-001"
+      ],
+      "status": "open",
+      "submitted_at": null,
+      "submitted_version_id": null,
+      "ticket_id": "ASIAN-CLOSE-003",
+      "title": "2027春季承接底稿·来自 WP-CLOSE-003 移交更正"
+    },
+    "WP-SPRING-CARRY-004": {
+      "baseline_version_id": "VALV-ASIAN-CLOSE-004-S02",
+      "carry_for_paper_id": "WP-CLOSE-004",
+      "changed": true,
+      "correction_count": 1,
+      "domain": "asian_option_valuation",
+      "latest": {
+        "payoff": "1.5",
+        "prices": {
+          "L1": "100",
+          "L2": "103"
+        },
+        "version_id": "VALV-ASIAN-CLOSE-004-S03"
+      },
+      "original": {
+        "average": "102.5",
+        "payoff": "2.5",
+        "prices": {
+          "L1": "100",
+          "L2": "105"
+        },
+        "published_at": "2026-12-06T09:30:02+08:00",
+        "ticket_id": "ASIAN-CLOSE-004",
+        "version_id": "VALV-ASIAN-CLOSE-004-S02"
+      },
+      "paper_id": "WP-SPRING-CARRY-004",
+      "period_id": "SEM-2027-SPRING",
+      "room_id": "RCV-ROOM-2",
+      "slip_ids": [
+        "SLIP-WP-SPRING-CARRY-004-001"
+      ],
+      "status": "open",
+      "submitted_at": null,
+      "submitted_version_id": null,
+      "ticket_id": "ASIAN-CLOSE-004",
+      "title": "2027春季承接底稿·来自 WP-CLOSE-004 移交更正"
+    }
+  },
+  "periods": {
+    "SEM-2026-FALL": {
+      "lock_id": "LOCK-SEM-2026-FALL-20261206T1800",
+      "locked_at": "2026-12-06T18:00:00+08:00",
+      "period_id": "SEM-2026-FALL",
+      "status": "locked"
+    },
+    "SEM-2027-SPRING": {
+      "lock_id": null,
+      "locked_at": null,
+      "period_id": "SEM-2027-SPRING",
+      "status": "open"
+    }
+  }
+}

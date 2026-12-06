@@ -1,0 +1,662 @@
+{
+  "action_results": [
+    {
+      "action": "present-feed",
+      "actor": "INTAKE-CLERK-ZHOU",
+      "at": "2026-11-20T10:45:00+08:00",
+      "result": {
+        "actor": "INTAKE-CLERK-ZHOU",
+        "as_of": "2026-11-20T10:45:00+08:00",
+        "created": [
+          {
+            "inbox_id": null,
+            "reason": "basis_or_no_paper",
+            "replayed": false,
+            "skipped": true
+          },
+          {
+            "inbox_id": null,
+            "reason": "basis_or_no_paper",
+            "replayed": false,
+            "skipped": true
+          },
+          {
+            "inbox_id": null,
+            "reason": "basis_or_no_paper",
+            "replayed": false,
+            "skipped": true
+          },
+          {
+            "chain_version_id": "VALV-ASIAN-WP-NORMAL-001-S05",
+            "correction": {
+              "confirmation_evidence_id": "EVID-CONF-CONF-N-CORR-98",
+              "confirmation_id": "CONF-N-CORR-98",
+              "confirmation_note": "正常更正实例：新价值(98+108)/2-100=3，较交阅值4下降1。",
+              "confirmed_at": "2026-11-20T10:40:00+08:00",
+              "confirmer": "EXCHANGE-CONFIRM-DESK",
+              "replaces_event_id": "N-FIX-100"
+            },
+            "correction_event_id": "N-FIX-CORR-98",
+            "delta_payoff": "-1",
+            "disposition": "awaiting_on_duty_reverification_or_voucher",
+            "domain": "asian_option_valuation",
+            "entitlement_id": null,
+            "handover_id": null,
+            "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+            "kind": "confirmed_correction",
+            "new_average": "103",
+            "new_payoff": "3",
+            "new_prices": {
+              "L1": "98",
+              "L2": "108"
+            },
+            "old_average": "104",
+            "old_payoff": "4",
+            "old_prices": {
+              "L1": "100",
+              "L2": "108"
+            },
+            "paper_id": "WP-NORMAL-001",
+            "period_id": "SEM-2026-FALL",
+            "prev_version_id": "VALV-ASIAN-WP-NORMAL-001-S03",
+            "reasons": [
+              "no_completed_on_duty_reverification",
+              "no_valid_rights_voucher"
+            ],
+            "received_at": "2026-11-20T10:45:00+08:00",
+            "received_by": "INTAKE-CLERK-ZHOU",
+            "replayed": false,
+            "revision_class": "confirmed_correction",
+            "room_id": "RCV-ROOM-2",
+            "single_entry": "INTAKE-RCV-ROOM-2",
+            "slip_id": null,
+            "status": "awaiting_reverification",
+            "ticket_id": "ASIAN-WP-NORMAL-001",
+            "verification_ids": [],
+            "voucher_id": null
+          },
+          {
+            "adopted_payoff": "4",
+            "chain_version_id": null,
+            "correction_event_id": null,
+            "disposition": "publisher_suppressed_late_ordinary_quote_trajectory_not_regressed",
+            "domain": "asian_option_valuation",
+            "entitlement_id": null,
+            "handover_id": null,
+            "inbox_id": "INBOX-LATE-ASIAN-WP-NORMAL-001-N-FWD-LATE-107",
+            "kind": "late_ordinary_quote_notice",
+            "late_event_id": "N-FWD-LATE-107",
+            "late_received_at": "2026-11-20T10:05:00+08:00",
+            "late_source_time": "2026-11-20T09:45:00+08:00",
+            "late_value": "107",
+            "naive_payoff": "3.5",
+            "note": "晚收普通价仅作上游证据留存；生效链停在已采用版本，同版本轨迹不回退。",
+            "paper_id": "WP-NORMAL-001",
+            "period_id": "SEM-2026-FALL",
+            "reasons": [],
+            "received_at": "2026-11-20T10:45:00+08:00",
+            "received_by": "INTAKE-CLERK-ZHOU",
+            "replayed": false,
+            "room_id": "RCV-ROOM-2",
+            "single_entry": "INTAKE-RCV-ROOM-2",
+            "slip_id": null,
+            "status": "no_paper_effect",
+            "ticket_id": "ASIAN-WP-NORMAL-001",
+            "verification_ids": [],
+            "voucher_id": null
+          }
+        ],
+        "replayed_count": 0
+      },
+      "target": null
+    },
+    {
+      "action": "reverify",
+      "actor": null,
+      "at": "2026-11-20T10:50:00+08:00",
+      "result": {
+        "accepted": true,
+        "completed_at": "2026-11-20T10:50:00+08:00",
+        "note": "",
+        "paper_id": "WP-NORMAL-001",
+        "reasons": [],
+        "recomputed": {
+          "average": "103",
+          "payoff": "3",
+          "prices": {
+            "L1": "98",
+            "L2": "108"
+          }
+        },
+        "recorded_at": "2026-11-20T10:50:00+08:00",
+        "result": "verified",
+        "target_ref": "N-FIX-CORR-98",
+        "verification_id": "REV-N-CORR-98",
+        "verifier": "DUTY-ANALYST-LIN",
+        "verifier_role": "on_duty_reviewer"
+      },
+      "target": "N-FIX-CORR-98"
+    },
+    {
+      "action": "commit-slip",
+      "actor": "RCV-CONTROLLER-CHEN",
+      "at": "2026-11-20T10:55:00+08:00",
+      "result": {
+        "entry": {
+          "append_only": true,
+          "delta_payoff": "-1",
+          "does_not_reverse_original_entry": true,
+          "entry_id": "CORR-JE-SLIP-WP-NORMAL-001-001",
+          "entry_type": "valuation_correction",
+          "linked_chain_version": "VALV-ASIAN-WP-NORMAL-001-S05",
+          "linked_verification": "REV-N-CORR-98",
+          "metric": "asian_option_point_in_time_payoff",
+          "new_average": "103",
+          "new_payoff": "3",
+          "new_prices": {
+            "L1": "98",
+            "L2": "108"
+          },
+          "old_average": "104",
+          "old_payoff": "4",
+          "old_prices": {
+            "L1": "100",
+            "L2": "108"
+          },
+          "original_baseline_paper_id": "WP-NORMAL-001",
+          "paper_id": "WP-NORMAL-001",
+          "period_id": "SEM-2026-FALL",
+          "posted_at": "2026-11-20T10:55:00+08:00",
+          "posted_by": "RCV-CONTROLLER-CHEN",
+          "simulation_ledger": "INDEPENDENT_SIMULATION_WORKPAPER_LEDGER",
+          "slip_id": "SLIP-WP-NORMAL-001-001",
+          "ticket_id": "ASIAN-WP-NORMAL-001"
+        },
+        "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+        "ok": true,
+        "replayed": false,
+        "slip": {
+          "append_only": true,
+          "approved_at": "2026-11-20T10:55:00+08:00",
+          "approved_by": "RCV-CONTROLLER-CHEN",
+          "chain_version_id": "VALV-ASIAN-WP-NORMAL-001-S05",
+          "correction_detail": {
+            "confirmation_evidence_id": "EVID-CONF-CONF-N-CORR-98",
+            "confirmation_id": "CONF-N-CORR-98",
+            "confirmation_note": "正常更正实例：新价值(98+108)/2-100=3，较交阅值4下降1。",
+            "confirmed_at": "2026-11-20T10:40:00+08:00",
+            "confirmer": "EXCHANGE-CONFIRM-DESK",
+            "replaces_event_id": "N-FIX-100"
+          },
+          "correction_event_id": "N-FIX-CORR-98",
+          "created_at": "2026-11-20T10:55:00+08:00",
+          "created_by": "RCV-CONTROLLER-CHEN",
+          "delta_payoff": "-1",
+          "domain": "asian_option_valuation",
+          "entitlement_id": null,
+          "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+          "note": "更正联只追加；原交阅底稿与原账分录不修改，继续作为对照。",
+          "original_paper_id": "WP-NORMAL-001",
+          "paper_id": "WP-NORMAL-001",
+          "period_id": "SEM-2026-FALL",
+          "room_id": "RCV-ROOM-2",
+          "slip_id": "SLIP-WP-NORMAL-001-001",
+          "slip_kind": "correction",
+          "status": "approved",
+          "ticket_id": "ASIAN-WP-NORMAL-001",
+          "value_after": {
+            "average": "103",
+            "payoff": "3",
+            "prices": {
+              "L1": "98",
+              "L2": "108"
+            },
+            "version_id": "VALV-ASIAN-WP-NORMAL-001-S05"
+          },
+          "value_before": {
+            "average": "104",
+            "payoff": "4",
+            "prices": {
+              "L1": "100",
+              "L2": "108"
+            },
+            "version_id": "VALV-ASIAN-WP-NORMAL-001-S03"
+          },
+          "verification_id": "REV-N-CORR-98",
+          "voucher_id": null
+        }
+      },
+      "target": "N-FIX-CORR-98"
+    },
+    {
+      "action": "commit-slip",
+      "actor": "RCV-CONTROLLER-CHEN",
+      "at": "2026-11-20T10:56:00+08:00",
+      "result": {
+        "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+        "ok": true,
+        "replayed": true,
+        "slip": {
+          "append_only": true,
+          "approved_at": "2026-11-20T10:55:00+08:00",
+          "approved_by": "RCV-CONTROLLER-CHEN",
+          "chain_version_id": "VALV-ASIAN-WP-NORMAL-001-S05",
+          "correction_detail": {
+            "confirmation_evidence_id": "EVID-CONF-CONF-N-CORR-98",
+            "confirmation_id": "CONF-N-CORR-98",
+            "confirmation_note": "正常更正实例：新价值(98+108)/2-100=3，较交阅值4下降1。",
+            "confirmed_at": "2026-11-20T10:40:00+08:00",
+            "confirmer": "EXCHANGE-CONFIRM-DESK",
+            "replaces_event_id": "N-FIX-100"
+          },
+          "correction_event_id": "N-FIX-CORR-98",
+          "created_at": "2026-11-20T10:55:00+08:00",
+          "created_by": "RCV-CONTROLLER-CHEN",
+          "delta_payoff": "-1",
+          "domain": "asian_option_valuation",
+          "entitlement_id": null,
+          "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+          "note": "更正联只追加；原交阅底稿与原账分录不修改，继续作为对照。",
+          "original_paper_id": "WP-NORMAL-001",
+          "paper_id": "WP-NORMAL-001",
+          "period_id": "SEM-2026-FALL",
+          "room_id": "RCV-ROOM-2",
+          "slip_id": "SLIP-WP-NORMAL-001-001",
+          "slip_kind": "correction",
+          "status": "approved",
+          "ticket_id": "ASIAN-WP-NORMAL-001",
+          "value_after": {
+            "average": "103",
+            "payoff": "3",
+            "prices": {
+              "L1": "98",
+              "L2": "108"
+            },
+            "version_id": "VALV-ASIAN-WP-NORMAL-001-S05"
+          },
+          "value_before": {
+            "average": "104",
+            "payoff": "4",
+            "prices": {
+              "L1": "100",
+              "L2": "108"
+            },
+            "version_id": "VALV-ASIAN-WP-NORMAL-001-S03"
+          },
+          "verification_id": "REV-N-CORR-98",
+          "voucher_id": null
+        }
+      },
+      "target": "N-FIX-CORR-98"
+    }
+  ],
+  "agreement": "只把已经实际采用的时点估值交给独立模拟底稿；晚收普通价不回退轨迹；已确认更正走正常更正通道。",
+  "answer": {
+    "this_period_commitment": {
+      "committed_corrections": [
+        "WP-NORMAL-001"
+      ],
+      "not_committed_but_transferred": [],
+      "original_accounts_retained_for_comparison": true
+    },
+    "who_may_send_correction": "不是估值发布台直接写底稿，也不是晚收普通价可以改数；只有底稿接收台的同一收件入口，在账期状态、准许领域、每张底稿的角色权限全部通过后，凭『已确认更正生效版本 + 当班重核完成的新联（或有效凭条预占后按期重核）』才能把更正落进外部模拟底稿。"
+  },
+  "correction_ledger_entries": [
+    {
+      "append_only": true,
+      "delta_payoff": "-1",
+      "does_not_reverse_original_entry": true,
+      "entry_id": "CORR-JE-SLIP-WP-NORMAL-001-001",
+      "entry_type": "valuation_correction",
+      "linked_chain_version": "VALV-ASIAN-WP-NORMAL-001-S05",
+      "linked_verification": "REV-N-CORR-98",
+      "metric": "asian_option_point_in_time_payoff",
+      "new_average": "103",
+      "new_payoff": "3",
+      "new_prices": {
+        "L1": "98",
+        "L2": "108"
+      },
+      "old_average": "104",
+      "old_payoff": "4",
+      "old_prices": {
+        "L1": "100",
+        "L2": "108"
+      },
+      "original_baseline_paper_id": "WP-NORMAL-001",
+      "paper_id": "WP-NORMAL-001",
+      "period_id": "SEM-2026-FALL",
+      "posted_at": "2026-11-20T10:55:00+08:00",
+      "posted_by": "RCV-CONTROLLER-CHEN",
+      "simulation_ledger": "INDEPENDENT_SIMULATION_WORKPAPER_LEDGER",
+      "slip_id": "SLIP-WP-NORMAL-001-001",
+      "ticket_id": "ASIAN-WP-NORMAL-001"
+    }
+  ],
+  "correction_slips": [
+    {
+      "append_only": true,
+      "approved_at": "2026-11-20T10:55:00+08:00",
+      "approved_by": "RCV-CONTROLLER-CHEN",
+      "chain_version_id": "VALV-ASIAN-WP-NORMAL-001-S05",
+      "correction_detail": {
+        "confirmation_evidence_id": "EVID-CONF-CONF-N-CORR-98",
+        "confirmation_id": "CONF-N-CORR-98",
+        "confirmation_note": "正常更正实例：新价值(98+108)/2-100=3，较交阅值4下降1。",
+        "confirmed_at": "2026-11-20T10:40:00+08:00",
+        "confirmer": "EXCHANGE-CONFIRM-DESK",
+        "replaces_event_id": "N-FIX-100"
+      },
+      "correction_event_id": "N-FIX-CORR-98",
+      "created_at": "2026-11-20T10:55:00+08:00",
+      "created_by": "RCV-CONTROLLER-CHEN",
+      "delta_payoff": "-1",
+      "domain": "asian_option_valuation",
+      "entitlement_id": null,
+      "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+      "note": "更正联只追加；原交阅底稿与原账分录不修改，继续作为对照。",
+      "original_paper_id": "WP-NORMAL-001",
+      "paper_id": "WP-NORMAL-001",
+      "period_id": "SEM-2026-FALL",
+      "room_id": "RCV-ROOM-2",
+      "slip_id": "SLIP-WP-NORMAL-001-001",
+      "slip_kind": "correction",
+      "status": "approved",
+      "ticket_id": "ASIAN-WP-NORMAL-001",
+      "value_after": {
+        "average": "103",
+        "payoff": "3",
+        "prices": {
+          "L1": "98",
+          "L2": "108"
+        },
+        "version_id": "VALV-ASIAN-WP-NORMAL-001-S05"
+      },
+      "value_before": {
+        "average": "104",
+        "payoff": "4",
+        "prices": {
+          "L1": "100",
+          "L2": "108"
+        },
+        "version_id": "VALV-ASIAN-WP-NORMAL-001-S03"
+      },
+      "verification_id": "REV-N-CORR-98",
+      "voucher_id": null
+    }
+  ],
+  "counts": {
+    "correction_entries": 1,
+    "correction_posted_items": 1,
+    "entitlements_carried": 0,
+    "entitlements_converted": 0,
+    "entitlements_reserved": 0,
+    "handovers": 0,
+    "handovers_accepted_next_period": 0,
+    "inbox_items": 2,
+    "late_notices": 1,
+    "papers_changed": 1,
+    "period_locks": 0,
+    "rejected_items": 0,
+    "reverifications": 1,
+    "slips": 1
+  },
+  "desk_policy": {
+    "policy_id": "CLOSE-SHIFT-THREE-TRACK-20261206",
+    "title": "闭账前最后一班：本期可承诺办理方式（三轨）",
+    "tracks": [
+      {
+        "committable_this_period": true,
+        "rule": "已确认更正 + 当班有权重核人在班截止前完成重核 → 收件入口建更正联，控制人批准只追加订正，写入模拟账册；原底稿与原账保留对照。",
+        "track": "A_on_duty_reverified_new_slip"
+      },
+      {
+        "committable_this_period": "conditional_on_reverification_before_lock",
+        "rule": "持签署权利凭条 → 先预占一张待核接收权益；凭条只占位不批准。若班截止前完成当班重核，转 A 轨批准更正；否则锁账时随权益一并移交下一期控制人。",
+        "track": "B_signed_voucher_reserved_entitlement"
+      },
+      {
+        "committable_this_period": false,
+        "rule": "无凭条且当班重核未在锁账前完成（或领域/权限不符）→ 本期不改已交阅底稿，生成移交单与全部生效证据，由下一期控制人在新学期账期建立承接更正联；原账仍提供对照。",
+        "track": "C_handover_to_next_period_controller"
+      }
+    ],
+    "who_may_send_correction": "不是估值发布台直接写底稿，也不是晚收普通价可以改数；只有底稿接收台的同一收件入口，在账期状态、准许领域、每张底稿的角色权限全部通过后，凭『已确认更正生效版本 + 当班重核完成的新联（或有效凭条预占后按期重核）』才能把更正落进外部模拟底稿。"
+  },
+  "entitlements": [],
+  "exercise": "workpaper-normal-confirmed-correction",
+  "exercise_kind": "external_valuation_workpaper_intake",
+  "handovers": [],
+  "inbox": [
+    {
+      "adopted_payoff": "4",
+      "chain_version_id": null,
+      "correction_event_id": null,
+      "disposition": "publisher_suppressed_late_ordinary_quote_trajectory_not_regressed",
+      "domain": "asian_option_valuation",
+      "entitlement_id": null,
+      "handover_id": null,
+      "inbox_id": "INBOX-LATE-ASIAN-WP-NORMAL-001-N-FWD-LATE-107",
+      "kind": "late_ordinary_quote_notice",
+      "late_event_id": "N-FWD-LATE-107",
+      "late_received_at": "2026-11-20T10:05:00+08:00",
+      "late_source_time": "2026-11-20T09:45:00+08:00",
+      "late_value": "107",
+      "naive_payoff": "3.5",
+      "note": "晚收普通价仅作上游证据留存；生效链停在已采用版本，同版本轨迹不回退。",
+      "paper_id": "WP-NORMAL-001",
+      "period_id": "SEM-2026-FALL",
+      "reasons": [],
+      "received_at": "2026-11-20T10:45:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": null,
+      "status": "no_paper_effect",
+      "ticket_id": "ASIAN-WP-NORMAL-001",
+      "verification_ids": [],
+      "voucher_id": null
+    },
+    {
+      "chain_version_id": "VALV-ASIAN-WP-NORMAL-001-S05",
+      "correction": {
+        "confirmation_evidence_id": "EVID-CONF-CONF-N-CORR-98",
+        "confirmation_id": "CONF-N-CORR-98",
+        "confirmation_note": "正常更正实例：新价值(98+108)/2-100=3，较交阅值4下降1。",
+        "confirmed_at": "2026-11-20T10:40:00+08:00",
+        "confirmer": "EXCHANGE-CONFIRM-DESK",
+        "replaces_event_id": "N-FIX-100"
+      },
+      "correction_event_id": "N-FIX-CORR-98",
+      "delta_payoff": "-1",
+      "disposition": "approved_append_only_correction_slip",
+      "domain": "asian_option_valuation",
+      "entitlement_id": null,
+      "handover_id": null,
+      "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+      "kind": "confirmed_correction",
+      "new_average": "103",
+      "new_payoff": "3",
+      "new_prices": {
+        "L1": "98",
+        "L2": "108"
+      },
+      "old_average": "104",
+      "old_payoff": "4",
+      "old_prices": {
+        "L1": "100",
+        "L2": "108"
+      },
+      "paper_id": "WP-NORMAL-001",
+      "period_id": "SEM-2026-FALL",
+      "prev_version_id": "VALV-ASIAN-WP-NORMAL-001-S03",
+      "reasons": [
+        "no_completed_on_duty_reverification",
+        "no_valid_rights_voucher"
+      ],
+      "received_at": "2026-11-20T10:45:00+08:00",
+      "received_by": "INTAKE-CLERK-ZHOU",
+      "replayed": false,
+      "revision_class": "confirmed_correction",
+      "room_id": "RCV-ROOM-2",
+      "single_entry": "INTAKE-RCV-ROOM-2",
+      "slip_id": "SLIP-WP-NORMAL-001-001",
+      "status": "correction_posted",
+      "ticket_id": "ASIAN-WP-NORMAL-001",
+      "verification_ids": [
+        "REV-N-CORR-98"
+      ],
+      "voucher_id": null
+    }
+  ],
+  "original_papers": [
+    {
+      "baseline_version_id": null,
+      "carry_for_paper_id": null,
+      "domain": "asian_option_valuation",
+      "frozen_at": "2026-11-20T10:30:00+08:00",
+      "immutable": true,
+      "note": "底稿原件/交阅基线冻结；后续只允许追加更正联，不修改本记录。",
+      "original_snapshot": {
+        "average": "104",
+        "payoff": "4",
+        "prices": {
+          "L1": "100",
+          "L2": "108"
+        },
+        "published_at": "2026-11-20T10:00:01+08:00",
+        "ticket_id": "ASIAN-WP-NORMAL-001",
+        "version_id": "VALV-ASIAN-WP-NORMAL-001-S03"
+      },
+      "paper_id": "WP-NORMAL-001",
+      "paper_status": "received",
+      "period_id": "SEM-2026-FALL",
+      "room_id": "RCV-ROOM-2",
+      "submitted_at": "2026-11-20T10:05:00+08:00",
+      "submitted_version_id": "VALV-ASIAN-WP-NORMAL-001-S03",
+      "ticket_id": "ASIAN-WP-NORMAL-001",
+      "title": "独立模拟底稿·正常更正票"
+    }
+  ],
+  "paper_change_register": [
+    {
+      "carry_for_paper_id": null,
+      "changed": true,
+      "correction_count": 1,
+      "domain": "asian_option_valuation",
+      "latest_view": {
+        "average": "103",
+        "payoff": "3",
+        "prices": {
+          "L1": "98",
+          "L2": "108"
+        },
+        "version_id": "VALV-ASIAN-WP-NORMAL-001-S05"
+      },
+      "original": {
+        "average": "104",
+        "payoff": "4",
+        "prices": {
+          "L1": "100",
+          "L2": "108"
+        },
+        "published_at": "2026-11-20T10:00:01+08:00",
+        "ticket_id": "ASIAN-WP-NORMAL-001",
+        "version_id": "VALV-ASIAN-WP-NORMAL-001-S03"
+      },
+      "paper_id": "WP-NORMAL-001",
+      "paper_status": "received",
+      "period_id": "SEM-2026-FALL",
+      "room_id": "RCV-ROOM-2",
+      "slip_ids": [
+        "SLIP-WP-NORMAL-001-001"
+      ],
+      "submitted_version_id": "VALV-ASIAN-WP-NORMAL-001-S03",
+      "ticket_id": "ASIAN-WP-NORMAL-001",
+      "title": "独立模拟底稿·正常更正票"
+    }
+  ],
+  "period_locks": [],
+  "publication_summary": {
+    "chain_node_count": 4,
+    "confirmed_correction_count": 1,
+    "evidence_record_count": 6,
+    "feed_count": 1,
+    "late_ordinary_suppressed_count": 1,
+    "pending_correction_count": 0
+  },
+  "reverifications": [
+    {
+      "accepted": true,
+      "completed_at": "2026-11-20T10:50:00+08:00",
+      "note": "",
+      "paper_id": "WP-NORMAL-001",
+      "reasons": [],
+      "recomputed": {
+        "average": "103",
+        "payoff": "3",
+        "prices": {
+          "L1": "98",
+          "L2": "108"
+        }
+      },
+      "recorded_at": "2026-11-20T10:50:00+08:00",
+      "result": "verified",
+      "target_ref": "N-FIX-CORR-98",
+      "verification_id": "REV-N-CORR-98",
+      "verifier": "DUTY-ANALYST-LIN",
+      "verifier_role": "on_duty_reviewer"
+    }
+  ],
+  "shift": null,
+  "single_intake_entry": "INTAKE-RCV-ROOM-2",
+  "transitions": [
+    {
+      "actor": "INTAKE-CLERK-ZHOU",
+      "at": "2026-11-20T10:45:00+08:00",
+      "detail": {},
+      "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+      "kind": "intake_awaiting_reverification",
+      "transition_id": "TR-0001"
+    },
+    {
+      "actor": "INTAKE-CLERK-ZHOU",
+      "at": "2026-11-20T10:45:00+08:00",
+      "detail": {},
+      "inbox_id": "INBOX-LATE-ASIAN-WP-NORMAL-001-N-FWD-LATE-107",
+      "kind": "late_notice_recorded_no_paper_change",
+      "transition_id": "TR-0002"
+    },
+    {
+      "actor": "DUTY-ANALYST-LIN",
+      "at": "2026-11-20T10:50:00+08:00",
+      "detail": {
+        "recomputed": {
+          "average": "103",
+          "payoff": "3",
+          "prices": {
+            "L1": "98",
+            "L2": "108"
+          }
+        },
+        "verification_id": "REV-N-CORR-98"
+      },
+      "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+      "kind": "reverification_completed",
+      "transition_id": "TR-0003"
+    },
+    {
+      "actor": "RCV-CONTROLLER-CHEN",
+      "at": "2026-11-20T10:55:00+08:00",
+      "detail": {
+        "entry_id": "CORR-JE-SLIP-WP-NORMAL-001-001",
+        "slip_id": "SLIP-WP-NORMAL-001-001"
+      },
+      "inbox_id": "INBOX-WP-NORMAL-001-VALV-ASIAN-WP-NORMAL-001-S05",
+      "kind": "correction_slip_approved",
+      "transition_id": "TR-0004"
+    }
+  ],
+  "vouchers": []
+}

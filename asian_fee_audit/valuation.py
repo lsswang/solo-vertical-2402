@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from datetime import datetime
 from decimal import Decimal
 from itertools import permutations
 from typing import Any, Optional
@@ -10,6 +11,12 @@ from .model import D, MarketEvent, Ticket
 
 ZERO = Decimal("0")
 
+# Adoption outcomes for the governed version trajectory.
+OUTCOME_ADOPTED = "adopted"
+OUTCOME_CORRECTION = "correction_adopted"
+OUTCOME_WITHDRAWN = "withdrawn"
+OUTCOME_LATE_ORDINARY_SUPPRESSED = "suppressed_late_ordinary_quote"
+
 
 @dataclass
 class SegmentState:
@@ -17,6 +24,7 @@ class SegmentState:
     status: str = "missing"  # missing | active | corrected | withdrawn
     provisional: bool = False
     current_event_id: Optional[str] = None
+    source_time: Optional[datetime] = None
     last_value: Optional[Decimal] = None
     history: list[str] = field(default_factory=list)
 
@@ -53,6 +61,7 @@ def apply_event(current: dict[str, SegmentState], event: MarketEvent) -> None:
         state.status = "withdrawn"
         state.provisional = False
         state.current_event_id = event.event_id
+        state.source_time = event.source_time
         return
 
     state.last_value = event.value
@@ -60,6 +69,85 @@ def apply_event(current: dict[str, SegmentState], event: MarketEvent) -> None:
     state.status = "corrected" if event.event_type == "correct" else "active"
     state.provisional = bool(event.provisional)
     state.current_event_id = event.event_id
+    state.source_time = event.source_time
+
+
+def adoption_decision(
+    current: dict[str, SegmentState], event: MarketEvent
+) -> dict[str, Any]:
+    """Decide whether an incoming event may advance the adopted version chain.
+
+    The published trajectory is the chain of valuations the desk actually
+    adopted in arrival order. An *ordinary* quote that took effect earlier
+    (older ``source_time``) but arrives after a newer-source version has already
+    been adopted is a late-arriving early-effective quote: it stays as upstream
+    evidence but must not roll the same-version trajectory backwards. Explicit
+    withdrawals and ``correct`` revision events are revision instruments and
+    always open a new version; whether a correction is confirmed well enough to
+    amend an external paper is enforced by the publication/receiving desks.
+    """
+    state = current.get(event.segment_id)
+    if (
+        event.event_type == "publish"
+        and state is not None
+        and state.value is not None
+        and state.source_time is not None
+        and event.source_time is not None
+        and event.source_time < state.source_time
+    ):
+        return {
+            "applied": False,
+            "outcome": OUTCOME_LATE_ORDINARY_SUPPRESSED,
+            "reason": "late_arriving_ordinary_quote_source_time_older_than_adopted_version",
+            "rule": (
+                "ordinary quotes are adopted in source-time monotonic order; "
+                "a late quote with an older effective time is retained as "
+                "evidence but never overwrites the adopted version"
+            ),
+            "adopted_event_id": state.current_event_id,
+            "adopted_source_time": state.source_time.isoformat(),
+            "incoming_source_time": event.source_time.isoformat(),
+            "incoming_received_at": event.received_at.isoformat()
+            if event.received_at
+            else None,
+        }
+
+    outcome = {
+        "publish": OUTCOME_ADOPTED,
+        "correct": OUTCOME_CORRECTION,
+        "withdraw": OUTCOME_WITHDRAWN,
+    }.get(event.event_type, OUTCOME_ADOPTED)
+    return {
+        "applied": True,
+        "outcome": outcome,
+        "reason": None,
+        "rule": "revision/withdrawal opens a new adopted version"
+        if event.event_type != "publish"
+        else "ordinary quote advances the adopted version chain",
+        "adopted_event_id": state.current_event_id if state else None,
+        "adopted_source_time": state.source_time.isoformat()
+        if state and state.source_time
+        else None,
+        "incoming_source_time": event.source_time.isoformat()
+        if event.source_time
+        else None,
+        "incoming_received_at": event.received_at.isoformat()
+        if event.received_at
+        else None,
+    }
+
+
+def _naive_hypothetical(ticket: Ticket, after_prices: dict[str, Any], event: MarketEvent) -> dict[str, Any]:
+    """What a naive last-write-wins engine would have computed for an event."""
+    prices = dict(after_prices)
+    prices[event.segment_id] = event.value
+    valuation = price_payoff(ticket, prices)
+    return {
+        "prices": prices,
+        "average": valuation.average if valuation else None,
+        "payoff": valuation.payoff if valuation else None,
+        "complete": valuation is not None,
+    }
 
 
 def _snapshot(
@@ -145,14 +233,26 @@ def _step_attribution(ticket: Ticket, step: dict[str, Any]) -> Optional[dict[str
 
 
 def build_trace(ticket: Ticket, events: list[MarketEvent]) -> dict[str, Any]:
-    """Build before/after snapshots in arrival/log order."""
+    """Build before/after snapshots in arrival/log order.
+
+    The trace is the governed adopted chain: late ordinary quotes that would
+    roll an already-adopted newer version backwards are recorded as
+    ``application.outcome == suppressed_late_ordinary_quote`` steps but do not
+    mutate the adopted state. Every raw event still appears as its own step and
+    remains in the upstream reference evidence.
+    """
     current: dict[str, SegmentState] = {}
     initial = _snapshot(ticket, 0, "initial", current)
     steps: list[dict[str, Any]] = []
+    suppressed_ids: list[str] = []
 
     for seq, event in enumerate(events, start=1):
         before = _snapshot(ticket, seq - 1, "before", current, trigger=event)
-        apply_event(current, event)
+        application = adoption_decision(current, event)
+        if application["applied"]:
+            apply_event(current, event)
+        else:
+            suppressed_ids.append(event.event_id)
         after = _snapshot(ticket, seq, "after", current, trigger=event)
         delta_payoff = None
         delta_average = None
@@ -161,9 +261,20 @@ def build_trace(ticket: Ticket, events: list[MarketEvent]) -> dict[str, Any]:
         if before["average"] is not None and after["average"] is not None:
             delta_average = D(after["average"]) - D(before["average"])
 
+        if not application["applied"]:
+            application["naive_counterfactual"] = _naive_hypothetical(
+                ticket, after["prices"], event
+            )
+            application["regression_prevented"] = bool(
+                after["payoff"] is not None
+                and application["naive_counterfactual"]["payoff"] is not None
+                and D(application["naive_counterfactual"]["payoff"]) != D(after["payoff"])
+            )
+
         step = {
             "seq": seq,
             "event": event.__dict__.copy(),
+            "application": application,
             "before": before,
             "after": after,
             "delta_average": delta_average,
@@ -173,7 +284,18 @@ def build_trace(ticket: Ticket, events: list[MarketEvent]) -> dict[str, Any]:
         steps.append(step)
 
     final = steps[-1]["after"] if steps else initial
-    return {"ticket_id": ticket.ticket_id, "initial": initial, "steps": steps, "final": final}
+    return {
+        "ticket_id": ticket.ticket_id,
+        "initial": initial,
+        "steps": steps,
+        "final": final,
+        "adopted_event_ids": [
+            step["event"]["event_id"]
+            for step in steps
+            if step["application"]["applied"]
+        ],
+        "late_suppressed_event_ids": suppressed_ids,
+    }
 
 
 def snapshot_at(ticket: Ticket, events: list[MarketEvent], as_of: Any) -> dict[str, Any]:

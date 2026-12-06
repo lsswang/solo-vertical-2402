@@ -11,9 +11,22 @@ class JsonlStore:
 
     Market events, broker orders/fills, fee decisions and accounting entries are
     kept as JSONL so every source record remains independently queryable.
+
+    The external-workpaper exercise adds the publication desk's separate
+    upstream evidence/effective-chain logs and the receiving desk's inbox,
+    vouchers, reverifications, entitlements, correction slips, append-only
+    correction ledger, handovers and period-lock logs.
     """
 
-    KINDS = ("events", "orders", "fills", "registrations", "ledger")
+    KINDS = (
+        "events", "orders", "fills", "registrations", "ledger",
+        # Valuation publication desk (估值发布台)
+        "pub_evidence", "pub_chain", "pub_late",
+        # Workpaper receiving desk (底稿接收台)
+        "wp_inbox", "wp_transitions", "wp_originals", "wp_vouchers",
+        "wp_reverifications", "wp_entitlements", "wp_slips",
+        "wp_correction_entries", "wp_handovers", "wp_locks",
+    )
 
     def __init__(self, state_dir: str | Path, reset: bool = False):
         self.dir = Path(state_dir)

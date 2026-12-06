@@ -1,0 +1,1 @@
+{"lock_id": "LOCK-SEM-2026-FALL-20261206T1800", "locked_at": "2026-12-06T18:00:00+08:00", "locked_by": "RCV-CONTROLLER-CHEN", "note": "账期单独锁定；发布台生效链与上游更正证据不被锁定动作修改。", "period_id": "SEM-2026-FALL", "reason": "semester_close_shift_deadline", "scope": "receiving_desk_period_intake_and_approval", "separate_from_upstream_evidence": true}

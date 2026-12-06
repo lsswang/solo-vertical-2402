@@ -69,7 +69,21 @@
           "provisional": false,
           "replaces_event_id": null,
           "publisher": "EXCHANGE",
-          "note": "首期报数100不变。"
+          "note": "首期报数100不变。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "adopted",
+          "reason": null,
+          "rule": "ordinary quote advances the adopted version chain",
+          "adopted_event_id": null,
+          "adopted_source_time": null,
+          "incoming_source_time": "2026-12-04T09:00:00+08:00",
+          "incoming_received_at": "2026-12-04T09:00:02+08:00"
         },
         "before": {
           "seq": 0,
@@ -144,7 +158,21 @@
           "provisional": false,
           "replaces_event_id": null,
           "publisher": "FORWARD-DESK",
-          "note": "先为106。"
+          "note": "先为106。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "adopted",
+          "reason": null,
+          "rule": "ordinary quote advances the adopted version chain",
+          "adopted_event_id": null,
+          "adopted_source_time": null,
+          "incoming_source_time": "2026-12-04T09:30:00+08:00",
+          "incoming_received_at": "2026-12-04T09:30:01+08:00"
         },
         "before": {
           "seq": 1,
@@ -219,7 +247,21 @@
           "provisional": false,
           "replaces_event_id": null,
           "publisher": "FORWARD-DESK",
-          "note": "反事实控件：只把106→108这一上涨更新移到实际委托窗口之外；委托和成交时间保持在10:00附近。"
+          "note": "反事实控件：只把106→108这一上涨更新移到实际委托窗口之外；委托和成交时间保持在10:00附近。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "adopted",
+          "reason": null,
+          "rule": "ordinary quote advances the adopted version chain",
+          "adopted_event_id": "USUAL-FWD-106",
+          "adopted_source_time": "2026-12-04T09:30:00+08:00",
+          "incoming_source_time": "2026-12-04T11:00:00+08:00",
+          "incoming_received_at": "2026-12-04T11:00:01+08:00"
         },
         "before": {
           "seq": 2,
@@ -317,7 +359,13 @@
       "average": "104",
       "payoff": "4",
       "moneyness": "ITM"
-    }
+    },
+    "adopted_event_ids": [
+      "USUAL-FIX-100",
+      "USUAL-FWD-106",
+      "USUAL-FWD-108"
+    ],
+    "late_suppressed_event_ids": []
   },
   "interaction_attribution": {
     "available": true,

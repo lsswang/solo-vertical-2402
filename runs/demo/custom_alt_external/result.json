@@ -69,7 +69,21 @@
           "provisional": true,
           "replaces_event_id": null,
           "publisher": "EXCHANGE",
-          "note": "另一种发布顺序第一步：早盘暂定固定值100。"
+          "note": "另一种发布顺序第一步：早盘暂定固定值100。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "adopted",
+          "reason": null,
+          "rule": "ordinary quote advances the adopted version chain",
+          "adopted_event_id": null,
+          "adopted_source_time": null,
+          "incoming_source_time": "2026-12-04T09:00:00+08:00",
+          "incoming_received_at": "2026-12-04T09:00:04+08:00"
         },
         "before": {
           "seq": 0,
@@ -144,7 +158,21 @@
           "provisional": false,
           "replaces_event_id": null,
           "publisher": "FORWARD-DESK",
-          "note": "远期先报102；当时平均101，价值1。"
+          "note": "远期先报102；当时平均101，价值1。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "adopted",
+          "reason": null,
+          "rule": "ordinary quote advances the adopted version chain",
+          "adopted_event_id": null,
+          "adopted_source_time": null,
+          "incoming_source_time": "2026-12-04T09:05:00+08:00",
+          "incoming_received_at": "2026-12-04T09:05:02+08:00"
         },
         "before": {
           "seq": 1,
@@ -219,7 +247,21 @@
           "provisional": false,
           "replaces_event_id": "ALT-FIX-PRELIM-100",
           "publisher": "EXCHANGE",
-          "note": "交易所撤回暂定100；该段暂时不可估值，原参考价仍在事件流。"
+          "note": "交易所撤回暂定100；该段暂时不可估值，原参考价仍在事件流。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "withdrawn",
+          "reason": null,
+          "rule": "revision/withdrawal opens a new adopted version",
+          "adopted_event_id": "ALT-FIX-PRELIM-100",
+          "adopted_source_time": "2026-12-04T09:00:00+08:00",
+          "incoming_source_time": "2026-12-04T09:10:00+08:00",
+          "incoming_received_at": "2026-12-04T09:10:06+08:00"
         },
         "before": {
           "seq": 2,
@@ -294,7 +336,21 @@
           "provisional": false,
           "replaces_event_id": "ALT-FIX-PRELIM-100",
           "publisher": "EXCHANGE",
-          "note": "撤回后发布更正定盘98；与102平均100，价值0。顺序不同于主批：更正发生在决定性远期上调之前。"
+          "note": "撤回后发布更正定盘98；与102平均100，价值0。顺序不同于主批：更正发生在决定性远期上调之前。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "correction_adopted",
+          "reason": null,
+          "rule": "revision/withdrawal opens a new adopted version",
+          "adopted_event_id": "ALT-FIX-WITHDRAW-100",
+          "adopted_source_time": "2026-12-04T09:10:00+08:00",
+          "incoming_source_time": "2026-12-04T09:12:00+08:00",
+          "incoming_received_at": "2026-12-04T09:12:05+08:00"
         },
         "before": {
           "seq": 3,
@@ -369,7 +425,21 @@
           "provisional": false,
           "replaces_event_id": null,
           "publisher": "FORWARD-DESK",
-          "note": "远期102→108；按更正后98重估，平均103，价值3，触发合规窗口内外部套保成交。"
+          "note": "远期102→108；按更正后98重估，平均103，价值3，触发合规窗口内外部套保成交。",
+          "confirmation_status": "none",
+          "confirmation_id": null,
+          "confirmed_at": null,
+          "confirmer": ""
+        },
+        "application": {
+          "applied": true,
+          "outcome": "adopted",
+          "reason": null,
+          "rule": "ordinary quote advances the adopted version chain",
+          "adopted_event_id": "ALT-FWD-102",
+          "adopted_source_time": "2026-12-04T09:05:00+08:00",
+          "incoming_source_time": "2026-12-04T09:20:00+08:00",
+          "incoming_received_at": "2026-12-04T09:20:01+08:00"
         },
         "before": {
           "seq": 4,
@@ -467,7 +537,15 @@
       "average": "103",
       "payoff": "3",
       "moneyness": "ITM"
-    }
+    },
+    "adopted_event_ids": [
+      "ALT-FIX-PRELIM-100",
+      "ALT-FWD-102",
+      "ALT-FIX-WITHDRAW-100",
+      "ALT-FIX-CORR-98",
+      "ALT-FWD-108"
+    ],
+    "late_suppressed_event_ids": []
   },
   "interaction_attribution": {
     "available": true,

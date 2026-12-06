@@ -82,6 +82,13 @@ class MarketEvent:
     replaces_event_id: Optional[str] = None
     publisher: str = ""
     note: str = ""
+    # Separate revision/confirmation evidence. A ``correct`` quote is only a
+    # confirmed correction once an independent confirmation record exists;
+    # the market event itself is never rewritten by that evidence.
+    confirmation_status: str = "none"  # none | pending | confirmed | rejected
+    confirmation_id: Optional[str] = None
+    confirmed_at: Optional[datetime] = None
+    confirmer: str = ""
 
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> "MarketEvent":
@@ -102,6 +109,10 @@ class MarketEvent:
             replaces_event_id=data.get("replaces_event_id"),
             publisher=data.get("publisher", ""),
             note=data.get("note", ""),
+            confirmation_status=str(data.get("confirmation_status", "none") or "none"),
+            confirmation_id=data.get("confirmation_id"),
+            confirmed_at=parse_dt(data.get("confirmed_at")),
+            confirmer=data.get("confirmer", ""),
         )
 
 
